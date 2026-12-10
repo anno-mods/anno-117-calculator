@@ -51,6 +51,8 @@ export class Consumer extends NamedElement{
     public workforceDemand!: WorkforceDemand;
 
     // === AMOUNT CALCULATION ===
+    public manualProductivity: KnockoutObservable<number>;
+    public manualProductivityInput: KnockoutComputed<number>;
     public boost: KnockoutObservable<number>;                    // Productivity multiplier from buffs
     public throughputByOutput: KnockoutObservable<number>;      // Required input based on desired output
     public throughputByExistingBuildings: KnockoutComputed<number>; // Required input based on constructed buildings
@@ -115,6 +117,14 @@ export class Consumer extends NamedElement{
         // Initialize modules array
         this.modules = [];
 
+        this.manualProductivity = ko.observable(0);
+        this.manualProductivityInput = ko.pureComputed({
+            read: () => this.manualProductivity(),
+            write: (value: number) => {
+                const parsed = Number(value);
+                this.manualProductivity(Number.isFinite(parsed) ? Math.min(1000, Math.max(-100, parsed)) : 0);
+            },
+        });
         this.boost = ko.observable(1);
         this.editable = ko.observable(false);
         this.buildings = new BuildingsCalc();
@@ -203,7 +213,7 @@ export class Consumer extends NamedElement{
             // Base productivity upgrade (added to base 100 before multiplication)
             let baseProductivitySum = 0;
             // Regular productivity upgrade (multiplicative percentage)
-            let productivityUpgradeSum = 0;
+            let productivityUpgradeSum = this.manualProductivity();
 
             // Unwrap observable array to track changes
             for (const buff of this.buffs()) {
@@ -235,7 +245,7 @@ export class Consumer extends NamedElement{
             for (let product of this.defaultInputs.keys())
                 inputs.set(product, this.defaultInputs.get(product) as number);
 
-            const buffs = this.buffs().filter(item => item.replacements && item.scaling()).sort((a, b) => a.buff.guid as number - (b.buff.guid as number));
+            const buffs = this.buffs().filter(item => item.replacements && item.effectiveScaling()).sort((a, b) => a.buff.guid as number - (b.buff.guid as number));
             
             for (const buff of buffs) {
                 for (const replacement of buff.replacements || []) {
@@ -325,7 +335,7 @@ export class Consumer extends NamedElement{
 
         this.workforceDemandSubscription = ko.computed(() => {
             // for workforce replacement, the last applied item matters
-            const buffs = this.buffs().filter(item => item.replacingWorkforce && (item.replacingWorkforce as any) != this.connectedWorkforce && item.scaling()).sort((a, b) => b.parent.guid as number - (a.parent.guid as number));
+            const buffs = this.buffs().filter(item => item.replacingWorkforce && (item.replacingWorkforce as any) != this.connectedWorkforce && item.effectiveScaling()).sort((a, b) => b.parent.guid as number - (a.parent.guid as number));
             if (buffs.length && this.workforceDemand) {
                 this.workforceDemand.updateWorkforce(buffs[0].replacingWorkforce);
             } else if (this.workforceDemand) {
@@ -647,7 +657,7 @@ export class Factory extends Consumer implements Supplier {
 
             // Self-effecting extra goods boost this factory's production
             for (const e of this.selfEffectingExtraGoods()) {
-                factor += e.item.scaling() * e.defaultAmount / e.additionalOutputCycle;
+                factor += e.item.effectiveScaling() * e.defaultAmount / e.additionalOutputCycle;
             }
 
             return factor;

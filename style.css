@@ -687,6 +687,27 @@ input[type=number]::-webkit-inner-spin-button {
     margin-left: -68px;
 }
 
+.tree-product-icon {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    vertical-align: top;
+}
+
+.tree-product-icon .superscript-icon {
+    top: 0;
+    left: -18px;
+    margin-left: 0;
+}
+
+.tree-product-icon .river-embankment-icon {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+}
+
 .inactive {
     color: grey;
 }
@@ -769,6 +790,7 @@ input[type=number]::-webkit-inner-spin-button {
 
 .buff-list {
     float: right;
+    margin-left: 0.5rem;
     align-items: end;
     display: flex;
     flex-flow: column;
@@ -1415,6 +1437,16 @@ right connector from last child*/
     filter: invert(1);
 }
 
+/* info icon whose tooltip is one sentence of text */
+.prod-trigger.hint-trigger {
+    border-bottom: 0;
+}
+
+.hint-trigger .prod-tip {
+    text-align: left;
+    white-space: normal;
+}
+
 .boost-group-permanent table td:first-child {
     padding-left: 0;
 }
@@ -1474,3 +1506,6 @@ right connector from last child*/
 .trade-stops {
     list-style: decimal;
 }
+
+.buff-blocked-status { display: block; color: inherit; margin-top: 0.25rem; }
+.manual-productivity-row { gap: 0.75rem; flex-wrap: wrap; }

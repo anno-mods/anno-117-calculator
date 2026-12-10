@@ -16,7 +16,11 @@ export function getRouteAnalysis(): RouteAnalysis {
     if (!analysisCache) {
         const stored = view.islands()
             .filter((i: Island) => !i.isAllIslands())
-            .map((i: Island) => ({ name: i.name(), item: (key: string) => i.storage.getItem(key) }));
+            .map((i: Island) => ({
+                name: i.name(),
+                item: (key: string) => i.storage.getItem(key),
+                builds: (product: number) => ((i.assetsMap.get(product) as Product | undefined)?.factories ?? []).some((f) => f.buildings.constructed.peek() > 0),
+            }));
         analysisCache = new RouteAnalysis(readExchangeData(localStorage.getItem('exchange.ext'), stored));
     }
     return analysisCache;

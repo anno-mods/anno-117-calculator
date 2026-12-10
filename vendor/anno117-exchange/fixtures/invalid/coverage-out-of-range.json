@@ -1,0 +1,40 @@
+{
+  "format": "anno117-exchange",
+  "formatVersion": "1.0",
+  "generator": {
+    "name": "hand-written"
+  },
+  "islands": [
+    {
+      "id": "a",
+      "villaCoverage": {
+        "default": 50,
+        "byLevel": {
+          "1499": 101
+        },
+        "byResidence": {
+          "3174": 75
+        }
+      },
+      "residenceEffects": {
+        "1499": {
+          "999101": 50
+        }
+      },
+      "publicCoverages": {
+        "1499": {
+          "999102": 50
+        }
+      },
+      "harbour": {
+        "warehouse": 999103,
+        "tradingSpots": 3,
+        "item": {
+          "item": 999104,
+          "boosted": false
+        }
+      },
+      "publicCoverage": 100
+    }
+  ]
+}

@@ -45,6 +45,32 @@ test.describe('trade route indicators (U3)', () => {
         await expect(tip).toBeVisible();
     });
 
+    test('offload and utilization columns show only while a route has indicators', async ({ page }) => {
+        // No game route matches Ostia -> Cumae.
+        await loadRouteDoc(page, twoRoutes(), [{ from: 'Ostia', to: 'Cumae', amount: 1 }]);
+        await openTradeDialog(page);
+        const header = (key: string) => page.locator(`#trade-calc-table th[data-sort-key="${key}"]`);
+        const cells = () => page.locator('#trade-calc-table tbody tr').first().locator('td').count();
+        const headers = () => page.locator('#trade-calc-table thead th').count();
+        await expect(header('amount')).toHaveCount(1);
+        await expect(header('offload')).toHaveCount(0);
+        await expect(header('utilization')).toHaveCount(0);
+        await expect(page.locator('#trade-calc-table .trade-offload, #trade-calc-table .trade-utilization')).toHaveCount(0);
+        expect(await cells()).toBe(await headers());
+
+        // A second route with a matching game route brings the columns back, also for the row without values.
+        await page.evaluate(() => {
+            const view = (window as any).view;
+            const island = (name: string) => view.islands().find((i: any) => i.name() === name);
+            const first = view.tradeManager.routes()[0];
+            view.tradeManager.add(new first.constructor(2137, island('Roma'), island('Ostia'), 1));
+        });
+        await expect(header('offload')).toHaveCount(1);
+        await expect(header('utilization')).toHaveCount(1);
+        await expect(page.locator('#trade-calc-table .trade-unavailable')).toHaveCount(1);
+        expect(await cells()).toBe(await headers());
+    });
+
     test('the number columns have right-aligned headers', async ({ page }) => {
         await loadRouteDoc(page, twoRoutes(), [{ ...ROMA_OSTIA, amount: 1 }]);
         await openTradeDialog(page);
@@ -75,9 +101,11 @@ test.describe('trade route indicators (U3)', () => {
     });
 
     test('unavailable shows its reason and the source-production triangle is untouched', async ({ page }) => {
-        await loadRouteDoc(page, { routes: [simpleRoute(1, 'a1', 'a2')], visits: visitsAt(1, 'a2', [0, 10]) }, [{ ...ROMA_OSTIA, amount: 1 }]);
+        // The second route has enough visits, so the indicator columns show.
+        const doc = { routes: [simpleRoute(1, 'a1', 'a2'), simpleRoute(2, 'a1', 'a3')], visits: [...visitsAt(1, 'a2', [0, 10]), ...visitsAt(2, 'a3', GAPS)] };
+        await loadRouteDoc(page, doc, [{ ...ROMA_OSTIA, amount: 1 }, { ...ROMA_CUMAE, amount: 1 }]);
         await openTradeDialog(page);
-        const row = page.locator('#trade-calc-table tbody tr').first();
+        const row = page.locator('#trade-calc-table tbody tr', { hasText: 'Ostia' });
         await expect(row.locator('.trade-unavailable')).toBeVisible();
         await row.locator('.trade-unavailable').focus();
         await expect(row.locator('.trade-unavailable .prod-tip')).toContainText(/fewer than 2/i);

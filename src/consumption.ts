@@ -142,8 +142,7 @@ export class PopulationLevelNeed {
             // rather than a fresh island.assetsMap lookup: reading the observable keeps this reactive to
             // the effect's scaling/availability and avoids touching assetsMap (which is unset while the
             // Island is still constructing). This computed is only ever read lazily (UI / getVisibleNeeds).
-            const effect = gated.gatingEffect();
-            return !effect || !effect.available() || effect.scaling() !== 1;
+            return !residenceNeeds.some(rn => rn.requiresItem === undefined || rn.hasEffectiveGrant());
         });
         this.available = ko.pureComputed(() => this.need.available());
         this.coverage = ko.pureComputed(() => this.need.isBuilding
@@ -325,12 +324,18 @@ export class ResidenceNeed {
      * no requiresItem and are never gated. Until initDemands resolves gatingEffect, a gated need is
      * treated as inactive (0 consumption / residents) rather than dereferencing an unset assetsMap.
      */
+    hasEffectiveGrant(): boolean {
+        const effect = this.gatingEffect();
+        return !!effect && effect.available() && this.residence.buffs().some(b =>
+            b.parent === effect && b.effectiveScaling() === 1
+            && (b.buff.additionalNeeds.includes(this.need.product) || b.buff.providedNeedUpgrade.includes(this.need.guid)));
+    }
+
     private gatingEffectInactive(): boolean {
         if (this.requiresItem === undefined) {
             return false;
         }
-        const effect = this.gatingEffect();
-        return !effect || !effect.available() || effect.scaling() !== 1;
+        return !this.hasEffectiveGrant();
     }
 
     /**

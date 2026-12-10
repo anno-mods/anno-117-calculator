@@ -10,7 +10,12 @@ import { AREA_BUFF_GUIDS, NILE_FLOOD_EFFECT, NILE_FLOOD_SESSION, VOLCANO_EFFECTS
 import { buildMaterials, makeClassifier } from "./materials";
 import { assignIslandIds } from "./matching";
 import { isDeviceSetting } from "./scopes";
+import { factoriesByProduct, fallbackProducer } from "./producers";
+import { amountOf, isGovernorSupplier, mergeSupplier } from "./preserved";
 import { ALL_ISLANDS, versionCalculator } from "../util";
+import type { Factory } from "../factories";
+import type { Product } from "../production";
+import type { Island } from "../world";
 import {
     BuildingEntry,
     DocumentExt,
@@ -34,6 +39,7 @@ const FORMAT = "anno117-exchange";
 const FORMAT_VERSION = "1.0";
 const EXTENSION = "calculator";
 const NEED_CONSUMPTION_KEY = "settings.needConsumption";
+const DORMANT_VOLCANO_PHASE = 145352;
 // Pointer segments whose value is a list: a missing list is recreated as a list when a preserved entry returns into it.
 const LIST_KEYS = new Set(["items", "effects", "residenceItems"]);
 // A preserved entry of the island's residenceItems list; these return in index order (see restoreIslandExt).
@@ -51,6 +57,8 @@ const RE_RESIDENCE_ITEM = /^residenceItem\.(\d+)\.state$/;
 const RE_AREA_COVERAGE = /^(\d+)\[(\d+)\]\.coverage$/;
 const RE_PUBLIC_COVERAGE = /^(\d+)\[(\d+)\]\.publicCoverage$/;
 const RE_NOTES = /^(\d+)\.notes$/;
+const RE_MANUAL_PRODUCTIVITY = /^(\d+)\.manualProductivity$/;
+const RE_EXTRA_DEMAND = /^(\d+)\.extraDemand$/;
 const RE_DEFAULT_SUPPLIER = /^(\d+)\.defaultSupplier\.(type|id)$/;
 const RE_GLOBAL_EFFECT = /^(\d+)\.scaling$/;
 const RE_SESSION_EFFECT = /^session\.(\d+)\.effect\.(\d+)\.scaling$/;
@@ -97,11 +105,6 @@ function readJson(key: string): unknown {
 
 function clone<T>(v: T): T {
     return v === undefined ? v : (JSON.parse(JSON.stringify(v)) as T);
-}
-
-// A supplier naming a governor and no island (the classification of import-trade.ts).
-function isGovernorSupplier(s: Supplier): boolean {
-    return typeof s.governor === "number" && s.island === undefined;
 }
 
 // Tolerance when comparing the stored governor supply with the imported sum (the input rounds, KTD7).
@@ -172,6 +175,22 @@ interface Route {
     isDefault: boolean;
 }
 
+// The routes of one receiving island and product as an import entry.
+interface Group {
+    island: string;
+    name: string;
+    product: number;
+    suppliers: Supplier[];
+    entered: boolean;
+}
+
+// A preserved entry that no longer holds, with the governor suppliers it still contributes.
+interface ChangedEntry {
+    kept: PreservedImport;
+    b: BuiltIsland;
+    governors: Supplier[];
+}
+
 interface BuiltIsland {
     name: string;
     id: string;
@@ -197,7 +216,7 @@ class Exporter {
     private readonly boostable = new Set<number>(this.params.items.filter((i) => (i.boostBuffs ?? []).length > 0).map((i) => i.guid));
     private readonly explicitFullyUtilize = new Set<number>();
     // product -> factories that output it (the import states R51 for them when the island receives the product)
-    private readonly factoriesOf = new Map<number, number[]>();
+    private readonly factoriesOf: Map<number, number[]>;
     private readonly areaBuffs = new Set<number>(AREA_BUFF_GUIDS);
     private readonly defaultSession: number | undefined = this.params.sessions.length ? this.params.sessions[0].guid : undefined;
 
@@ -209,9 +228,7 @@ class Exporter {
             for (const region of Object.keys(m.endFactories)) this.explicitFullyUtilize.add(m.endFactories[region]);
         }
         for (const m of this.moduleGuids) this.explicitFullyUtilize.add(m);
-        for (const f of this.params.factories) {
-            for (const o of f.outputs) this.factoriesOf.set(o.product, [...(this.factoriesOf.get(o.product) ?? []), f.guid]);
-        }
+        this.factoriesOf = factoriesByProduct(this.params.factories);
     }
 
     private note(code: string, message: string, island?: string, detail?: Record<string, unknown>): void {
@@ -300,7 +317,9 @@ class Exporter {
         this.documentScope(doc, built, routes);
 
         for (const c of this.documentExt.captured) {
-            if (c.pointer === "/history" || c.pointer === "/live") continue;
+            // Import entries are generated: their positions are not the file's, and what the file states about an entry
+            // returns with its preserved copy.
+            if (c.pointer === "/history" || c.pointer === "/live" || c.pointer.startsWith("/trade/imports/")) continue;
             this.restore(root, c.pointer, clone(c.value));
         }
         this.restoreHistoryAndLive(doc);
@@ -358,6 +377,7 @@ class Exporter {
         let publicCoverage: number | undefined;
         const residenceEffects: Record<string, Record<string, number>> = {};
         const publicCoverages: Record<string, Record<string, number>> = {};
+        const extraDemand: Record<string, number> = {};
         // island effects named by the heroicEffect of an equipped item
         const activated = new Set<number>();
 
@@ -410,6 +430,12 @@ class Exporter {
                     }
                 } else if (n >= 1) {
                     (factory(target).effects ??= []).push(guid);
+                }
+            } else if ((m = RE_MANUAL_PRODUCTIVITY.exec(key))) {
+                const n = toNum(v);
+                if (n !== undefined) {
+                    if (n !== 0) factory(parseInt(m[1], 10)).manualProductivity = n;
+                    handled.add(key);
                 }
             } else if ((m = RE_AQUEDUCT.exec(key))) {
                 const n = toNum(v);
@@ -475,6 +501,11 @@ class Exporter {
                 if (m[2] === "type") entry.type = String(v);
                 else entry.id = String(v);
                 defaults.set(g, entry);
+            } else if ((m = RE_EXTRA_DEMAND.exec(key))) {
+                const n = toNum(v);
+                if (n === undefined || !this.products.has(parseInt(m[1], 10))) continue;
+                handled.add(key);
+                if (n > 0) extraDemand[m[1]] = n;
             } else if ((m = RE_NOTES.exec(key))) {
                 const g = parseInt(m[1], 10);
                 if (typeof v !== "string") continue;
@@ -515,6 +546,8 @@ class Exporter {
             handled.add(keys.defaultSupplierType(g));
             handled.add(keys.defaultSupplierId(g));
         }
+
+        this.unstoredProducers(name, store, buildings, defaults, defaultTargets, products);
 
         // The governor supply of a product returns through the governor suppliers of its preserved import entry (R6, R8);
         // without such an entry the stored value stays a raw key.
@@ -562,6 +595,7 @@ class Exporter {
         if (Object.keys(residenceEffects).length) out.residenceEffects = residenceEffects;
         if (Object.keys(publicCoverages).length) out.publicCoverages = publicCoverages;
         if (publicCoverage !== undefined) out.publicCoverage = publicCoverage;
+        if (Object.keys(extraDemand).length) out.extraDemand = extraDemand;
 
         // Everything the core format has no place for goes to ext.calculator.store, key by key.
         const raw: Json = {};
@@ -577,6 +611,29 @@ class Exporter {
             holder[EXTENSION] = calc;
         }
         return { name, id, store, ext, out };
+    }
+
+    // R9: a factory default the calculator holds without storing it is stated where it differs from the specification's
+    // fallback (the factory type with the most buildings), which a reader would otherwise apply.
+    private unstoredProducers(
+        name: string,
+        store: Json,
+        buildings: Record<string, BuildingEntry>,
+        stored: Map<number, unknown>,
+        defaultTargets: Set<string>,
+        products: Record<string, { producer?: Guid | "none"; notes?: string }>,
+    ): void {
+        const island = window.view?.islands?.().find((i: Island) => i.name() === name);
+        if (!island) return;
+        for (const [product, factories] of this.factoriesOf) {
+            if (stored.has(product) || defaultTargets.has(`${product}|${name}`)) continue;
+            const fallback = fallbackProducer(factories, (f) => buildings[String(f)]?.built ?? 0);
+            if (fallback === undefined) continue;
+            const supplier = (island.assetsMap.get(product) as Product | undefined)?.defaultSupplier();
+            if (!supplier || supplier.type !== "factory") continue;
+            const guid = (supplier as Factory).guid;
+            if (guid !== fallback && store[keys.defaultSupplierType(product)] === undefined) (products[String(product)] ??= {}).producer = guid;
+        }
     }
 
     private noteHeroic(item: number, into: Set<number>): void {
@@ -596,6 +653,8 @@ class Exporter {
             else this.restore(root, g.pointer, clone(g.value), out.id);
         }
         for (const c of ext.captured) {
+            const manual = /^\/factories\/(\d+)\/manualProductivity$/.exec(c.pointer);
+            if (manual && store[keys.manualProductivity(parseInt(manual[1], 10))] !== undefined) continue;
             if (RE_RESIDENCE_ENTRY.test(c.pointer)) {
                 residenceEntries.push({ pointer: c.pointer, value: c.value });
             } else if (c.pointer === "/moduleAttachments") {
@@ -713,23 +772,29 @@ class Exporter {
                 }
             }
         }
+        // research (CD6: basis "applied"): a discovery is researched when all its effects have the value `research`
+        // implies (1, or the repeat count). Those effects are exchanged through `research` only (R4).
+        const research: Json = { basis: "applied" };
+        const researched: number[] = [];
+        const counts: Record<string, number> = {};
+        const derived: number[] = [];
+        for (const d of buildDiscoveries(this.params.techs)) {
+            if (d.effects.length === 0) continue;
+            const values = d.effects.map((e) => global.get(e) ?? 0);
+            const implied = d.repeatable ? Math.max(...values) : 1;
+            if (implied <= 0 || values.some((v) => v !== implied)) continue;
+            researched.push(d.tech);
+            if (d.repeatable) counts[String(d.tech)] = implied;
+            derived.push(...d.effects);
+        }
+        for (const g of derived) delete globalOut[String(g)];
+
         const effects: Json = {};
         if (Object.keys(globalOut).length) effects.global = globalOut;
         if (Object.keys(bySession).length) effects.bySession = bySession;
         if (Object.keys(effects).length) doc.effects = effects;
         this.areaBuffValues = areaBuffs;
 
-        // research (CD6: basis "applied"): a discovery is researched when all its effects are on
-        const research: Json = { basis: "applied" };
-        const researched: number[] = [];
-        const counts: Record<string, number> = {};
-        for (const d of buildDiscoveries(this.params.techs)) {
-            if (d.effects.length === 0) continue;
-            const values = d.effects.map((e) => global.get(e));
-            if (values.some((v) => v === undefined || v <= 0)) continue;
-            researched.push(d.tech);
-            if (d.repeatable) counts[String(d.tech)] = Math.max(...(values as number[]));
-        }
         const rx = this.documentExt.research;
         if (rx?.unmatched) for (const g of rx.unmatched) if (!researched.includes(g)) researched.push(g);
         if (rx?.unmatchedCounts) for (const k of Object.keys(rx.unmatchedCounts)) if (counts[k] === undefined) counts[k] = rx.unmatchedCounts[k];
@@ -790,7 +855,8 @@ class Exporter {
     // CD7: the calculator applies the volcano effects and the planner its setting; neither overwrites the other's
     // block. A preserved setting the import could not apply (no level or no effect list, or switched off) stays as it
     // is. A complete one is updated only when the stored effects no longer say what it says (the user edited them).
-    // Without a preserved setting the level and the unlocked effects are derived from the stored effects.
+    // Without a preserved setting the level and the unlocked effects are derived from the stored effects, and the setting
+    // states that the volcano is on in its dormant phase, where the soil effects apply at their full level (R10).
     // A file never carries level 0: with every effect at 0 the setting is written as `enabled: false`, keeping a
     // preserved level and effect list; the stored unlocked set becomes the effect list (a calculator round trip keeps
     // it). A preserved switched-off setting is updated only when an effect is above 0 again.
@@ -815,6 +881,10 @@ class Exporter {
             const sameSet = before !== undefined && before.length === unlocked.length && unlocked.every((e) => before.includes(e));
             if (complete && base.level === level && sameSet) return base;
             if (off) base.enabled = true;
+            if (!hasPreserved) {
+                base.enabled = true;
+                base.phase = DORMANT_VOLCANO_PHASE;
+            }
             base.level = level;
             base.effects = sameSet ? before : unlocked;
             return base;
@@ -849,13 +919,6 @@ class Exporter {
         const names = new Set(nameToId.keys());
 
         // every route of a receiving island and product is a supplier (R54, KTD9)
-        interface Group {
-            island: string;
-            name: string;
-            product: number;
-            suppliers: Supplier[];
-            entered: boolean;
-        }
         const groups = new Map<string, Group>();
         for (const r of routes) {
             const to = nameToId.get(r.to);
@@ -873,16 +936,18 @@ class Exporter {
             groups.set(key, g);
         }
 
-        // preserved import entries (governor and non-player suppliers, cycles, ambiguous defaults, R52, CD10)
+        // preserved import entries (supplier attributes, governor and non-player suppliers, cycles, ambiguous defaults,
+        // R52, CD10)
         const heldByPair = new Map<string, TradeImport>();
         const heldOrder: string[] = [];
-        // Governor suppliers of entries that no longer hold: they follow the island suppliers of the generated entry (KTD5).
-        const governorsByPair = new Map<string, { island: string; product: number; suppliers: Supplier[] }>();
+        // Entries that no longer hold: their basis, supplier fields and governors merge into the entry generated from the
+        // routes (R1, R2).
+        const changedByPair = new Map<string, ChangedEntry>();
         for (const b of built) {
             const list = Array.isArray(b.ext.preservedImports) ? b.ext.preservedImports : [];
             for (const kept of list) {
                 const pair = `${b.name}|${kept.restore.product}`;
-                if (heldByPair.has(pair) || governorsByPair.has(pair)) continue;
+                if (heldByPair.has(pair) || changedByPair.has(pair)) continue;
                 const amountsValid = this.governorAmountsValid(kept, b.store);
                 if (this.holds(kept, b.name, b.store, routes, names)) {
                     const entry = this.pruneEntry(kept.entry);
@@ -892,20 +957,11 @@ class Exporter {
                         heldOrder.push(pair);
                     }
                 } else {
+                    const defaultKept = this.defaultMatches(kept, b.store);
                     const governors = (kept.entry.suppliers ?? []).filter(isGovernorSupplier).map((s) => clone(s));
-                    if (governors.length) {
-                        for (const s of governors) delete s.default;
-                        if (!this.defaultMatches(kept, b.store) || !amountsValid) this.stripGovernorAmounts(governors, kept.restore.product, b);
-                        governorsByPair.set(pair, { island: b.id, product: kept.restore.product, suppliers: governors });
-                    }
-                    if (kept.reasons.some((r) => r !== "governor-supplier")) {
-                        this.note(
-                            "import-entry-dropped",
-                            `The preserved supplier data of product ${kept.restore.product} on ${b.name} is not exported: the routes or the default supplier changed since the import.`,
-                            b.id,
-                            { product: kept.restore.product, reasons: kept.reasons },
-                        );
-                    }
+                    if (!defaultKept) for (const s of governors) delete s.default;
+                    if (!defaultKept || !amountsValid) this.stripGovernorAmounts(governors, kept.restore.product, b);
+                    changedByPair.set(pair, { kept, b, governors });
                 }
             }
         }
@@ -931,14 +987,24 @@ class Exporter {
                 placed.add(key);
                 continue;
             }
-            const governors = governorsByPair.get(key);
-            const entry: TradeImport = { island: g.island, product: g.product, suppliers: governors ? [...g.suppliers, ...governors.suppliers] : g.suppliers };
+            const changed = changedByPair.get(key);
+            if (changed) {
+                entries.push(this.changedEntry(changed, g, routes.filter((r) => r.to === g.name && r.product === g.product), names, nameToId));
+                placed.add(key);
+                continue;
+            }
+            const entry: TradeImport = { island: g.island, product: g.product, suppliers: g.suppliers };
             if (g.entered) entry.basis = "entered";
             entries.push(entry);
-            if (governors) placed.add(key);
         }
         for (const pair of heldOrder) if (!placed.has(pair)) entries.push(heldByPair.get(pair) as TradeImport);
-        for (const [pair, g] of governorsByPair) if (!placed.has(pair)) entries.push({ island: g.island, product: g.product, suppliers: g.suppliers });
+        // Entries without any route left: the governors stay.
+        for (const [pair, c] of changedByPair) {
+            if (placed.has(pair)) continue;
+            const governorsOnly: Group = { island: c.b.id, name: c.b.name, product: c.kept.restore.product, suppliers: [], entered: false };
+            const entry = this.changedEntry(c, governorsOnly, [], names, nameToId);
+            if (entry.suppliers?.length) entries.push(entry);
+        }
         for (const kept of this.documentExt.preservedImports) {
             const entry = this.pruneEntry(kept.entry);
             if (entry) entries.push(entry);
@@ -951,6 +1017,61 @@ class Exporter {
         if (t?.visits !== undefined) trade.visits = this.pruneByIsland(clone(t.visits), "visits");
         if (t?.governorHarbours !== undefined) trade.governorHarbours = this.pruneByIsland(clone(t.governorHarbours), "governorHarbours");
         if (Object.keys(trade).length) doc.trade = trade;
+    }
+
+    // The entry of a receiving island and product whose preserved copy no longer holds (R1, R2, R3): the suppliers come
+    // from the routes, completed with the fields the file states about the same supplier; a floor the import or its
+    // allocation computed is not written as `amount`; `basis` is the file's while the suppliers are the imported ones and
+    // no floor was set by hand; a governor stays the default while no island supplier is.
+    private changedEntry(c: ChangedEntry, g: Group, current: Route[], names: Set<string>, nameToId: Map<string, string>): TradeImport {
+        const { kept, b } = c;
+        const file = Array.isArray(kept.entry.suppliers) ? kept.entry.suppliers : [];
+        const expected = kept.restore.routes;
+        // The imported route a current one continues: same source, or an imported source that was renamed since.
+        const imported = (r: Route): PreservedImport["restore"]["routes"][number] | undefined =>
+            expected.find((e) => e.from === r.from) ?? expected.find((e) => !names.has(e.from) && e.userSetAmount === r.amount);
+        const unchanged = current.length === expected.length && current.every((r) => imported(r)?.userSetAmount === r.amount);
+
+        const suppliers: Supplier[] = [];
+        for (const s of g.suppliers) {
+            const own = file.find((f) => f.island === s.island);
+            const merged = mergeSupplier(s, own);
+            const route = current.find((r) => nameToId.get(r.from) === s.island);
+            const stated = kept.entry.basis === "entered" && own?.amount === s.amount;
+            if (merged.amount !== undefined && route && !stated && imported(route)?.userSetAmount === merged.amount) delete merged.amount;
+            suppliers.push(merged);
+        }
+        const governors = c.governors.map((s) => ({ ...s }));
+        if (suppliers.some((s) => s.default === true)) for (const s of governors) delete s.default;
+
+        // Unknown members of the entry stay; its total `amount` described the imported supplies.
+        const entry: TradeImport = { ...clone(kept.entry), island: g.island, product: g.product, suppliers: [...suppliers, ...governors] };
+        delete entry.amount;
+        delete entry.basis;
+        if (unchanged && kept.entry.basis !== undefined) entry.basis = kept.entry.basis;
+        else if (suppliers.some((s) => s.amount !== undefined)) entry.basis = "entered";
+        this.noteLost(kept, b, file, suppliers);
+        return this.pruneEntry(entry) ?? { ...entry, suppliers: [] };
+    }
+
+    // What of a preserved entry the merged entry no longer carries: suppliers that are no route (non-player, self,
+    // unapplied), planned amounts a route does not hold and, for a cycle or an ambiguous default, the file's default.
+    private noteLost(kept: PreservedImport, b: BuiltIsland, file: Supplier[], exported: Supplier[]): void {
+        const special = kept.reasons.filter((r) => r !== "governor-supplier" && r !== "supplier-attributes");
+        if (!special.length) return;
+        const byId = new Map(exported.map((s) => [s.island, s]));
+        const suppliers = kept.preserved.filter((s) => !isGovernorSupplier(s) && !(typeof s.island === "string" && byId.has(s.island))).length;
+        // An amount of a supplier that stays; a supplier the user removed takes its amount along.
+        const amounts = special.includes("amount-kept")
+            ? file.filter((f) => typeof f.island === "string" && amountOf(f) > 0 && byId.has(f.island) && byId.get(f.island)?.amount !== f.amount).length
+            : 0;
+        if (!suppliers && !amounts && !special.includes("cycle") && !special.includes("ambiguous-default")) return;
+        this.note(
+            "import-entry-dropped",
+            `Supplier data of product ${kept.restore.product} on ${b.name} is not exported: the routes or the default supplier changed since the import.`,
+            b.id,
+            { product: kept.restore.product, reasons: special, suppliers, amounts },
+        );
     }
 
     // CD10: a preserved entry returns only while the routes, the default supplier and the shared passive amount are

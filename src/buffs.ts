@@ -30,6 +30,11 @@ export class AppliedBuff {
     public available: KnockoutComputed<boolean>;
     public visible: KnockoutComputed<boolean>;
     public scaling: KnockoutObservable<number>;
+    public blockedBy: KnockoutComputed<AppliedBuff[]>;
+    public isBlocked: KnockoutComputed<boolean>;
+    public isPartiallyBlocked: KnockoutComputed<boolean>;
+    public effectiveCoverage: KnockoutComputed<number>;
+    public effectiveScaling: KnockoutComputed<number>;
     public coverage: KnockoutObservable<number> | KnockoutComputed<number>;
     public isBoostBuff: boolean;
     // For an item base equipment, resolves to the boost buff while the slot is Boosted, else the base buff.
@@ -76,6 +81,22 @@ export class AppliedBuff {
         else
             this.scaling = ko.observable(0); // indicates wheter item/effect is not applied (0), applied (1), multiple times applied (> 1); child class updates this value
 
+        this.coverage = coverage ?? FULL_COVERAGE;
+        this.blockedBy = ko.pureComputed(() => this.target.buffs().filter(other =>
+            other !== this && other.buff.blocksBuffs.includes(this.buff.guid)
+            && other.scaling() > 0 && other.coverage() > 0));
+        // Share of the target the buff still reaches: blockers take away the share they cover themselves.
+        this.effectiveCoverage = ko.pureComputed(() => {
+            const blocked = this.blockedBy().reduce((sum, other) => sum + other.coverage(), 0);
+            const rest = this.coverage() - Math.min(1, blocked);
+            return blocked === 0 ? this.coverage() : (rest > 1e-9 ? rest : 0);
+        });
+        this.isBlocked = ko.pureComputed(() =>
+            this.scaling() > 0 && this.blockedBy().length > 0 && this.effectiveCoverage() === 0);
+        this.isPartiallyBlocked = ko.pureComputed(() =>
+            this.scaling() > 0 && this.blockedBy().length > 0 && this.effectiveCoverage() > 0);
+        this.effectiveScaling = ko.pureComputed(() => this.isBlocked() ? 0 : this.scaling());
+
         if (this.buff.replaceWorkforce && 'connectedWorkforce' in this.target && (this.target as any).connectedWorkforce &&
             (this.target as any).connectedWorkforce.guid == this.buff.replaceWorkforce.oldWorkforce.guid) // better compare guids, if buff is global and uses a different instance of the same workforce
             this.replacingWorkforce = _assetsMap.get(this.buff.replaceWorkforce.newWorkforce.guid);
@@ -99,43 +120,40 @@ export class AppliedBuff {
         }
 
         this.baseProductivityUpgrade = ko.pureComputed(() => {
-            return this.scaling() * this.buff.baseProductivityUpgrade;
+            return this.effectiveScaling() * this.buff.baseProductivityUpgrade;
         });
 
         this.productivityUpgrade = ko.pureComputed(() => {
-            return this.scaling() * this.buff.productivityUpgrade;
+            return this.effectiveScaling() * this.buff.productivityUpgrade;
         });
 
 
         this.fuelDurationPercent = ko.pureComputed(() => {
-            return this.scaling() * this.buff.fuelDurationPercent;
+            return this.effectiveScaling() * this.buff.fuelDurationPercent;
         });
 
         
         this.workforceMaintenanceFactorUpgrade = ko.pureComputed(() => {
-            return this.scaling() * this.buff.workforceMaintenanceFactorUpgrade;
+            return this.effectiveScaling() * this.buff.workforceMaintenanceFactorUpgrade;
         });
 
         this.fertilityPercent = ko.pureComputed(() => {
-            return this.scaling() * this.buff.fertilityPercent;
+            return this.effectiveScaling() * this.buff.fertilityPercent;
         });
 
-        // Share of residences in range (0..1). It scales the values of residence buffs only and never the
-        // effect scaling, which stays 0/1 so gated needs keep their `scaling() === 1` test.
-        this.coverage = coverage ?? FULL_COVERAGE;
 
         this.populationBonus = ko.pureComputed(() => {
-            return this.scaling() * this.buff.population * this.coverage();
+            return this.effectiveScaling() * this.buff.population * this.effectiveCoverage();
         });
 
         this.consumptionModifierInPercent = ko.pureComputed(() => {
-            return this.scaling() * this.buff.consumptionModifierInPercent * this.coverage();
+            return this.effectiveScaling() * this.buff.consumptionModifierInPercent * this.effectiveCoverage();
         });
 
         this.goodConsumptionUpgrade = ko.pureComputed(() => {
-            if (this.scaling() <= 0)
+            if (this.effectiveScaling() <= 0)
                 return [];
-            const share = this.coverage();
+            const share = this.effectiveCoverage();
             if (share === 1)
                 return this.buff.goodConsumptionUpgrade; // original array: effects without coverage keep their identity
             return this.buff.goodConsumptionUpgrade.map(e => ({ product: e.product, amountInPercent: e.amountInPercent * share }));
@@ -179,16 +197,40 @@ export class AppliedBuff {
         this.target.addBuff(this);
     }
 
-    /**
-     * Value per residence that the buff adds to the attribute while the need of the given product is supplied
-     * (`needAttributes` entries with that attribute; Population adds residents), scaled like `populationBonus`.
-     */
+    /** Applications rendered in one source row, including the selected boosted item variant. */
+    displayBuffs(): AppliedBuff[] {
+        if (this.parent instanceof Item && !this.isBoostBuff) {
+            const boosted = this.target.buffs().find(b => b.parent === this.parent && b.isBoostBuff && b.scaling() > 0);
+            return [boosted ?? this];
+        }
+        return [this];
+    }
+
+    /** Potential values remain visible while switched off or blocked. */
+    displayValues() {
+        const scale = this.parent instanceof Effect && !this.parent.slotStates ? (this.scaling() || 1) : 1;
+        return {
+            ...this.buff,
+            baseProductivityUpgrade: scale * this.buff.baseProductivityUpgrade,
+            productivityUpgrade: scale * this.buff.productivityUpgrade,
+            fuelDurationPercent: scale * this.buff.fuelDurationPercent,
+            workforceMaintenanceFactorUpgrade: scale * this.buff.workforceMaintenanceFactorUpgrade,
+            fertilityPercent: scale * this.buff.fertilityPercent,
+        };
+    }
+
+    blockingText(): string {
+        const names = [...new Set(this.blockedBy().map(b => b.parent.name()))].join(', ');
+        const text = this.isPartiallyBlocked() ? view.texts.buffPartiallyBlockedBy : view.texts.buffBlockedBy;
+        return text.name().replace('%0', names);
+    }
+
     needAttribute(productGuid: number, attributeId: string): number {
         let sum = 0;
         for (const entry of this.buff.needAttributes)
             if (entry.productGuids.indexOf(productGuid) !== -1)
                 sum += entry.attributes[attributeId] ?? 0;
-        return sum * this.scaling() * this.coverage();
+        return sum * this.effectiveScaling() * this.effectiveCoverage();
     }
 }
 
@@ -243,7 +285,7 @@ export class ExtraGoodProduction {
         // [[prev val, timestamp], [prev prev val, timestamp]]
         this.amountHistory = [];
         this.amount = ko.computed(() => {
-            const val = this.item.scaling() * defaultAmount * this.factory.throughput() / this.additionalOutputCycle;
+            const val = this.item.effectiveScaling() * defaultAmount * this.factory.throughput() / this.additionalOutputCycle;
 
             if (this.amountHistory.length && Math.abs(val - this.amountHistory[0][0]) < ACCURACY)
                 return this.amountHistory[0][0];

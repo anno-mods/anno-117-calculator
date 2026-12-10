@@ -66,15 +66,14 @@ export class TradeRoutesViewModel {
     public readonly calcSort = ko.observable({ key: 'from', dir: 1 } as TradeSort);
     public readonly gameSort = ko.observable({ key: 'name', dir: 1 } as TradeSort);
 
-    /** Header columns in cell order; a column without key is not sortable. */
-    public readonly calcColumns = [
+    private readonly allCalcColumns = [
         { key: 'from', title: 'tradeColSource' },
         { key: '', title: '' },
         { key: 'to', title: 'tradeColDestination' },
         { key: 'good', title: 'tradeFilterGood' },
         { key: 'amount', title: 'tradeColAmount', right: true },
-        { key: 'offload', title: 'tradeRequiredOffload', right: true },
-        { key: 'utilization', title: 'tradeUtilization', right: true },
+        { key: 'offload', title: 'tradeRequiredOffload', right: true, indicator: true },
+        { key: 'utilization', title: 'tradeUtilization', right: true, indicator: true },
         { key: '', title: '' },
         { key: '', title: '' },
     ];
@@ -90,6 +89,10 @@ export class TradeRoutesViewModel {
     private previous: FilterState | null = null;
     private infos: { analysis: RouteAnalysis; list: GameRouteInfo[] } | null = null;
 
+    /** Whether any calculator route has indicators; without one their columns are left out. Filters do not change it. */
+    public readonly hasIndicators: KnockoutComputed<boolean>;
+    /** Header columns in cell order; a column without key is not sortable. */
+    public readonly calcColumns: KnockoutComputed<{ key: string; title: string; right?: boolean; indicator?: boolean }[]>;
     public readonly calcByKey: KnockoutComputed<Map<string, TradeRoute[]>>;
     public readonly islandOptions: KnockoutComputed<{ value: string; label: string }[]>;
     public readonly goodOptions: KnockoutComputed<{ value: number; label: string }[]>;
@@ -112,6 +115,9 @@ export class TradeRoutesViewModel {
         $(document).on('shown.bs.tab', '#trade-routes-management-dialog [data-toggle="tab"]', (e: any) => {
             this.tab($(e.target).attr('data-target') === '#trade-tab-game' ? 'game' : 'calc');
         });
+
+        this.hasIndicators = ko.pureComputed(() => (tm().routes() as TradeRoute[]).some((r) => r.indicators().available));
+        this.calcColumns = ko.pureComputed(() => this.allCalcColumns.filter((c) => !c.indicator || this.hasIndicators()));
 
         this.calcByKey = ko.pureComputed(() => {
             const map = new Map<string, TradeRoute[]>();

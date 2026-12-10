@@ -13,6 +13,8 @@ interface ManifestEntry {
     valid: boolean;
     class?: 'envelope' | 'schema' | 'semantic';
     reason?: string;
+    // A tolerant reader (the calculator's hand-written one) may accept this schema failure (spec/format.md).
+    tolerantReader?: 'accept';
     expect?: { code?: string; path?: string; keyword?: string };
 }
 
@@ -93,7 +95,7 @@ test.describe('conformance: invalid fixtures are rejected by class', () => {
                 expect(errs.some((e) => e.path === exp.path && e.keyword === exp.keyword), JSON.stringify(errs.slice(0, 5))).toBe(true);
                 // The runtime reader (KTD7) does not run the full schema: it either rejects the file or reports the value as a problem.
                 const flagged = 'error' in plan || ((plan as Json).problems as Json[]).length > 0;
-                expect(flagged, `${entry.file}: ${entry.reason}`).toBe(true);
+                if (entry.tolerantReader !== 'accept') expect(flagged, `${entry.file}: ${entry.reason}`).toBe(true);
             } else {
                 // semantic: the schema accepts the file; the reader names the violation by code, as an error or as a problem
                 expect(errs, 'the schema cannot express this rule').toEqual([]);

@@ -91,6 +91,7 @@ export interface RouteSlot {
     mode: "load" | "unload" | string;
     slot?: number;
     amount?: number;
+    ghost?: boolean;
     [key: string]: unknown;
 }
 
@@ -110,7 +111,7 @@ export interface RouteShip {
 }
 
 export interface TradeRoute {
-    id: string;
+    id: string | number;
     name?: string;
     manual?: boolean;
     stations?: RouteStation[];
@@ -558,7 +559,9 @@ export type PreservedImportReason =
     | "unknown-product"
     | "receiver-unavailable"
     // An island supplier carried a planned amount that the import did not write as a floor (R19a); the entry keeps it.
-    | "amount-kept";
+    | "amount-kept"
+    // The entry holds what the routes cannot: its basis, supplier fields, or the floors the import wrote.
+    | "supplier-attributes";
 
 // What the import wrote for one receiving island and product (CD10): the exporter restores a preserved entry
 // only while the stored state still equals this.
@@ -584,6 +587,12 @@ export interface PreservedImport {
     // The suppliers of the entry that the import did not write as routes (governor, non-player, self).
     preserved: Supplier[];
     restore: TradeRestore;
+    // Set by the import on every entry it writes into an island store; the allocation after the import rewrites the
+    // `restore` snapshot of marked entries and removes the mark.
+    pendingRestore?: boolean;
+    // Set by the import: a governor of the entry supplies from its harbour rate, computed once by the allocation after
+    // the import (src/trade-allocation.ts), which removes the mark.
+    pendingGovernor?: boolean;
 }
 
 export interface TradeIslandPlan {

@@ -389,9 +389,7 @@ class IslandPlanner {
                 this.store[key] = value;
                 this.ext.moduleWritten[key] = value;
             }
-            if (entry.manualProductivity !== undefined) {
-                this.captureModelled(`${base}/manualProductivity`, entry.manualProductivity);
-            }
+            this.store[keys.manualProductivity(f)] = entry.manualProductivity ?? 0;
         }
     }
 

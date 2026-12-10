@@ -60,15 +60,15 @@
                                         <td>
                                             <!-- ko if: $parent.isPopulationBuff -->
                                             <span data-bind="text: '+' + formatNumber($data.buffScaling)"></span>
-                                            <img class="icon-sm icon-light" src="../icons/icon_resource_population.png" />
+                                            <img class="icon-sm icon-light" src="icons/icon_resource_population.png" />
                                             <!-- /ko -->
                                             <!-- ko if: $parent.isConsumptionModifier -->
                                             <span data-bind="text: formatNumber(-$data.buffScaling) + ' %'"></span>
-                                            <img class="icon-sm icon-light" src="../icons/icon_marketplace_2d_light.png" />
+                                            <img class="icon-sm icon-light" src="icons/icon_marketplace_2d_light.png" />
                                             <!-- /ko -->
                                             <!-- ko ifnot: $parent.isPopulationBuff || $parent.isConsumptionModifier -->
                                             <span data-bind="text: formatNumber($data.buffScaling, true) + ' %'"></span>
-                                            <img class="icon-sm icon-light" src="../icons/icon_2d_productivity_0.webp" />
+                                            <img class="icon-sm icon-light" src="icons/icon_2d_productivity_0.webp" />
                                             <!-- /ko -->
                                         </td>                                    
                                     </tr>

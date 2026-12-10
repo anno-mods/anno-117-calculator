@@ -252,9 +252,9 @@ export class VillaItemsViewModel {
         this.columns = [
             { key: 'state', title: () => texts().villaColState.name(), icon: undefined, withText: false },
             { key: 'name', title: () => texts().villaColItem.name(), icon: undefined, withText: false },
-            { key: 'targets', title: () => texts().villaColTargets.name(), icon: '../icons/icon_house_white.png', withText: false },
+            { key: 'targets', title: () => texts().villaColTargets.name(), icon: 'icons/icon_house_white.png', withText: false },
             ...attributes.map((a): VillaColumn => ({ key: 'attr:' + a.id, title: () => a.name(), icon: a.icon, withText: false })),
-            { key: 'consumption', title: () => texts().villaColConsumption.name(), icon: '../icons/icon_marketplace_2d_light.png', withText: false },
+            { key: 'consumption', title: () => texts().villaColConsumption.name(), icon: 'icons/icon_marketplace_2d_light.png', withText: false },
             { key: 'additional', title: () => texts().villaColAdditional.name(), icon: undefined, withText: true },
         ];
 

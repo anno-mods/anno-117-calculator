@@ -63,11 +63,6 @@ export interface BuffValues {
     addedFertility?: Fertility;
 }
 
-/** Productivity of one list entry in percentage points: base additions plus productivity upgrades. */
-function pointsOf(values: BuffValues): number {
-    return values.baseProductivityUpgrade + values.productivityUpgrade;
-}
-
 /**
  * One row of the range effect or permanent effect group: all buffs one effect applies to the consumer. The
  * values of a range row are the raw buff values (like an item row, shown while the toggle is Off), the values
@@ -151,6 +146,14 @@ export class EffectBoostRow {
         });
     }
 
+    displayBuffs(): AppliedBuff[] {
+        return this.applied();
+    }
+
+    isActive(): boolean {
+        return this.applied().some(b => b.effectiveScaling() > 0);
+    }
+
     /** Extra goods of all buffs of the effect on the consumer; undefined when there are none. */
     get extraGoods(): ExtraGoodProduction[] | undefined {
         const goods = this.applied().flatMap(b => b.extraGoods ?? []);
@@ -179,6 +182,7 @@ export interface ProductivityBreakdown {
     timeLimitedEffects: number;
     modules: number;
     aqueduct: number;
+    manualProductivity: number;
     /** (100 + base additions) * (100 + upgrades) / 100, in percent, before the fertility factor. */
     sum: number;
     fertilityFactor: number;
@@ -234,32 +238,29 @@ export class FactoryBoostSources {
         this.hasAny = ko.pureComputed(() => this.itemRows().length > 0 || this.rangeRows().length > 0 || this.permanentRows().length > 0);
 
         this.count = ko.pureComputed(() => {
-            let n = this.permanentRows().length;
+            let n = this.permanentRows().filter(r => r.isActive()).length + (consumer.manualProductivity() !== 0 ? 1 : 0);
             for (const b of this.itemRows())
-                if (itemState(b)() > 0)
+                if (b.displayBuffs().some(applied => applied.effectiveScaling() > 0))
                     n++;
             for (const r of this.rangeRows())
-                if (r.state!() === 1)
+                if (r.isActive())
                     n++;
             return n;
         });
 
         this.net = ko.pureComputed(() => {
-            let sum = 0;
-            for (const b of this.itemRows())
-                if (itemState(b)() > 0)
-                    sum += pointsOf(b.activeBuff!());
-            for (const r of this.rangeRows())
-                if (r.state!() === 1)
-                    sum += pointsOf(r.activeBuff());
-            for (const r of this.permanentRows())
-                sum += pointsOf(r.activeBuff());
-            return sum;
+            const applications = [
+                ...this.itemRows().flatMap(b => b.displayBuffs()),
+                ...this.rangeRows().flatMap(r => r.applied()),
+                ...this.permanentRows().flatMap(r => r.applied()),
+            ];
+            return consumer.manualProductivity() + applications.reduce((sum, b) =>
+                sum + b.baseProductivityUpgrade() + b.productivityUpgrade(), 0);
         });
 
         this.breakdown = ko.pureComputed(() => {
             let baseSum = 0;
-            let upgradeSum = 0;
+            let upgradeSum = consumer.manualProductivity();
             const parts = { items: 0, rangeEffects: 0, permanentEffects: 0, timeLimitedEffects: 0, modules: 0, aqueduct: 0 };
 
             // one running sum in the order of Consumer.boostSubscription keeps the total equal to boost()
@@ -295,6 +296,7 @@ export class FactoryBoostSources {
                 baseAdditions: baseSum,
                 upgrades: upgradeSum,
                 ...parts,
+                manualProductivity: consumer.manualProductivity(),
                 sum: ((100 + baseSum) * (100 + upgradeSum)) / 100,
                 fertilityFactor: fertility,
                 total: computeProductivity(baseSum, upgradeSum, fertility),

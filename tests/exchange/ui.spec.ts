@@ -92,6 +92,41 @@ test.describe('exchange interface (U10)', () => {
         await expect(page.locator('#import-undo-button')).toBeVisible();
     });
 
+    // Islands that never had an exchange import or export get their id during the import, which schedules a save of the
+    // live island store. That save must not put the replaced data back before the reload.
+    test('an import over islands without an exchange id keeps the imported data', async ({ page }) => {
+        await open(page);
+        const file = (built: number) =>
+            JSON.stringify({
+                format: 'anno117-exchange', formatVersion: '1.0', generator: { name: 'ui-test' },
+                islands: [{ id: 'a', name: 'Alpha', session: LATIUM, buildings: { [FARM]: { built } } }],
+            });
+        const upload = async (built: number) => {
+            await openDownloadDialog(page);
+            const reloaded = page.waitForEvent('load');
+            await page.setInputFiles('#exchange-selector', { name: 'alpha.json', mimeType: 'application/json', buffer: Buffer.from(file(built)) });
+            await reloaded;
+            await appReady(page);
+            await expect(page.locator('#download-dialog')).toBeVisible();
+            await snapshot(page);
+        };
+        await upload(2);
+        await page.evaluate(() => {
+            const store = JSON.parse(localStorage.getItem('Alpha') as string);
+            delete store['exchange.islandId'];
+            localStorage.setItem('Alpha', JSON.stringify(store));
+        });
+        await page.reload();
+        await appReady(page);
+
+        await upload(7);
+        const built = await page.evaluate((farm: number) => {
+            const island = window.view.islands().find((i: Record<string, any>) => i.name() === 'Alpha');
+            return { stored: JSON.parse(localStorage.getItem('Alpha') as string)[`${farm}.buildings.constructed`], live: island.assetsMap.get(farm).buildings.constructed() };
+        }, FARM);
+        expect(built).toEqual({ stored: 7, live: 7 });
+    });
+
     test('a failed write keeps the page and the stored data and offers no Undo', async ({ page }) => {
         await open(page);
         await openDownloadDialog(page);

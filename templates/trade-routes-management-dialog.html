@@ -79,19 +79,19 @@
                                 <tr data-bind="attr: {'data-product': $data.product.guid}">
                                     <td>
                                         <span data-bind="if: $data.from.session">
-                                            <img src="../icons/icon_marketplace_2d_light.png" class="icon-sm icon-light" data-bind="attr: {src: $data.from.session.icon}" />
+                                            <img src="icons/icon_marketplace_2d_light.png" class="icon-sm icon-light" data-bind="attr: {src: $data.from.session.icon}" />
                                         </span>
                                         <a href="#" data-dismiss="modal" data-bind="text: $data.from.name, click: () => { $root.island($data.from); setTimeout(() => {$root.selectedProduct($data.fromIslandProduct);$('#product-config-dialog').modal('show')}, 500);}"></a>
                                     </td>
                                     <td><span>&rarr;</span></td>
                                     <td>
                                         <span data-bind="if: $data.to.session">
-                                            <img src="../icons/icon_marketplace_2d_light.png" class="icon-sm icon-light" data-bind="attr: {src: $data.to.session.icon}" />
+                                            <img src="icons/icon_marketplace_2d_light.png" class="icon-sm icon-light" data-bind="attr: {src: $data.to.session.icon}" />
                                         </span>
                                         <a href="#" data-dismiss="modal" data-bind="text: $data.to.name, click: () => {setTimeout(() => { $root.island($data.to); $root.selectedProduct($data.toIslandProduct);$('#product-config-dialog').modal('show')}, 500);}"></a>
                                     </td>
                                     <td>
-                                        <img class="icon-sm" src="../icons/icon_marketplace_2d_light.png" data-bind="attr: {src: $data.product.icon, alt: $data.product.name()}" />
+                                        <img class="icon-sm" src="icons/icon_marketplace_2d_light.png" data-bind="attr: {src: $data.product.icon, alt: $data.product.name()}" />
                                     </td>
                                     <td>
                                         <div class="float-right inline-list">
@@ -101,6 +101,7 @@
                                             <trade-route-amount params="supplier: $data"></trade-route-amount>
                                         </div>
                                     </td>
+                                    <!-- ko if: $root.tradeRoutes.hasIndicators() -->
                                     <td class="trade-offload text-right">
                                         <!-- ko if: $data.indicators().available -->
                                         <span class="prod-trigger" tabindex="0" data-bind="attr: {'aria-describedby': 'trade-tip-offload-' + $index()}">
@@ -135,10 +136,11 @@
                                         <span class="text-muted">&ndash;</span>
                                         <!-- /ko -->
                                     </td>
+                                    <!-- /ko -->
                                     <td>
                                         <!-- ko if: $root.tradeRoutes.gameRouteCount($data) > 0 -->
                                         <button type="button" class="btn btn-outline-secondary btn-sm trade-chip-game" data-bind="click: () => $root.tradeRoutes.showGameRoutes($data), attr: {title: $root.tradeRoutes.t('tradeShowGameRoutes'), 'aria-label': $root.tradeRoutes.t('tradeShowGameRoutes')}">
-                                            <img class="icon-sm icon-light" src="../icons/icon_trade_routes_0.webp" alt="" />
+                                            <img class="icon-sm icon-light" src="icons/icon_trade_routes_0.webp" alt="" />
                                             <span data-bind="text: $root.tradeRoutes.gameRouteCount($data)"></span>
                                         </button>
                                         <!-- /ko -->

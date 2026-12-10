@@ -84,19 +84,20 @@ test.describe('import plan: discoveries, effects, settings, materials (U7)', () 
         expect(codes(p)).toContain('research-not-mapped');
     });
 
-    test('a specific global effect wins over research and is written as given (AE19)', async ({ page }) => {
+    test('research wins over a global effect entry of a researched discovery; other entries are applied (R4)', async ({ page }) => {
         const p = await plan(
             page,
             doc({ research: { researched: [BEDROCK_TECH], counts: { [BEDROCK_TECH]: 5 } }, effects: { global: { [BEDROCK_EFFECT]: 2, 43620: 1 } } }),
         );
         const g = part(p, 'globalEffects');
-        expect(g[gk(BEDROCK_EFFECT)]).toBe(2);
+        expect(g[gk(BEDROCK_EFFECT)]).toBe(5);
         expect(g[gk(43620)]).toBe(1);
     });
 
-    test('a specific effect with value 0 overrides research', async ({ page }) => {
+    test('an effect of a researched discovery stated as 0 is on and reported once (R4)', async ({ page }) => {
         const p = await plan(page, doc({ research: { researched: [PLAIN_TECH] }, effects: { global: { [PLAIN_EFFECT]: 0 } } }));
-        expect(part(p, 'globalEffects')[gk(PLAIN_EFFECT)]).toBe(0);
+        expect(part(p, 'globalEffects')[gk(PLAIN_EFFECT)]).toBe(1);
+        expect(codes(p).filter((c) => c === 'research-effect-ignored')).toHaveLength(1);
     });
 
     test('specific obsidian effect in effects.bySession is kept next to the volcano setting; the difference is reported (CD7)', async ({ page }) => {

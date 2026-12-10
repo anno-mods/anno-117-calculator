@@ -164,7 +164,7 @@ export class Storage {
      * Uses debouncing to prevent excessive writes
      */
     save(): void {
-        if (this.savingScheduled)
+        if (this.savingScheduled || savingStopped)
             return;
 
         this.savingScheduled = true;
@@ -172,8 +172,18 @@ export class Storage {
         setTimeout(() => {
             this.savingScheduled = false;
             pendingSaves.delete(this);
-            localStorage.setItem(this.key, JSON.stringify(this.json, null, 4));
+            if (!savingStopped)
+                localStorage.setItem(this.key, JSON.stringify(this.json, null, 4));
         }, 0);
+    }
+
+    /**
+     * Drops every scheduled save and ignores later ones until the page reloads. For callers that replace the stored
+     * data and reload (exchange import and Undo): the live stores hold the replaced data and would write it back.
+     */
+    static stopSaving(): void {
+        savingStopped = true;
+        pendingSaves.clear();
     }
 
     /**
@@ -188,6 +198,8 @@ export class Storage {
 
 // Stores whose debounced save has not run yet.
 const pendingSaves = new Set<Storage>();
+// Set by Storage.stopSaving(); the reload that follows starts with it unset.
+let savingStopped = false;
 
 /**
  * Represents a region in the game: all sessions of a region have the same products, factories, residences.
@@ -1147,6 +1159,7 @@ export class Island {
                 persistFloat(p.passiveTradeSupplier, "userSetAmount", "passiveTrade.userSetAmount");
                 // Same key as keys.governorSupply in src/exchange/keys.ts
                 persistFloat(p, "governorSupply", p.guid + ".governorSupply");
+                persistFloat(p, "extraDemand", p.guid + ".extraDemand");
 
                 // Restore default supplier from localStorage
                 const typeKey = p.guid + ".defaultSupplier.type";
@@ -1349,6 +1362,7 @@ export class Island {
 
         for (let f of this.consumers) {
             persistBuildings(f);
+            persistFloat(f, "manualProductivity");
         }
 
         this.workforce = this.workforce.filter(w => w.demands().length);
@@ -1545,6 +1559,7 @@ export class Island {
 }
 
 export interface Constructible extends NamedElement{
+    buffs: KnockoutObservableArray<AppliedBuff>;
     associatedRegions: Region[];
     buildings: BuildingsCalc,
     island: Island

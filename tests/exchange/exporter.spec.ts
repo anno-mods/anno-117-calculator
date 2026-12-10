@@ -446,7 +446,7 @@ test.describe('exporter (U9)', () => {
         expect(out.report.some((r) => r.code === 'governor-amount-not-exported')).toBe(true);
     });
 
-    test('a changed route floor with supply and default unchanged: the governor follows the island suppliers with its amount, without a default flag (AE5, KTD5)', async ({ page }) => {
+    test('a changed route floor with supply and default unchanged: the governor follows the island suppliers with its amount and stays the default (AE5, R2)', async ({ page }) => {
         await load(page, governorFile({ default: true }));
         await page.evaluate(() => {
             const routes = JSON.parse(localStorage.getItem('tradeRoutes') as string);
@@ -459,14 +459,14 @@ test.describe('exporter (U9)', () => {
         const suppliers = breadEntry(out.document).suppliers as Json[];
         expect(suppliers.map((s) => s.island ?? s.governor)).toEqual(['ost', 777]);
         expect(suppliers[0].amount).toBe(3);
-        expect(suppliers[1]).toEqual({ governor: 777, amount: 4, share: 0.5, ext: { k: 1 } });
+        expect(suppliers[1]).toEqual({ governor: 777, amount: 4, default: true, share: 0.5, ext: { k: 1 } });
         expect(out.report.some((r) => r.code === 'governor-amount-not-exported')).toBe(false);
 
         // the export imports again without an ambiguous default
         const reimport = await load(page, JSON.stringify(out.document));
         expect(reimport.ok).toBe(true);
         const again = await exportDoc(page);
-        expect(breadEntry(again.document).suppliers).toContainEqual({ governor: 777, amount: 4, share: 0.5, ext: { k: 1 } });
+        expect(breadEntry(again.document).suppliers).toContainEqual({ governor: 777, amount: 4, default: true, share: 0.5, ext: { k: 1 } });
     });
 
     test('governor harbours return unchanged (AE6, R7)', async ({ page }) => {

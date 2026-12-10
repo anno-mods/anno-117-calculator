@@ -65,6 +65,8 @@ class EffectsPlanner {
     // DLC id -> effect GUIDs that switch it on at load (DLC.used, util.ts:424)
     private readonly dlcUse = new Map<string, number[]>();
     private readonly volcanoClamped: { session: number; effect: number; original: number }[] = [];
+    // Effects the researched discoveries set; entries of `effects.global` for them are not applied (R4).
+    private readonly researchDerived = new Set<number>();
     // `settings.volcano.effects` of a switched-off volcano, in the order of VOLCANO_EFFECTS.
     private volcanoOffUnlocked: number[] = [];
     private readonly research: ResearchExt = {};
@@ -157,6 +159,7 @@ class EffectsPlanner {
             if (scale <= 0) continue;
             for (const effect of d.effects) {
                 this.result.globalEffects[keys.globalEffectStoredKey(effect)] = scale;
+                this.researchDerived.add(effect);
                 this.noteDlc(effect, scale);
             }
         }
@@ -188,14 +191,20 @@ class EffectsPlanner {
         }
     }
 
-    // ---- specific effects (R39): they win over research and over the volcano and seasons settings ----
+    // ---- specific effects (R39): session effects win over the volcano and seasons settings; the effects of a
+    // researched discovery come from `research` only ----
 
     private specificGlobal(): void {
         const given = this.read.doc.effects?.global;
         if (!given) return;
+        const skipped: number[] = [];
         for (const key of Object.keys(given)) {
             const guid = parseInt(key, 10);
             const value = given[key];
+            if (this.researchDerived.has(guid)) {
+                skipped.push(guid);
+                continue;
+            }
             const cls = this.classify(guid, "global");
             if (cls === "ok") {
                 this.result.globalEffects[keys.globalEffectStoredKey(guid)] = value;
@@ -203,6 +212,9 @@ class EffectsPlanner {
             } else {
                 this.keepEffect(cls, guid, value, "global");
             }
+        }
+        if (skipped.length) {
+            this.add("approximated", "research-effect-ignored", `${skipped.length} entries of effects.global belong to researched discoveries; the values of the research lists apply.`, { effects: skipped });
         }
     }
 

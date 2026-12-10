@@ -82,7 +82,10 @@ const RE_FERTILITY = /^island\.fertility\.\d+\.checked$/;
 const RE_NOTES = /^(\d+)\.notes$/;
 const RE_EFFECT_COVERAGE = /^\d+\.effectCoverage$/;
 const RE_DEFAULT_SUPPLIER = /^\d+\.defaultSupplier\.(type|id)$/;
-const RE_PRODUCT_TRADE = /^\d+\.(governorSupply|passiveTrade\.userSetAmount)$/;
+// Trade-scope keys of one product besides its default supplier.
+const PRODUCT_TRADE = "governorSupply|extraDemand|passiveTrade\\.userSetAmount";
+const RE_PRODUCT_TRADE = new RegExp(`^\\d+\\.(${PRODUCT_TRADE})$`);
+const RE_PRODUCT_TRADE_KEY = new RegExp(`^(\\d+)\\.(defaultSupplier\\.(type|id)|${PRODUCT_TRADE})$`);
 const RE_RESIDENCE_ITEM = /^residenceItem\.\d+\.state$/;
 
 const ISLAND_IDENTITY_KEYS = new Set(["session", "exchange.islandId"]);
@@ -107,6 +110,7 @@ function classifyIslandKey(key: string, lk: ScopeLookups): ImportScope | null {
     if (RE_NEED.test(key) || RE_COVERAGE.test(key) || RE_EFFECT_COVERAGE.test(key)) return "residences";
     m = RE_SCALING.exec(key);
     if (m) return lk.itemOrEffect(parseInt(m[2], 10)) === "unknown" ? null : "modifiers";
+    if (/^\d+\.manualProductivity$/.test(key)) return "modifiers";
     if (RE_AQUEDUCT.test(key) || RE_ISLAND_EFFECT.test(key) || RE_FERTILITY.test(key) || RE_RESIDENCE_ITEM.test(key)) return "modifiers";
     if (RE_MODULE.test(key)) return "production";
     m = RE_NOTES.exec(key);
@@ -184,6 +188,7 @@ const ISLAND_POINTER_HEAD: Record<string, ImportScope | null> = {
     minimumStock: "trade",
     harbour: "trade",
     fleet: "trade",
+    extraDemand: "trade",
 };
 
 // `pointer` is relative to the island record. A building GUID the calculator does not know is kept with Production.
@@ -197,7 +202,7 @@ function classifyIslandPointer(pointer: string, lk: ScopeLookups): ImportScope |
         return lk.residences.has(g) ? "residences" : "production";
     }
     if (head === "factories") {
-        if (s.length >= 3 && (s[2] === "items" || s[2] === "effects" || s[2] === "aqueduct")) return "modifiers";
+        if (s.length >= 3 && (s[2] === "items" || s[2] === "effects" || s[2] === "aqueduct" || s[2] === "manualProductivity")) return "modifiers";
         return "production";
     }
     if (head === "products") {
@@ -265,8 +270,8 @@ export function classifyExtMember(level: "island" | "document", member: string):
     return lookup(level === "island" ? ISLAND_EXT_MEMBERS : DOCUMENT_EXT_MEMBERS, member);
 }
 
-// The product a Trade-scope island key belongs to (default supplier, governor supply, per-product passive amount), or null.
+// The product a Trade-scope island key belongs to (default supplier, governor supply, extra demand, per-product passive amount), or null.
 export function tradeKeyProduct(key: string): number | null {
-    const m = /^(\d+)\.(defaultSupplier\.(type|id)|governorSupply|passiveTrade\.userSetAmount)$/.exec(key);
+    const m = RE_PRODUCT_TRADE_KEY.exec(key);
     return m ? parseInt(m[1], 10) : null;
 }

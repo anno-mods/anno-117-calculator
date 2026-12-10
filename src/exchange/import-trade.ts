@@ -1,5 +1,5 @@
 // Import plan for trade and suppliers (U6): `trade.imports` -> `tradeRoutes` entries and default supplier keys,
-// governor amounts (`<product>.governorSupply`), preserved parts (routes, visits, governor suppliers, harbours, minimum stock, original import entries) and report
+// governor amounts (`<product>.governorSupply`), extra demand, preserved parts (routes, visits, governor suppliers, harbours, minimum stock, original import entries) and report
 // lines. Pure: no storage, no DOM (KTD1). Runs after planIslands, because `from`/`to` are the final unique island names.
 //
 // Stored route shape (src/trade.ts TradeRouteConfig): {productGUID, from, to, userSetAmount, isDefaultSupplier},
@@ -24,7 +24,9 @@ import {
     TradePlan,
     TradeRoute,
 } from "./types";
-import { deriveImports, hasShipRoutes } from "./derive-routes";
+import { deriveImports, flagGhostCargo, hasShipRoutes, ProducerAt } from "./derive-routes";
+import { builtIn, factoriesByProduct, fallbackProducer } from "./producers";
+import { amountOf, governorRates, mergeSupplier, rateKey, restoreSnapshot, suppliesFromHarbour } from "./preserved";
 
 type SupplierKind = "island" | "governor" | "unavailable" | "self";
 
@@ -41,14 +43,17 @@ function seg(key: string): string {
     return key.replace(/~/g, "~0").replace(/\//g, "~1");
 }
 
-function amountOf(s: Supplier): number {
-    return typeof s.amount === "number" && Number.isFinite(s.amount) && s.amount > 0 ? s.amount : 0;
-}
+// Supplier members the routes hold; everything else is kept with the preserved entry.
+const ROUTE_MEMBERS = new Set(["island", "share", "default", "amount"]);
 
 class TradePlanner {
     private readonly byId = new Map<string, IslandPlan>();
     private readonly products = new Set<number>();
-    private readonly factoriesOf = new Map<number, number[]>();
+    private readonly factoriesOf: Map<number, number[]>;
+    // `trade.governorHarbours` rates per governor and product.
+    private readonly rates: Map<string, number>;
+    // The routes of the file with `ghost: true` on the slots of ghost cargo (R11); the preserved routes stay as read.
+    private readonly flagged: TradeRoute[];
     private readonly routes: StoredTradeRoute[] = [];
     private readonly routeKeys = new Set<string>();
     // product -> receiving island key -> supplying island key, for default routes only
@@ -79,13 +84,14 @@ class TradePlanner {
             this.result.islands[isl.key] = { store: {}, ext: { preservedImports: [], guids: [] } };
         }
         for (const p of ctx.params.products) this.products.add(p.guid);
-        for (const f of ctx.params.factories) {
-            for (const o of f.outputs) {
-                const list = this.factoriesOf.get(o.product) ?? [];
-                if (!list.includes(f.guid)) list.push(f.guid);
-                this.factoriesOf.set(o.product, list);
-            }
-        }
+        this.factoriesOf = factoriesByProduct(ctx.params.factories);
+        this.rates = governorRates(read.doc.trade?.governorHarbours);
+        const fileIslands = new Map(read.doc.islands.map((i) => [i.id, i]));
+        const producerAt: ProducerAt = (island, product) => {
+            const file = fileIslands.get(island);
+            return file ? (this.factoriesOf.get(product) ?? []).some((f) => builtIn(file, f) > 0) : undefined;
+        };
+        this.flagged = flagGhostCargo(read.doc.trade?.routes ?? [], read.doc.trade?.visits ?? [], producerAt);
     }
 
     private add(kind: ReportKind, code: string, message: string, island?: string, detail?: Record<string, unknown>): void {
@@ -97,11 +103,15 @@ class TradePlanner {
 
     run(): TradePlan {
         for (const isl of this.plan.islands) this.minimumStock(isl);
-        for (const isl of this.plan.islands) this.products_(isl);
+        for (const isl of this.plan.islands) {
+            this.products_(isl);
+            this.extraDemand(isl);
+        }
         this.derivedActive = this.recalc && hasShipRoutes(this.read.doc);
         const imports = this.derivedActive ? this.effectiveImports() : (this.read.doc.trade?.imports ?? []);
         this.seedKeptRoutes(imports);
         imports.forEach((e) => this.processImport(e));
+        for (const isl of this.plan.islands) this.producerFallback(isl);
         this.routeReport();
         this.finish();
         return this.result;
@@ -115,6 +125,23 @@ class TradePlanner {
         this.result.islands[isl.key].ext.minimumStock = stock;
         const n = Object.keys(stock).length;
         if (n > 0) this.add("carried-through", "minimum-stock", `Minimum stock of ${n} goods is kept unchanged; the calculator does not apply it.`, isl.id, { goods: n });
+    }
+
+    // extraDemand[p] -> `<p>.extraDemand` (R5); other leaves are kept and written back on export.
+    private extraDemand(isl: IslandPlan): void {
+        const out = this.result.islands[isl.key];
+        const map: unknown = isl.file.extraDemand;
+        if (typeof map !== "object" || map === null || Array.isArray(map)) return;
+        for (const [key, value] of Object.entries(map)) {
+            const g = /^\d+$/.test(key) ? parseInt(key, 10) : NaN;
+            if (this.products.has(g) && typeof value === "number" && Number.isFinite(value) && value >= 0) {
+                out.store[keys.extraDemand(g)] = value;
+                continue;
+            }
+            const pointer = `/extraDemand/${seg(key)}`;
+            out.ext.guids.push({ pointer, value });
+            this.add("carried-through", "unknown-guid", `Extra demand ${key} is not a quantity of a product in the calculator's data; kept and written back on export.`, isl.id, { pointer });
+        }
     }
 
     // products[p].producer -> `<p>.defaultSupplier.type/.id` (KTD13), notes -> `<p>.notes`.
@@ -150,13 +177,35 @@ class TradePlanner {
         }
     }
 
+    // The calculator keys of `islands[].ext.calculator.store`, which the import restores unless a core key states them.
+    private ownStore(isl: IslandPlan): Record<string, unknown> {
+        return (isl.file.ext?.calculator as { store?: Record<string, unknown> } | undefined)?.store ?? {};
+    }
+
+    // R9: a product without `producer` gets the specification's fallback, the factory type with the most buildings of the
+    // good on the island, unless a route or another default of the file applies. With nothing built nothing is written and
+    // the calculator picks its own default.
+    private producerFallback(isl: IslandPlan): void {
+        const store = this.result.islands[isl.key].store;
+        const own = this.ownStore(isl);
+        for (const [product, factories] of this.factoriesOf) {
+            if (!this.products.has(product) || isl.file.products?.[String(product)]?.producer !== undefined) continue;
+            const key = keys.defaultSupplierType(product);
+            if (store[key] !== undefined || own[key] !== undefined || this.defaults.get(product)?.has(isl.key)) continue;
+            const factory = fallbackProducer(factories, (f) => builtIn(isl.file, f));
+            if (factory === undefined) continue;
+            store[key] = "factory";
+            store[keys.defaultSupplierId(product)] = String(factory);
+        }
+    }
+
     // ---- effective imports and kept routes ----
 
     // R18, R20: with the derivation active the island suppliers, the residual and the entered floors come from the routes;
     // governor, non-player and passive suppliers of the file's entries for the same island and product stay as listed.
     private effectiveImports(): TradeImport[] {
         const trade = this.read.doc.trade as Trade;
-        const derived = deriveImports(trade.routes ?? [], trade.visits ?? []);
+        const derived = deriveImports(this.flagged, trade.visits ?? []);
         const byPair = new Map<string, TradeImport[]>();
         for (const e of trade.imports ?? []) {
             const key = `${e.island}|${e.product}`;
@@ -178,18 +227,29 @@ class TradePlanner {
                 if (e.basis !== "entered") continue;
                 for (const s of Array.isArray(e.suppliers) ? e.suppliers : []) if (typeof s.island === "string" && amountOf(s) > 0) entered.set(s.island, amountOf(s));
             }
+            const listed = file.flatMap((e) => (Array.isArray(e.suppliers) ? e.suppliers : []));
             const suppliers: Supplier[] = (d.suppliers ?? []).map((s) => {
                 const amount = typeof s.island === "string" ? entered.get(s.island) : undefined;
-                return amount === undefined ? s : { ...s, amount };
+                return mergeSupplier(
+                    amount === undefined ? s : { ...s, amount },
+                    listed.find((f) => f.island === s.island),
+                );
             });
+            // A governor the file flags default stays the default: the derived routes are then ordinary routes. Any other
+            // non-island default yields to the derived residual.
+            const extras = nonIsland(file);
+            const governorDefault = extras.some((s) => typeof s.governor === "number" && s.default === true);
+            const unflag = (list: Supplier[], keep: (s: Supplier) => boolean): Supplier[] =>
+                list.map((s) => {
+                    if (s.default !== true || keep(s)) return s;
+                    const copy: Supplier = { ...s };
+                    delete copy.default;
+                    return copy;
+                });
             const hasDefault = suppliers.some((s) => s.default === true);
-            const extras = nonIsland(file).map((s) => {
-                if (!hasDefault || s.default !== true) return s;
-                const copy: Supplier = { ...s };
-                delete copy.default;
-                return copy;
-            });
-            out.push({ island: d.island, product: d.product, basis: entered.size > 0 ? "entered" : "planned", suppliers: [...suppliers, ...extras] });
+            const islands = governorDefault ? unflag(suppliers, () => false) : suppliers;
+            const others = unflag(extras, (s) => (governorDefault ? typeof s.governor === "number" : !hasDefault));
+            out.push({ island: d.island, product: d.product, basis: entered.size > 0 ? "entered" : "planned", suppliers: [...islands, ...others] });
         }
         for (const [key, list] of byPair) {
             if (used.has(key)) continue;
@@ -221,7 +281,9 @@ class TradePlanner {
             const to = keyOf.get(r.to) ?? r.to;
             if (produced.has(`${r.productGUID}|${to}`)) continue;
             this.routeKeys.add(`${r.productGUID}|${from}|${to}`);
-            if (r.isDefaultSupplier) this.setDefault(r.productGUID, from, to);
+            // A built producer the file names takes the default from the kept route (src/exchange/merge.ts).
+            const receiver = this.plan.islands.find((i) => i.key === to);
+            if (r.isDefaultSupplier && !(receiver && this.builtProducerIsDefault(receiver, r.productGUID))) this.setDefault(r.productGUID, from, to);
         }
     }
 
@@ -242,6 +304,7 @@ class TradePlanner {
             },
         };
         if (receiver) {
+            kept.pendingRestore = true;
             this.result.islands[receiver.key].ext.preservedImports.push(kept);
             this.pending.push({ island: receiver, kept });
         } else {
@@ -294,10 +357,32 @@ class TradePlanner {
         const islandSuppliers = cls.filter((c) => c.kind === "island");
 
         let governorSum = 0;
+        let pendingGovernor = false;
         if (governors.length) {
             reasons.push("governor-supplier");
             const supplying = governors.filter((c) => amountOf(c.s) > 0);
-            const idle = governors.filter((c) => amountOf(c.s) === 0);
+            const harbour = governors.filter((c) => suppliesFromHarbour(e, c.s));
+            const idle = governors.filter((c) => amountOf(c.s) === 0 && !suppliesFromHarbour(e, c.s));
+            // A default governor leaves the island suppliers without a default route: the allocation after the import
+            // writes their floors, with or without a harbour rate.
+            if (islandSuppliers.length && harbour.some((c) => c.s.default === true)) pendingGovernor = true;
+            for (const c of harbour) {
+                const rate = this.rates.get(rateKey(c.s.governor as number, e.product));
+                if (rate === undefined) {
+                    this.add("not-mapped", "governor-rate-missing", `Governor ${c.s.governor} has no harbour rate for product ${e.product}; it supplies nothing to ${receiver.name}.`, receiver.id, {
+                        governor: c.s.governor,
+                        product: e.product,
+                    });
+                    continue;
+                }
+                pendingGovernor = true;
+                this.add("approximated", "governor-supply-computed", `Governor ${c.s.governor} supplies product ${e.product} to ${receiver.name} from its harbour rate of ${rate} t/min, as far as the demand is open; the supply is computed after the import.`, receiver.id, {
+                    governor: c.s.governor,
+                    product: e.product,
+                    island: receiver.name,
+                    rate,
+                });
+            }
             const pair = `${e.product}|${receiver.key}`;
             if (supplying.length && this.governorPairs.has(pair)) {
                 this.add("not-mapped", "duplicate-import-entry", `Product ${e.product} on ${receiver.name} already has governor supply from an earlier entry; the repeated governor amounts are ignored.`, receiver.id, {
@@ -319,14 +404,14 @@ class TradePlanner {
                 this.result.islands[receiver.key].store[keys.governorSupply(e.product)] = governorSum;
             }
             if (idle.length) {
-                this.add("not-mapped", "governor-supplier", `${idle.length} governor supplier(s) of product ${e.product} on ${receiver.name} carry no amount; they are kept and supply nothing.`, receiver.id, {
+                this.add("not-mapped", "governor-supplier", `${idle.length} governor supplier(s) of product ${e.product} on ${receiver.name} carry no amount, are not the default or surplus supplier and the entry is not measured; they are kept and supply nothing.`, receiver.id, {
                     product: e.product,
                     governors: idle.map((c) => c.s.governor),
                 });
             }
         }
         if (residual && residual.kind === "governor") {
-            this.add("not-mapped", "governor-default", `The residual supplier of product ${e.product} on ${receiver.name} is a governor; no default route is written and the product's default supplier is left as it is.`, receiver.id, {
+            this.add("not-mapped", "governor-default", `The residual supplier of product ${e.product} on ${receiver.name} is a governor; no default route is written. The governor covers what the island suppliers cannot, as far as it has an amount or a harbour rate.`, receiver.id, {
                 product: e.product,
                 governor: residual.s.governor,
             });
@@ -418,7 +503,13 @@ class TradePlanner {
         }
 
         if (written > 0 || degraded) this.localProducer(receiver, e.product);
-        if (reasons.length) this.preserve(receiver, e, reasons, preserved).restore.governorSupply = governorSum;
+        // The entry is also kept for what the routes cannot hold: its basis, supplier fields and the floors written now
+        // (the allocation after the import sets others, which must not read as floors the user entered).
+        if (!reasons.length && (written > 0 || e.basis !== undefined || suppliers.some((s) => Object.keys(s).some((k) => !ROUTE_MEMBERS.has(k))))) reasons.push("supplier-attributes");
+        if (!reasons.length) return;
+        const kept = this.preserve(receiver, e, reasons, preserved);
+        kept.restore.governorSupply = governorSum;
+        if (pendingGovernor) kept.pendingGovernor = true;
     }
 
     // The residual supplier of KTD9 / R54.
@@ -452,14 +543,11 @@ class TradePlanner {
 
     // The file names a producer of the product and the island has built it.
     private builtProducerIsDefault(receiver: IslandPlan, product: number): boolean {
-        // The producer is a core field (products[].producer) or, for goods the exporter leaves to the calculator's own
-        // block, a default-supplier key of ext.calculator.store.
-        const core = this.result.islands[receiver.key].store;
-        const own = (receiver.file.ext?.calculator as { store?: Record<string, unknown> } | undefined)?.store ?? {};
-        const type = core[keys.defaultSupplierType(product)] ?? own[keys.defaultSupplierType(product)];
-        if (type !== "factory") return false;
-        const id = core[keys.defaultSupplierId(product)] ?? own[keys.defaultSupplierId(product)];
-        const built = receiver.file.buildings?.[String(id)]?.built;
+        // Only the core field (products[].producer) names a producer. A factory key in ext.calculator.store is the choice
+        // a default trade route displaced (the exporter leaves it there) and must not take the default from that route.
+        const store = this.result.islands[receiver.key].store;
+        if (store[keys.defaultSupplierType(product)] !== "factory") return false;
+        const built = receiver.file.buildings?.[String(store[keys.defaultSupplierId(product)])]?.built;
         return typeof built === "number" && built > 0;
     }
 
@@ -496,14 +584,16 @@ class TradePlanner {
         const routes = trade.routes ?? [];
         const visits = trade.visits ?? [];
         const harbours = trade.governorHarbours ?? [];
+        const harbourReport = (): void => {
+            if (!harbours.length) return;
+            this.add("carried-through", "governor-harbours", `${harbours.length} governor harbours are kept unchanged; their rates supply the governors that state no amount.`, undefined, { harbours: harbours.length });
+        };
         if (this.derivedActive) {
             this.add("approximated", "routes-derived", `The supplier sets, residual suppliers and floors of ${routes.length} routes are derived from the route data; governor, non-player and passive suppliers come from the imports (R18, R20).`, undefined, {
                 routes: routes.length,
                 visits: visits.length,
             });
-            if (harbours.length) {
-                this.add("carried-through", "governor-harbours", `${harbours.length} governor harbours are kept unchanged and not applied.`, undefined, { harbours: harbours.length });
-            }
+            harbourReport();
             return;
         }
         if (routes.length || visits.length) {
@@ -512,9 +602,7 @@ class TradePlanner {
                 visits: visits.length,
             });
         }
-        if (harbours.length) {
-            this.add("carried-through", "governor-harbours", `${harbours.length} governor harbours are kept unchanged and not applied.`, undefined, { harbours: harbours.length });
-        }
+        harbourReport();
         if (routes.length === 0) return;
 
         for (const r of routes) {
@@ -529,7 +617,7 @@ class TradePlanner {
             this.add("not-mapped", "routes-not-derived", `The file has routes and no imports; the calculator does not derive imports from routes, so no route is written.`, undefined, { routes: routes.length });
             return;
         }
-        this.disagreement(routes, trade.imports);
+        this.disagreement(this.flagged, trade.imports);
     }
 
     // R49: imports is the plan input. The topology of the routes is compared with the imports only for roles that
@@ -551,7 +639,8 @@ class TradePlanner {
                     const target = sl.mode === "load" ? loads : sl.mode === "unload" ? unloads : undefined;
                     if (!target) continue;
                     const set = target.get(sl.product) ?? new Set<string>();
-                    set.add(st.island);
+                    // Ghost cargo expects no import (R11).
+                    if (sl.ghost !== true) set.add(st.island);
                     target.set(sl.product, set);
                     touched.add(`${sl.product}|${st.island}`);
                     const k = `${sl.product}|${ri}`;
@@ -590,13 +679,9 @@ class TradePlanner {
         for (const kept of all) {
             const island = receivers.get(kept);
             if (!island) continue;
-            kept.restore.routes = this.routes
-                .filter((r) => r.productGUID === kept.restore.product && r.to === island.key)
-                .map((r) => ({ from: r.from, to: r.to, userSetAmount: r.userSetAmount, isDefaultSupplier: r.isDefaultSupplier }));
             const store = this.result.islands[island.key].store;
-            const type = store[keys.defaultSupplierType(kept.restore.product)];
-            const id = store[keys.defaultSupplierId(kept.restore.product)];
-            kept.restore.defaultSupplier = typeof type === "string" && typeof id === "string" ? { type, id } : null;
+            const own = this.ownStore(island);
+            Object.assign(kept.restore, restoreSnapshot(this.routes, (k) => store[k] ?? own[k], island.key, kept.restore.product));
         }
     }
 }

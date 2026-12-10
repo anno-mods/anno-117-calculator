@@ -94,6 +94,21 @@ test.describe('undo snapshot (U5)', () => {
         expect(JSON.parse(after['A'])[`${SAWMILL}.buildings.constructed`]).toBe(5);
     });
 
+    test('a save of a live island that is pending at Undo does not replace the restored data', async ({ page }) => {
+        await snapshotAndImport(page, incoming(40));
+        await page.reload();
+        await page.waitForFunction(() => window.view && window.view.island() && window.exchange);
+        await settle(page);
+        const reloaded = page.waitForEvent('load');
+        await page.evaluate((key) => {
+            window.view.islands().find((i: any) => i.name() === 'A').storage.setItem(key, 99);
+            window.exchange.undo.restoreSnapshot();
+        }, `${RESIDENCE}.buildings.constructed`);
+        await reloaded;
+        await page.waitForFunction(() => window.view && window.view.island() && window.exchange);
+        expect(JSON.parse((await dump(page))['A'])[`${RESIDENCE}.buildings.constructed`]).toBe(1);
+    });
+
     test('the snapshot survives a reload in the same tab and is absent in a new tab', async ({ page }) => {
         await snapshotAndImport(page, incoming(40));
         expect(await page.evaluate(() => window.exchange.undo.hasSnapshot())).toBe(true);

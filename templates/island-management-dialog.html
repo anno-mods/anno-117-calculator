@@ -57,7 +57,7 @@
                             </td>
                             <td>
                                 <div data-bind="if: $data.session">
-                                    <img src="../icons/icon_marketplace_2d_light.png" class="icon-sm icon-light" data-bind="attr: {src: $data.session.icon}" />
+                                    <img src="icons/icon_marketplace_2d_light.png" class="icon-sm icon-light" data-bind="attr: {src: $data.session.icon}" />
                                 </div>
                             </td>
                             <td data-bind="text: $data.name"></td>
@@ -84,26 +84,26 @@
                             <td>
                                 <div class="inline-list">
                                     <div class="mr-2" data-bind="if: $data.session">
-                                        <img src="../icons/icon_marketplace_2d_light.png" class="icon-sm icon-light" data-bind="attr: {src: $data.session.icon}" />
+                                        <img src="icons/icon_marketplace_2d_light.png" class="icon-sm icon-light" data-bind="attr: {src: $data.session.icon}" />
                                     </div>
                                     <a href="#" data-dismiss="modal" data-bind="text: $data.name, click: () => $root.island($data)"></a>
                                 </div>
                             </td>
                             <td>
                                 <span class="ui-tier-unit-icon" data-bind="with: $data.selectedPatron()">
-                                    <img class="icon-sm" src="../icons/icon_marketplace_2d_light.png" data-bind="attr: { src: $data.icon ? $data.icon : null, alt: $data.name, title: $data.name }">
+                                    <img class="icon-sm" src="icons/icon_marketplace_2d_light.png" data-bind="attr: { src: $data.icon ? $data.icon : null, alt: $data.name, title: $data.name }">
                                 </span>
                             </td>
                             <td>
                                 <div class="inline-list">
                                     <span class="mr-3">
-                                        <img class="icon-sm" src="../icons/icon_3d_population.webp">
+                                        <img class="icon-sm" src="icons/icon_3d_population.webp">
                                     </span>
                                     <span data-bind="if: !$data.top2Population().length">0</span>
                                     <!-- ko foreach: $data.top2Population -->
                                     <span class="inline-list">
                                         <span class="ui-tier-unit-icon" class="mr-3">
-                                            <img class="icon-sm" src="../icons/icon_marketplace_2d_light.png" data-bind="attr: { src: $data.icon ? $data.icon : null, alt: $data.name }">
+                                            <img class="icon-sm" src="icons/icon_marketplace_2d_light.png" data-bind="attr: { src: $data.icon ? $data.icon : null, alt: $data.name }">
 
                                         </span>
                                         <span class="mr-3" data-bind="text: formatNumber($data.residents())"></span>
@@ -114,13 +114,13 @@
                             <td>
                                 <div class="inline-list">
                                     <span class="mr-3">
-                                        <img class="icon-sm" src="../icons/icon_3d_construction_main_group_construction_0.webp">
+                                        <img class="icon-sm" src="icons/icon_3d_construction_main_group_construction_0.webp">
                                     </span>
                                     <span data-bind="if: !$data.top5Factories().length">0</span>
                                     <!-- ko foreach: $data.top5Factories -->
                                     <span class="inline-list">
                                         <span class="mr-1">
-                                            <img class="icon-sm" src="../icons/icon_marketplace_2d_light.png" data-bind="attr: { src: $data.icon ? $data.icon : null, alt: $data.name }">
+                                            <img class="icon-sm" src="icons/icon_marketplace_2d_light.png" data-bind="attr: { src: $data.icon ? $data.icon : null, alt: $data.name }">
 
                                         </span>
                                         <span class="mr-3" data-bind="text: $root.settings.missingBuildingsHighlight.checked() ? $data.buildings.constructed() : Math.ceil($data.buildings.required())"></span>
@@ -133,7 +133,7 @@
                                     <button class="btn btn-secondary btn-sm"
                                         data-bind="click: () => $data.fertilitiesExpanded(!$data.fertilitiesExpanded()),
                                                    css: { active: $data.fertilitiesExpanded() }">
-                                        <img class="icon-sm" src="../icons/icon_2d_fertility_0.webp"></img>
+                                        <img class="icon-sm" src="icons/icon_2d_fertility_0.webp"></img>
                                     </button>
                                     <button class="btn btn-secondary btn-sm" data-bind="click: () => $root.islandManager.startRename($data)">
                                         <span class="fa fa-pencil"> </span>

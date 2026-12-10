@@ -631,6 +631,90 @@ export const texts: Record<string, Record<string, string>> = {
         japanese: "この量を変更しても、エクスポートには総督が残りますが、その量は含まれません。",
         korean: "이 수량을 변경하면 내보내기에 총독은 유지되지만 수량은 포함되지 않습니다."
     },
+    manualProductivity: {
+        english: "Manual productivity modifier",
+        french: "Modificateur manuel de productivité",
+        polish: "Ręczna korekta produktywności",
+        spanish: "Modificador manual de productividad",
+        italian: "Modificatore manuale di produttività",
+        german: "Manueller Produktivitätsmodifikator",
+        brazilian: "Modificador manual de produtividade",
+        russian: "Ручная поправка производительности",
+        simplified_chinese: "手动生产力修正",
+        traditional_chinese: "手動生產力修正",
+        japanese: "生産性の手動補正",
+        korean: "수동 생산성 보정"
+    },
+    manualProductivityHint: {
+        english: "Adds percentage points to this building type on this island. Negative values reduce productivity.",
+        french: "Ajoute des points de pourcentage à ce type de bâtiment sur cette île. Les valeurs négatives réduisent la productivité.",
+        polish: "Dodaje punkty procentowe do tego typu budynku na tej wyspie. Wartości ujemne zmniejszają produktywność.",
+        spanish: "Suma puntos porcentuales a este tipo de edificio en esta isla. Los valores negativos reducen la productividad.",
+        italian: "Aggiunge punti percentuali a questo tipo di edificio su questa isola. I valori negativi riducono la produttività.",
+        german: "Addiert Prozentpunkte für diesen Gebäudetyp auf dieser Insel. Negative Werte senken die Produktivität.",
+        brazilian: "Adiciona pontos percentuais a este tipo de edifício nesta ilha. Valores negativos reduzem a produtividade.",
+        russian: "Добавляет процентные пункты этому типу зданий на острове. Отрицательные значения снижают производительность.",
+        simplified_chinese: "为本岛此类建筑增加生产力百分点。负值降低生产力。",
+        traditional_chinese: "為本島此類建築增加生產力百分點。負值降低生產力。",
+        japanese: "この島の同種の建物の生産性にパーセントポイントを加算します。負の値で生産性が低下します。",
+        korean: "이 섬의 해당 건물 유형에 생산성 퍼센트포인트를 더합니다. 음수는 생산성을 낮춥니다."
+    },
+    buffBlockedBy: {
+        english: "Blocked by %0",
+        french: "Bloqué par %0",
+        polish: "Blokowane przez %0",
+        spanish: "Bloqueado por %0",
+        italian: "Bloccato da %0",
+        german: "Blockiert durch %0",
+        brazilian: "Bloqueado por %0",
+        russian: "Заблокировано: %0",
+        simplified_chinese: "被%0阻止",
+        traditional_chinese: "被%0阻止",
+        japanese: "%0により無効",
+        korean: "%0에 의해 차단됨"
+    },
+    buffPartiallyBlockedBy: {
+        english: "Partly blocked by %0",
+        french: "Partiellement bloqué par %0",
+        polish: "Częściowo blokowane przez %0",
+        spanish: "Bloqueado parcialmente por %0",
+        italian: "Bloccato parzialmente da %0",
+        german: "Teilweise blockiert durch %0",
+        brazilian: "Parcialmente bloqueado por %0",
+        russian: "Частично заблокировано: %0",
+        simplified_chinese: "部分被%0阻止",
+        traditional_chinese: "部分被%0阻止",
+        japanese: "%0により一部無効",
+        korean: "%0에 의해 일부 차단됨"
+    },
+    extraDemand: {
+        english: "Extra demand",
+        french: "Demande supplémentaire",
+        polish: "Dodatkowe zapotrzebowanie",
+        spanish: "Demanda adicional",
+        italian: "Domanda aggiuntiva",
+        german: "Zusätzlicher Bedarf",
+        brazilian: "Demanda adicional",
+        russian: "Дополнительный спрос",
+        simplified_chinese: "额外需求",
+        traditional_chinese: "額外需求",
+        japanese: "追加の需要",
+        korean: "추가 수요"
+    },
+    extraDemandHint: {
+        english: "Demand without a consumer on this island, such as deliveries to areas of other parties. Set 0 to remove it.",
+        french: "Demande sans consommateur sur cette île, par exemple des livraisons vers les zones d'autres parties. Mettez 0 pour la supprimer.",
+        polish: "Zapotrzebowanie bez odbiorcy na tej wyspie, na przykład dostawy na obszary innych stron. Ustaw 0, aby je usunąć.",
+        spanish: "Demanda sin consumidor en esta isla, como las entregas a zonas de terceros. Pon 0 para eliminarla.",
+        italian: "Domanda senza consumatore su quest'isola, ad esempio consegne nelle aree di altre parti. Imposta 0 per rimuoverla.",
+        german: "Bedarf ohne Verbraucher auf dieser Insel, etwa Lieferungen in Gebiete anderer Parteien. Mit 0 wird er entfernt.",
+        brazilian: "Demanda sem consumidor nesta ilha, como entregas para áreas de terceiros. Defina 0 para removê-la.",
+        russian: "Спрос без потребителя на этом острове, например поставки в области других сторон. Установите 0, чтобы убрать его.",
+        simplified_chinese: "本岛上没有消费者的需求，例如运往其他势力区域的货物。设为0即可移除。",
+        traditional_chinese: "本島上沒有消費者的需求，例如運往其他勢力區域的貨物。設為0即可移除。",
+        japanese: "この島に消費者がいない需要です（他勢力のエリアへの配送など）。0にすると削除されます。",
+        korean: "이 섬에 소비자가 없는 수요입니다(다른 세력 지역으로의 배송 등). 0으로 설정하면 제거됩니다."
+    },
     exportOverproduction: {
         english: "Export overproduction",
         french: "Exporter la surproduction",
@@ -1168,7 +1252,7 @@ export const texts: Record<string, Record<string, string>> = {
         korean: "새로운  117 계산기 버전이 제공됩니다. 다운로드 버튼을 클릭하십시오."
     },
     newFeature: {
-        english: "Exchange format import/export with the Planner, live game connection, trade route indicators."
+        english: "Manual productivity modifier, extra demand per good, granary bonuses no longer stack, fixes for exchange file import."
     },
     helpContent: {
         brazilian: `<h5>Uso e Estrutura</h5>
@@ -1223,7 +1307,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>Rotas comerciais são criadas</b> a partir do <b>diálogo de configuração de bens</b>. Existem dois tipos de rotas comerciais. O primeiro tipo são rotas para <b>comprar bens passivamente de comerciantes</b>. Clicando no botão <b>obter bens de</b> compra a demanda por esse bem de comerciantes. O segundo tipo são rotas para <b>transferir bens entre ilhas</b>. Como para bens extras, a demanda extra é aumentada de um lado e diminuída do outro. Ao abrir o diálogo de configuração de fábrica, a calculadora insere a <b>superprodução</b> no campo de entrada de quantidade para uma nova rota comercial. Quando a produção ou demanda da ilha mudam, botões aparecem ao lado de rotas comerciais adequadas que permitem adicionar a diferença. Um <span class="fa fa-exclamation-triangle " style="color:red"></span> em um campo de entrada sinaliza que a ilha de origem não produz o suficiente para suprir totalmente a rota comercial.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>O menu de rotas comerciais contém uma visão geral de todas as rotas comerciais, listadas na ordem de criação. É possível deletar rotas comerciais e ajustar sua carga lá.</p><br/>
+<p>O menu de rotas comerciais contém uma visão geral de todas as rotas comerciais, ordenadas pela ilha de origem. Clique no cabeçalho de uma coluna para ordenar de outra forma. É possível deletar rotas comerciais e ajustar sua carga lá.</p><br/>
+<h6 class="font-weight-bold">Verificar as rotas do jogo</h6>
+<p>Depois de importar um arquivo de troca com rotas do jogo e visitas registradas, o menu de rotas comerciais mostra mais duas colunas:</p>
+<ul class="pl-4 mb-2">
+<li><b>Consumo máx. entre visitas</b>: o que a ilha consome durante o maior dos últimos cinco intervalos entre visitas no destino (t/min × minutos).</li>
+<li><b>Utilização</b>: esse consumo, somado em todas as rotas da calculadora que levam o bem à ilha, em relação ao que as rotas do jogo correspondentes conseguem descarregar por visita.</li>
+</ul>
+<p><b>Ponto vermelho</b> (geralmente acima de 100 %): os navios não conseguem entregar o suficiente por visita. No jogo, faça uma destas coisas:</p>
+<ul class="pl-4 mb-2">
+<li>dê mais porões ao bem, use navios com mais porões ou adicione navios ou uma segunda rota;</li>
+<li>encurte o tempo entre visitas, por exemplo com menos paradas.</li>
+</ul>
+<p class="mb-2">Nenhum ponto vermelho aparece enquanto o registro do armazém mostrar que a ilha está sendo abastecida.</p>
+<p><b>Ponto amarelo</b>: o abastecimento está em risco. A dica indica a causa:</p>
+<ul class="pl-4 mb-2">
+<li><b>Estoque mínimo baixo demais no destino</b>: aumente-o.</li>
+<li><b>Pouco para carregar na origem</b>: produza mais lá, reduza o estoque mínimo dela ou alivie as rotas concorrentes.</li>
+<li><b>O armazém de destino ficou vazio</b>: entregue mais por visita e verifique se a origem tem bens suficientes.</li>
+</ul>
+<p><b>Indisponível</b>: passe o mouse sobre o texto para ver o motivo, como poucas visitas registradas. Depois de alterar rotas no jogo, importe um novo arquivo quando mais visitas tiverem sido registradas.</p><br/>
 <br/>
 
 <h5>Aviso Legal</h5>
@@ -1291,7 +1394,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>Торговые маршруты создаются</b> из <b>диалога конфигурации товаров</b>. Существует два вида торговых маршрутов. Первый вид — это маршруты для <b>пассивной покупки товаров у торговцев</b>. Нажатие кнопки <b>получить товары от</b> покупает спрос на этот товар у торговцев. Второй вид — это маршруты для <b>передачи товаров между островами</b>. Как и для дополнительных товаров, дополнительный спрос увеличивается с одной стороны и уменьшается с другой. При открытии диалога конфигурации фабрики калькулятор вводит <b>перепроизводство</b> в поле ввода количества для нового торгового маршрута. Когда производство или спрос острова изменяются, рядом с подходящими торговыми маршрутами появляются кнопки, позволяющие добавить разницу. <span class="fa fa-exclamation-triangle " style="color:red"></span> в поле ввода сигнализирует, что исходный остров производит недостаточно, чтобы полностью обеспечить торговый маршрут.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>Меню торговых маршрутов содержит обзор всех торговых маршрутов, перечисленных в порядке создания. Там можно удалять торговые маршруты и корректировать их нагрузку.</p><br/>
+<p>Меню торговых маршрутов содержит обзор всех торговых маршрутов, отсортированных по острову-источнику. Щёлкните по заголовку столбца, чтобы изменить сортировку. Там можно удалять торговые маршруты и корректировать их нагрузку.</p><br/>
+<h6 class="font-weight-bold">Проверка игровых маршрутов</h6>
+<p>После импорта файла обмена с игровыми маршрутами и записанными заходами в меню торговых маршрутов появляются ещё два столбца:</p>
+<ul class="pl-4 mb-2">
+<li><b>Макс. потребление между заходами</b>: сколько остров потребляет за самый долгий из пяти последних интервалов между заходами в пункт назначения (т/мин × минуты).</li>
+<li><b>Загрузка</b>: это потребление, суммированное по всем маршрутам калькулятора, доставляющим товар на остров, по отношению к тому, что подходящие игровые маршруты могут выгрузить за один заход.</li>
+</ul>
+<p><b>Красная точка</b> (обычно выше 100 %): корабли не успевают доставить достаточно за один заход. В игре сделайте одно из следующего:</p>
+<ul class="pl-4 mb-2">
+<li>выделите товару больше трюмов, используйте корабли с большим числом трюмов или добавьте корабли либо второй маршрут;</li>
+<li>сократите время между заходами, например уменьшив число остановок.</li>
+</ul>
+<p class="mb-2">Красная точка не появляется, пока записи о складе показывают, что остров снабжается.</p>
+<p><b>Жёлтая точка</b>: снабжение под угрозой. Подсказка называет причину:</p>
+<ul class="pl-4 mb-2">
+<li><b>Слишком низкий минимальный запас в пункте назначения</b>: увеличьте его.</li>
+<li><b>Слишком мало товара для погрузки в источнике</b>: производите там больше, снизьте минимальный запас или разгрузите конкурирующие маршруты.</li>
+<li><b>Склад в пункте назначения пустел</b>: доставляйте больше за заход и проверьте, хватает ли товара в источнике.</li>
+</ul>
+<p><b>Недоступно</b>: наведите курсор, чтобы увидеть причину, например слишком мало записанных заходов. После изменения маршрутов в игре импортируйте новый файл, когда будут записаны новые заходы.</p><br/>
 <br/>
 
 <h5>Отказ от ответственности</h5>
@@ -1359,7 +1481,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>Trasy handlowe są tworzone</b> z <b>okna konfiguracji towarów</b>. Istnieją dwa rodzaje tras handlowych. Pierwszy rodzaj to trasy do <b>pasywnego zakupu towarów od kupców</b>. Kliknięcie przycisku <b>uzyskaj towary od</b> kupuje popyt na ten towar od kupców. Drugi rodzaj to trasy do <b>transferu towarów między wyspami</b>. Podobnie jak w przypadku dodatkowych towarów, dodatkowy popyt jest zwiększany po jednej stronie i zmniejszany po drugiej. Podczas otwierania okna konfiguracji fabryki, kalkulator wprowadza <b>nadprodukcję</b> do pola wprowadzania ilości dla nowej trasy handlowej. Gdy produkcja lub popyt wyspy się zmienią, przyciski pojawiają się obok odpowiednich tras handlowych, które pozwalają dodać różnicę. <span class="fa fa-exclamation-triangle " style="color:red"></span> przy polu wprowadzania sygnalizuje, że wyspa źródłowa nie produkuje wystarczająco dużo, aby w pełni zaopatrzyć trasę handlową.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>Menu tras handlowych zawiera przegląd wszystkich tras handlowych, wymienionych w kolejności tworzenia. Tam można usuwać trasy handlowe i dostosowywać ich ładunek.</p><br/>
+<p>Menu tras handlowych zawiera przegląd wszystkich tras handlowych, posortowanych według wyspy źródłowej. Kliknięcie nagłówka kolumny zmienia sortowanie. Tam można usuwać trasy handlowe i dostosowywać ich ładunek.</p><br/>
+<h6 class="font-weight-bold">Sprawdzanie tras z gry</h6>
+<p>Po zaimportowaniu pliku wymiany z trasami z gry i zarejestrowanymi wizytami menu tras handlowych pokazuje dwie dodatkowe kolumny:</p>
+<ul class="pl-4 mb-2">
+<li><b>Maks. konsumpcja między wizytami</b>: ile wyspa zużywa w najdłuższym z pięciu ostatnich odstępów między wizytami w miejscu docelowym (t/min × minuty).</li>
+<li><b>Wykorzystanie</b>: to zużycie, zsumowane po wszystkich trasach kalkulatora dostarczających towar na wyspę, w stosunku do tego, co pasujące trasy z gry mogą rozładować podczas jednej wizyty.</li>
+</ul>
+<p><b>Czerwona kropka</b> (zwykle powyżej 100 %): statki nie są w stanie dostarczyć dość podczas jednej wizyty. W grze można:</p>
+<ul class="pl-4 mb-2">
+<li>przydzielić towarowi więcej ładowni, użyć statków z większą liczbą ładowni albo dodać statki lub drugą trasę;</li>
+<li>skrócić czas między wizytami, na przykład przez mniejszą liczbę przystanków.</li>
+</ul>
+<p class="mb-2">Czerwona kropka nie pojawia się, dopóki zapis stanu magazynu pokazuje, że wyspa jest zaopatrywana.</p>
+<p><b>Żółta kropka</b>: zaopatrzenie jest zagrożone. Podpowiedź wskazuje przyczynę:</p>
+<ul class="pl-4 mb-2">
+<li><b>Zbyt niski minimalny zapas w miejscu docelowym</b>: zwiększ go.</li>
+<li><b>Za mało towaru do załadunku u źródła</b>: produkuj tam więcej, obniż minimalny zapas lub odciąż konkurujące trasy.</li>
+<li><b>Magazyn docelowy był pusty</b>: dostarczaj więcej na wizytę i sprawdź, czy źródło ma dość towaru.</li>
+</ul>
+<p><b>Niedostępne</b>: najedź kursorem, aby zobaczyć powód, na przykład zbyt mało zarejestrowanych wizyt. Po zmianie tras w grze zaimportuj nowy plik, gdy zostaną zarejestrowane kolejne wizyty.</p><br/>
 <br/>
 
 <h5>Zastrzeżenie</h5>
@@ -1427,7 +1568,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>무역로는</b> <b>물품 구성 대화 상자</b>에서 <b>생성됩니다</b>. 무역로에는 두 가지 유형이 있습니다. 첫 번째 유형은 <b>상인으로부터 물품을 수동적으로 구매하는</b> 경로입니다. <b>물품 공급처</b> 버튼을 클릭하면 상인으로부터 이 물품에 대한 수요를 구매합니다. 두 번째 유형은 <b>섬 간에 물품을 전송하는</b> 경로입니다. 추가 물품과 마찬가지로 추가 수요는 한쪽에서 증가하고 다른 쪽에서 감소합니다. 공장 구성 대화 상자를 열면 계산기는 새 무역로의 수량 입력 필드에 <b>초과 생산</b>을 입력합니다. 생산 또는 섬 수요가 변경되면 적절한 무역로 옆에 버튼이 나타나 차이를 추가할 수 있습니다. 입력 필드의 <span class="fa fa-exclamation-triangle " style="color:red"></span>는 원천 섬이 무역로를 완전히 공급하기에 충분하게 생산하지 못함을 나타냅니다.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>무역로 메뉴에는 생성 순서대로 나열된 모든 무역로의 개요가 포함되어 있습니다. 거기에서 무역로를 삭제하고 화물을 조정할 수 있습니다.</p><br/>
+<p>무역로 메뉴에는 모든 무역로의 개요가 출발 섬 순서로 표시됩니다. 열 제목을 클릭하면 정렬을 바꿀 수 있습니다. 거기에서 무역로를 삭제하고 화물을 조정할 수 있습니다.</p><br/>
+<h6 class="font-weight-bold">게임 항로 확인</h6>
+<p>게임 항로와 방문 기록이 담긴 교환 파일을 가져오면 무역로 메뉴에 열이 두 개 더 표시됩니다.</p>
+<ul class="pl-4 mb-2">
+<li><b>방문 간 최대 소비량</b>: 목적지의 최근 다섯 번의 방문 간격 중 가장 긴 시간 동안 섬이 소비하는 양입니다(t/분 × 분).</li>
+<li><b>이용률</b>: 해당 상품을 섬으로 나르는 모든 계산기 항로의 소비량을 합산해, 일치하는 게임 항로가 방문당 내릴 수 있는 양과 비교한 비율입니다.</li>
+</ul>
+<p><b>빨간 점</b> (보통 100% 초과): 선박이 방문당 충분한 양을 나르지 못합니다. 게임에서 다음 중 하나를 하세요.</p>
+<ul class="pl-4 mb-2">
+<li>상품에 화물 칸을 더 배정하거나, 화물 칸이 많은 선박을 쓰거나, 선박 또는 두 번째 항로를 추가합니다.</li>
+<li>정박지를 줄이는 등 방문 간격을 줄입니다.</li>
+</ul>
+<p class="mb-2">창고 기록상 섬에 공급이 이루어지고 있으면 빨간 점이 표시되지 않습니다.</p>
+<p><b>노란 점</b>: 공급이 위험합니다. 툴팁에 원인이 표시됩니다.</p>
+<ul class="pl-4 mb-2">
+<li><b>목적지의 최소 재고가 너무 낮음</b>: 최소 재고를 올리세요.</li>
+<li><b>출발지에서 실을 양이 너무 적음</b>: 그곳의 생산을 늘리거나, 최소 재고를 낮추거나, 경쟁 항로의 부담을 줄이세요.</li>
+<li><b>목적지 창고가 비었음</b>: 방문당 더 많이 운송하고 출발지에 상품이 충분한지 확인하세요.</li>
+</ul>
+<p><b>사용 불가</b>: 마우스를 올리면 방문 기록 부족과 같은 이유가 표시됩니다. 게임에서 항로를 바꾼 뒤에는 방문이 더 기록되면 새 파일을 가져오세요.</p><br/>
 <br/>
 
 <h5>면책 조항</h5>
@@ -1495,7 +1655,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>貿易ルートは</b><b>品物設定ダイアログ</b>から<b>作成されます</b>。貿易ルートには2種類あります。最初のタイプは、<b>商人から品物を受動的に購入する</b>ルートです。<b>品物の入手元</b>ボタンをクリックすると、商人からこの品物の需要が購入されます。2番目のタイプは、<b>島間で品物を転送する</b>ルートです。追加品物と同様に、追加需要は一方で増加し、他方で減少します。工場設定ダイアログを開くと、計算機は新しい貿易ルートの数量入力フィールドに<b>過剰生産</b>を入力します。生産または島の需要が変化すると、適切な貿易ルートの横にボタンが表示され、差分を追加できます。入力フィールドの<span class="fa fa-exclamation-triangle " style="color:red"></span>は、供給元の島が貿易ルートを完全に供給するのに十分な生産をしていないことを示します。</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>貿易ルートメニューには、作成順にリストされたすべての貿易ルートの概要が含まれています。そこで貿易ルートを削除し、その負荷を調整できます。</p><br/>
+<p>貿易ルートメニューには、すべての貿易ルートの概要が出発元の島の順に表示されます。列の見出しをクリックすると並べ替えを変更できます。そこで貿易ルートを削除し、その負荷を調整できます。</p><br/>
+<h6 class="font-weight-bold">ゲーム内ルートの確認</h6>
+<p>ゲーム内ルートと訪問記録を含む交換ファイルをインポートすると、貿易ルートメニューに2つの列が追加されます。</p>
+<ul class="pl-4 mb-2">
+<li><b>訪問間の最大消費</b>：目的地での直近5回の訪問間隔のうち最も長い間に、島が消費する量です（t/分 × 分）。</li>
+<li><b>利用率</b>：その商品を島に運ぶすべての計算機ルートの消費量を合計し、対応するゲーム内ルートが1回の訪問で荷下ろしできる量と比べた割合です。</li>
+</ul>
+<p><b>赤い点</b>（通常は100%超）：1回の訪問で船が十分な量を運べません。ゲーム内で次のいずれかを行ってください。</p>
+<ul class="pl-4 mb-2">
+<li>その商品に割り当てる貨物スロットを増やす、スロットの多い船を使う、または船や2つ目のルートを追加する。</li>
+<li>停泊地を減らすなどして、訪問間隔を短くする。</li>
+</ul>
+<p class="mb-2">倉庫の記録から島に供給できていることが分かる間は、赤い点は表示されません。</p>
+<p><b>黄色い点</b>：供給に危険があります。ツールチップに原因が表示されます。</p>
+<ul class="pl-4 mb-2">
+<li><b>目的地の最低在庫が低すぎる</b>：引き上げてください。</li>
+<li><b>積み込み元で積める量が少なすぎる</b>：そこでの生産を増やすか、最低在庫を下げるか、競合するルートの負担を減らしてください。</li>
+<li><b>目的地の倉庫が空になった</b>：1回の訪問で運ぶ量を増やし、積み込み元に十分な商品があるか確認してください。</li>
+</ul>
+<p><b>利用不可</b>：カーソルを合わせると、訪問記録が少なすぎるなどの理由が表示されます。ゲーム内でルートを変更したら、訪問がさらに記録されてから新しいファイルをインポートしてください。</p><br/>
 <br/>
 
 <h5>免責事項</h5>
@@ -1563,7 +1742,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>Le rotte commerciali vengono create</b> dalla <b>finestra di configurazione beni</b>. Esistono due tipi di rotte commerciali. Il primo tipo sono le rotte per <b>acquistare beni passivamente dai mercanti</b>. Cliccando il pulsante <b>ottieni beni da</b> si acquista la domanda per questo bene dai mercanti. Il secondo tipo sono le rotte per <b>trasferire beni tra isole</b>. Come per i beni extra, la domanda extra è aumentata da un lato e diminuita dall'altro. Quando si apre la finestra di configurazione della fabbrica, il calcolatore inserisce la <b>sovrapproduzione</b> nel campo di input della quantità per una nuova rotta commerciale. Quando la produzione o la domanda dell'isola cambiano, compaiono pulsanti accanto alle rotte commerciali appropriate che permettono di aggiungere la differenza. Un <span class="fa fa-exclamation-triangle " style="color:red"></span> su un campo di input segnala che l'isola di origine non produce abbastanza per rifornire completamente la rotta commerciale.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>Il menu delle rotte commerciali contiene una panoramica di tutte le rotte commerciali, elencate nell'ordine di creazione. È possibile eliminare le rotte commerciali e regolare il loro carico lì.</p><br/>
+<p>Il menu delle rotte commerciali contiene una panoramica di tutte le rotte commerciali, ordinate per isola di origine. Clicca sull'intestazione di una colonna per ordinare diversamente. È possibile eliminare le rotte commerciali e regolare il loro carico lì.</p><br/>
+<h6 class="font-weight-bold">Controllare le rotte di gioco</h6>
+<p>Dopo aver importato un file di scambio con rotte di gioco e visite registrate, il menu delle rotte commerciali mostra due colonne in più:</p>
+<ul class="pl-4 mb-2">
+<li><b>Consumo max. tra le visite</b>: quanto consuma l'isola durante il più lungo degli ultimi cinque intervalli tra le visite a destinazione (t/min × minuti).</li>
+<li><b>Utilizzo</b>: quel consumo, sommato su tutte le rotte del calcolatore che portano la merce sull'isola, in rapporto a quanto le rotte di gioco corrispondenti possono scaricare per visita.</li>
+</ul>
+<p><b>Punto rosso</b> (di solito oltre il 100 %): le navi non riescono a consegnare abbastanza per visita. Nel gioco, fai una di queste cose:</p>
+<ul class="pl-4 mb-2">
+<li>assegna alla merce più stive, usa navi con più stive oppure aggiungi navi o una seconda rotta;</li>
+<li>accorcia il tempo tra le visite, per esempio con meno fermate.</li>
+</ul>
+<p class="mb-2">Nessun punto rosso compare finché la registrazione del magazzino mostra che l'isola è rifornita.</p>
+<p><b>Punto giallo</b>: il rifornimento è a rischio. Il suggerimento indica la causa:</p>
+<ul class="pl-4 mb-2">
+<li><b>Scorta minima troppo bassa a destinazione</b>: aumentala.</li>
+<li><b>Troppo poco da caricare all'origine</b>: produci di più lì, abbassa la sua scorta minima o alleggerisci le rotte concorrenti.</li>
+<li><b>Il magazzino di destinazione era vuoto</b>: consegna di più per visita e controlla che l'origine abbia merce a sufficienza.</li>
+</ul>
+<p><b>Non disponibile</b>: passaci sopra con il mouse per vedere il motivo, per esempio troppe poche visite registrate. Dopo aver modificato rotte nel gioco, importa un nuovo file quando saranno state registrate altre visite.</p><br/>
 <br/>
 
 <h5>Disclaimer</h5>
@@ -1633,7 +1831,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>Handelsrouten werden erstellt</b> aus dem <b>Waren-Konfigurationsdialog</b>. Es gibt zwei Arten von Handelsrouten. Die erste Art sind Routen zum <b>passiven Wareneinkauf von Händlern</b>. Durch Klick auf den Button <b>Ware davon beziehen</b> wird der Bedarf für dieses Produkt von Händlern eingekauft. Die zweite Art sind Routen zum <b>Warentransfer zwischen Inseln</b>. Wie bei Zusatzwaren wird die zusätzliche Nachfrage auf der einen Seite erhöht und auf der anderen verringert. Beim Öffnen des Waren-Konfigurationsdialogs trägt der Rechner die <b>Überproduktion</b> in das Mengeneingabefeld für eine neue Handelsroute ein. Wenn sich Produktion oder Inselbedarf ändern, erscheinen Buttons neben geeigneten Handelsrouten, die das Hinzufügen der Differenz ermöglichen. Ein <span class="fa fa-exclamation-triangle " style="color:red"></span> bei einem Eingabefeld signalisiert, dass die Quellinsel nicht genug produziert, um die Handelsroute vollständig zu bedienen.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>Das Handelsroutenmenü enthält eine Übersicht aller Handelsrouten, aufgelistet in der Reihenfolge ihrer Erstellung. Dort können Handelsrouten gelöscht und ihre Transportmenge angepasst werden.</p><br/>
+<p>Das Handelsroutenmenü enthält eine Übersicht aller Handelsrouten, sortiert nach der Quellinsel. Ein Klick auf eine Spaltenüberschrift sortiert anders. Dort können Handelsrouten gelöscht und ihre Transportmenge angepasst werden.</p><br/>
+<h6 class="font-weight-bold">Spielrouten prüfen</h6>
+<p>Nach dem Import einer Austauschdatei mit Spielrouten und aufgezeichneten Besuchen zeigt das Handelsroutenmenü zwei weitere Spalten:</p>
+<ul class="pl-4 mb-2">
+<li><b>Max. Verbrauch zwischen Besuchen</b>: was die Insel während der längsten der letzten fünf Pausen zwischen zwei Besuchen am Ziel verbraucht (t/min × Minuten).</li>
+<li><b>Auslastung</b>: dieser Verbrauch, summiert über alle Rechnerrouten, die die Ware zur Insel bringen, im Verhältnis zu dem, was die passenden Spielrouten pro Besuch entladen können.</li>
+</ul>
+<p><b>Roter Punkt</b> (meist über 100 %): Die Schiffe können pro Besuch nicht genug liefern. Im Spiel hilft eines davon:</p>
+<ul class="pl-4 mb-2">
+<li>der Ware mehr Laderäume geben, Schiffe mit mehr Laderäumen einsetzen oder Schiffe bzw. eine zweite Route ergänzen;</li>
+<li>die Zeit zwischen den Besuchen verkürzen, zum Beispiel durch weniger Stationen.</li>
+</ul>
+<p class="mb-2">Kein roter Punkt erscheint, solange die Lageraufzeichnung zeigt, dass die Insel versorgt wird.</p>
+<p><b>Gelber Punkt</b>: Die Versorgung ist gefährdet. Der Tooltip nennt die Ursache:</p>
+<ul class="pl-4 mb-2">
+<li><b>Mindestbestand am Ziel zu niedrig</b>: erhöhen.</li>
+<li><b>Zu wenig zum Laden an der Quelle</b>: dort mehr produzieren, den Mindestbestand senken oder konkurrierende Routen entlasten.</li>
+<li><b>Lager am Ziel war leer</b>: pro Besuch mehr liefern und prüfen, ob die Quelle genug Waren hat.</li>
+</ul>
+<p><b>Nicht verfügbar</b>: Beim Überfahren mit der Maus erscheint der Grund, etwa zu wenige aufgezeichnete Besuche. Nach Änderungen an Routen im Spiel eine neue Datei importieren, sobald weitere Besuche aufgezeichnet wurden.</p><br/>
 <br/>
 
 <h5>Haftungsausschluss</h5>
@@ -1704,7 +1921,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>Trade routes are created</b> from the <b>good configuration dialog</b>. There are two kinds of trade routes. The first kind are routes to <b>purchase goods passively from traders</b>. Clicking the <b>obtain goods from</b> button purchases the demand for this good from traders. The second kind are routes to <b>transfer goods between islands</b>. Like for extra goods, the extra demand is increased on one side and decreased on the other. When opening the factory configuration dialog, the calculator enters the <b>overproduction</b> into the amount input field for a new trade route. When production or island demand change, buttons show up next to suitable trade routes that allow to add the difference. A <span class="fa fa-exclamation-triangle " style="color:red"></span> on an input field signals that the source island does not produce enough to fully supply the trade route.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>The trade route menu contains an overview of all trade routes, listed in the order of creation. One can delete trade routes and adjust their load there.</p><br/>
+<p>The trade route menu contains an overview of all trade routes, sorted by source island. Click a column header to sort differently. One can delete trade routes and adjust their load there.</p><br/>
+<h6 class="font-weight-bold">Checking game routes</h6>
+<p>After importing an exchange file with game routes and recorded visits, the trade route menu shows two more columns:</p>
+<ul class="pl-4 mb-2">
+<li><b>Max. consumption between visits</b>: what the island consumes during the longest of the last five gaps between visits at the destination (t/min × minutes).</li>
+<li><b>Utilization</b>: that consumption, added up over all calculator routes bringing the good to the island, as a share of what the matching game routes can unload per visit.</li>
+</ul>
+<p><b>Red dot</b> (usually above 100 %): the ships cannot deliver enough per visit. In the game, do one of these:</p>
+<ul class="pl-4 mb-2">
+<li>give the good more cargo slots, use ships with more slots, or add ships or a second route;</li>
+<li>shorten the time between visits, for example with fewer stops.</li>
+</ul>
+<p class="mb-2">No red dot appears while the storage record shows that the island is being supplied.</p>
+<p><b>Yellow dot</b>: supply is at risk. The tooltip names the cause:</p>
+<ul class="pl-4 mb-2">
+<li><b>Minimum stock at the destination too low</b>: raise it.</li>
+<li><b>Too little to load at the source</b>: produce more there, lower its minimum stock, or take load off competing routes.</li>
+<li><b>Destination storage ran empty</b>: deliver more per visit and check that the source has enough goods.</li>
+</ul>
+<p><b>Unavailable</b>: hover over it to see the reason, such as too few recorded visits. After changing routes in the game, import a new file once some further visits have been recorded.</p><br/>
 <br/>
 
 <h5>Disclaimer</h5>
@@ -1772,7 +2008,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>Les routes commerciales sont créées</b> à partir du <b>dialogue de configuration des biens</b>. Il existe deux types de routes commerciales. Le premier type sont des routes pour <b>acheter des biens passivement auprès de marchands</b>. En cliquant sur le bouton <b>obtenir des marchandises de</b>, on achète la demande pour ce bien auprès de marchands. Le deuxième type sont des routes pour <b>transférer des biens entre îles</b>. Comme pour les biens supplémentaires, la demande supplémentaire est augmentée d'un côté et diminuée de l'autre. Lors de l'ouverture du dialogue de configuration d'usine, la calculatrice saisit la <b>surproduction</b> dans le champ de saisie de quantité pour une nouvelle route commerciale. Lorsque la production ou la demande de l'île changent, des boutons apparaissent à côté des routes commerciales appropriées qui permettent d'ajouter la différence. Un <span class="fa fa-exclamation-triangle " style="color:red"></span> sur un champ de saisie signale que l'île source ne produit pas assez pour approvisionner complètement la route commerciale.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>Le menu des routes commerciales contient un aperçu de toutes les routes commerciales, listées dans l'ordre de création. On peut supprimer des routes commerciales et ajuster leur charge là.</p><br/>
+<p>Le menu des routes commerciales contient un aperçu de toutes les routes commerciales, triées par île d'origine. Cliquez sur un en-tête de colonne pour trier autrement. On peut supprimer des routes commerciales et ajuster leur charge là.</p><br/>
+<h6 class="font-weight-bold">Vérifier les routes du jeu</h6>
+<p>Après l'import d'un fichier d'échange contenant des routes du jeu et des visites enregistrées, le menu des routes commerciales affiche deux colonnes de plus :</p>
+<ul class="pl-4 mb-2">
+<li><b>Consommation max. entre visites</b> : ce que l'île consomme pendant le plus long des cinq derniers intervalles entre deux visites à destination (t/min × minutes).</li>
+<li><b>Utilisation</b> : cette consommation, additionnée sur toutes les routes du calculateur qui apportent la marchandise à l'île, rapportée à ce que les routes du jeu correspondantes peuvent décharger par visite.</li>
+</ul>
+<p><b>Point rouge</b> (en général au-delà de 100 %) : les navires ne peuvent pas livrer assez par visite. Dans le jeu, au choix :</p>
+<ul class="pl-4 mb-2">
+<li>attribuer plus de cales à la marchandise, utiliser des navires avec plus de cales, ou ajouter des navires ou une seconde route ;</li>
+<li>raccourcir le temps entre les visites, par exemple avec moins d'escales.</li>
+</ul>
+<p class="mb-2">Aucun point rouge n'apparaît tant que l'historique des stocks montre que l'île est approvisionnée.</p>
+<p><b>Point jaune</b> : l'approvisionnement est menacé. L'infobulle en indique la cause :</p>
+<ul class="pl-4 mb-2">
+<li><b>Stock minimum trop bas à destination</b> : augmentez-le.</li>
+<li><b>Trop peu à charger à la source</b> : produisez-y davantage, abaissez son stock minimum ou soulagez les routes concurrentes.</li>
+<li><b>Entrepôt de destination vide</b> : livrez plus par visite et vérifiez que la source a assez de marchandises.</li>
+</ul>
+<p><b>Indisponible</b> : survolez la mention pour en voir la raison, par exemple trop peu de visites enregistrées. Après avoir modifié des routes dans le jeu, importez un nouveau fichier une fois d'autres visites enregistrées.</p><br/>
 <br/>
 
 <h5>Avertissement</h5>
@@ -1842,7 +2097,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>貿易路線是從</b><b>貨物配置對話框</b><b>建立的</b>。有兩種貿易路線。第一種是<b>從貿易商被動購買貨物</b>的路線。點擊<b>從以下取得貨物</b>按鈕會從貿易商購買該貨物的需求量。第二種是<b>在島嶼之間運輸貨物</b>的路線。就像額外貨物一樣，額外需求會在一側增加，在另一側減少。開啟工廠配置對話框時，計算器會將<b>超額產量</b>輸入到新貿易路線的數量輸入欄位中。當生產或島嶼需求改變時，適合的貿易路線旁會出現按鈕，允許添加差額。輸入欄位上的<span class="fa fa-exclamation-triangle " style="color:red"></span>表示來源島嶼的產量不足以完全供應該貿易路線。</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>貿易路線選單包含所有貿易路線的總覽，按建立順序列出。可以在那裡刪除貿易路線並調整其載貨量。</p><br/> <br/>
+<p>貿易路線選單包含所有貿易路線的總覽，按起點島嶼排序。點擊欄標題可變更排序。可以在那裡刪除貿易路線並調整其載貨量。</p><br/> <br/>
+<h6 class="font-weight-bold">檢查遊戲路線</h6>
+<p>匯入包含遊戲路線與到訪紀錄的交換檔案後，貿易路線選單會多顯示兩欄：</p>
+<ul class="pl-4 mb-2">
+<li><b>到訪間最大消耗</b>：目的地最近五次到訪間隔中最長的一次內，該島消耗的數量（噸/分鐘 × 分鐘）。</li>
+<li><b>利用率</b>：將所有向該島運送此貨物的計算器路線的上述消耗相加，再與相符的遊戲路線每次到訪可卸載的量相比。</li>
+</ul>
+<p><b>紅點</b>（通常超過 100%）：船隻每次到訪運來的貨物不足。可在遊戲中採取以下任一措施：</p>
+<ul class="pl-4 mb-2">
+<li>為該貨物分配更多貨艙、使用貨艙更多的船隻，或增加船隻或第二條路線；</li>
+<li>縮短到訪間隔，例如減少停靠站。</li>
+</ul>
+<p class="mb-2">只要倉庫紀錄顯示該島供應充足，就不會出現紅點。</p>
+<p><b>黃點</b>：供應存在風險。提示訊息會說明原因：</p>
+<ul class="pl-4 mb-2">
+<li><b>目的地最低庫存過低</b>：提高最低庫存。</li>
+<li><b>起點可裝載的貨物太少</b>：在起點增加產量、降低其最低庫存，或減輕競爭路線的負擔。</li>
+<li><b>目的地倉庫曾經清空</b>：每次到訪運送更多貨物，並檢查起點貨物是否充足。</li>
+</ul>
+<p><b>無法使用</b>：將滑鼠停留在上面可查看原因，例如到訪紀錄太少。在遊戲中修改路線後，待記錄到更多到訪後再匯入新檔案。</p><br/>
 
 <h5>免責聲明</h5>
 <p>本計算器不提供任何形式的保證。此作品並未獲得 Ubisoft Mainz 的任何形式背書。所有來自 Anno 117 遊戲的素材版權歸 Ubisoft 所有。</p><br/>
@@ -1909,7 +2183,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p><b>贸易路线</b>从<b>商品配置对话框</b>创建。有两种类型的贸易路线。第一种是<b>从商人被动购买商品</b>的路线。点击<b>从此获取商品</b>按钮会从商人购买对此商品的需求。第二种是<b>在岛屿之间转移商品</b>的路线。与额外商品类似，额外需求在一侧增加，在另一侧减少。打开工厂配置对话框时，计算器会将<b>过剩生产</b>输入到新贸易路线的数量输入字段中。当岛屿的生产或需求发生变化时，相应贸易路线旁边会出现按钮，允许您添加差额。输入字段中的<span class="fa fa-exclamation-triangle " style="color:red"></span>表示源岛屿生产不足，无法完全供应贸易路线。</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>贸易路线菜单包含所有贸易路线的概览，按创建顺序列出。在那里可以删除贸易路线并调整其货物。</p><br/>
+<p>贸易路线菜单包含所有贸易路线的概览，按起点岛屿排序。点击列标题可更改排序。在那里可以删除贸易路线并调整其货物。</p><br/>
+<h6 class="font-weight-bold">检查游戏路线</h6>
+<p>导入包含游戏路线和到访记录的交换文件后，贸易路线菜单会多显示两列：</p>
+<ul class="pl-4 mb-2">
+<li><b>到访间最大消耗</b>：目的地最近五次到访间隔中最长的一次内，该岛消耗的数量（吨/分钟 × 分钟）。</li>
+<li><b>利用率</b>：将所有向该岛运送此货物的计算器路线的上述消耗相加，再与匹配的游戏路线每次到访可卸载的量相比。</li>
+</ul>
+<p><b>红点</b>（通常超过 100%）：船只每次到访运来的货物不够。可在游戏中采取以下任一措施：</p>
+<ul class="pl-4 mb-2">
+<li>为该货物分配更多货舱、使用货舱更多的船只，或增加船只或第二条路线；</li>
+<li>缩短到访间隔，例如减少停靠站。</li>
+</ul>
+<p class="mb-2">只要仓库记录显示该岛供应充足，就不会出现红点。</p>
+<p><b>黄点</b>：供应存在风险。提示信息会说明原因：</p>
+<ul class="pl-4 mb-2">
+<li><b>目的地最低库存过低</b>：提高最低库存。</li>
+<li><b>起点可装载的货物太少</b>：在起点增加产量、降低其最低库存，或减轻竞争路线的负担。</li>
+<li><b>目的地仓库曾经清空</b>：每次到访运送更多货物，并检查起点货物是否充足。</li>
+</ul>
+<p><b>不可用</b>：将鼠标悬停在上面可查看原因，例如到访记录太少。在游戏中修改路线后，待记录到更多到访后再导入新文件。</p><br/>
 <br/>
 
 <h5>免责声明</h5>
@@ -1977,7 +2270,26 @@ export const texts: Record<string, Record<string, string>> = {
 <p>Las <b>rutas comerciales se crean</b> desde el <b>diálogo de configuración de bienes</b>. Hay dos tipos de rutas comerciales. El primer tipo son las rutas para <b>comprar bienes pasivamente a comerciantes</b>. Al hacer clic en el botón <b>obtener bienes de</b> compra la demanda de este bien a los comerciantes. El segundo tipo son las rutas para <b>transferir bienes entre islas</b>. Similar a los bienes adicionales, la demanda adicional se incrementa en un lado y se reduce en el otro. Al abrir el diálogo de configuración de la fábrica, la calculadora introduce la <b>sobreproducción</b> en el campo de entrada de cantidad para la nueva ruta comercial. Cuando la producción o demanda de la isla cambian, aparecen botones junto a las rutas comerciales apropiadas que permiten agregar la diferencia. <span class="fa fa-exclamation-triangle " style="color:red"></span> en el campo de entrada indica que la isla de origen no está produciendo lo suficiente para abastecer completamente la ruta comercial.</p><br/>
 
 <span class="float-left btn-group bg-dark mr-2"><button type="button" class="btn"> <img data-toggle="modal" data-target="#trade-routes-management-dialog" class="icon-navbar" src="icons/icon_trade_routes_0.webp"> </button></span>
-<p>El menú de rutas comerciales contiene una visión general de todas las rutas comerciales, enumeradas en orden de creación. Allí puedes eliminar rutas comerciales y ajustar su carga.</p><br/>
+<p>El menú de rutas comerciales contiene una visión general de todas las rutas comerciales, ordenadas por isla de origen. Haz clic en el encabezado de una columna para ordenar de otra forma. Allí puedes eliminar rutas comerciales y ajustar su carga.</p><br/>
+<h6 class="font-weight-bold">Comprobar las rutas del juego</h6>
+<p>Tras importar un archivo de intercambio con rutas del juego y visitas registradas, el menú de rutas comerciales muestra dos columnas más:</p>
+<ul class="pl-4 mb-2">
+<li><b>Consumo máx. entre visitas</b>: lo que la isla consume durante el más largo de los últimos cinco intervalos entre visitas en el destino (t/min × minutos).</li>
+<li><b>Utilización</b>: ese consumo, sumado en todas las rutas de la calculadora que llevan el bien a la isla, en proporción a lo que las rutas del juego correspondientes pueden descargar por visita.</li>
+</ul>
+<p><b>Punto rojo</b> (normalmente por encima del 100 %): los barcos no pueden entregar suficiente por visita. En el juego, haz una de estas cosas:</p>
+<ul class="pl-4 mb-2">
+<li>asigna más bodegas al bien, usa barcos con más bodegas o añade barcos o una segunda ruta;</li>
+<li>acorta el tiempo entre visitas, por ejemplo con menos paradas.</li>
+</ul>
+<p class="mb-2">No aparece ningún punto rojo mientras el registro del almacén muestre que la isla está abastecida.</p>
+<p><b>Punto amarillo</b>: el suministro está en riesgo. La información emergente indica la causa:</p>
+<ul class="pl-4 mb-2">
+<li><b>Stock mínimo demasiado bajo en el destino</b>: auméntalo.</li>
+<li><b>Demasiado poco que cargar en el origen</b>: produce más allí, reduce su stock mínimo o descarga las rutas que compiten.</li>
+<li><b>El almacén de destino se quedó vacío</b>: entrega más por visita y comprueba que el origen tenga suficientes bienes.</li>
+</ul>
+<p><b>No disponible</b>: pasa el cursor por encima para ver el motivo, por ejemplo muy pocas visitas registradas. Después de cambiar rutas en el juego, importa un archivo nuevo cuando se hayan registrado más visitas.</p><br/>
 <br/>
 
 <h5>Descargo de Responsabilidad</h5>

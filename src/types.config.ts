@@ -143,6 +143,7 @@ export interface ResidenceBuildingConfig {
     needConsumptionRate?: number;
     requiresItem?: number;
   }[];
+  dlcUnlocks?: number[];
 }
 
 // PopulationLevel configuration interface
@@ -283,6 +284,7 @@ export interface BuildingBuffConfig {
     newInput: number;
     oldInput: number;
   }[];
+  blocksBuffs?: number[];
 }
 
 // AreaBuff configuration interface

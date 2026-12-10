@@ -13,6 +13,21 @@
                     <collapsible params="id: 'product-config-consumption', heading: $root.texts.consumption.name, collapsed: true, data: $data, summary: $data.totalDemandNoRoutes">
                         <!-- Pass the observable and not one fixed product  -->
                         <consumer-view params="product: $data.instance"></consumer-view>
+                        <div class="extra-demand-row inline-list-stretched mt-2">
+                            <span>
+                                <label data-bind="text: $root.texts.extraDemand.name, attr: {for: 'extra-demand-input-' + $data.product.guid}"></label>
+                                <span class="prod-trigger hint-trigger ml-1" tabindex="0" data-bind="attr: {'aria-label': $root.texts.extraDemand.name(), 'aria-describedby': 'extra-demand-hint-' + $data.product.guid}">
+                                    <span class="fa fa-info-circle" aria-hidden="true"></span>
+                                    <span class="prod-tip" role="tooltip" data-bind="text: $root.texts.extraDemandHint.name, attr: {id: 'extra-demand-hint-' + $data.product.guid}"></span>
+                                </span>
+                            </span>
+                            <!-- ko ifEditable: true -->
+                            <!-- ko template: { name: 'product-rate-input', data: { rate: $data.instance().extraDemand, id: 'extra-demand-input-' + $data.product.guid, label: $root.texts.extraDemand.name } } --><!-- /ko -->
+                            <!-- /ko -->
+                            <!-- ko ifAggregated: true -->
+                            <span class="extra-demand-sum" data-bind="text: formatNumber($data.extraDemand()) + ' t/min'"></span>
+                            <!-- /ko -->
+                        </div>
                     </collapsible>
                 </div>
 
@@ -84,7 +99,7 @@
                         <button class="nav-link" data-toggle="tab" type="button" role="tab" data-bind="attr: {'data-target': '#factories-tab-' + $data.guid(), 'aria-controls': 'factories-tab-' + $data.guid(), 'aria-selected': $data.isDefaultSupplier()}, css: {'active': $data.isDefaultSupplier()}" >
                             <span class="d-flex align-items-center">
                                 <span class="icon-sm icon-light mr-2" data-bind="visible: $data.island().region.id == 'Meta', component: {name: 'asset-icon', params: $data.region()}"></span>
-                                <img class="icon-sm mr-2 river-embankment-icon" src="../icons/icon_raw_resource_rivers_2d_0_1.webp" data-bind="visible: $data.isRiverEmbankment, attr: {title: $root.texts.riverEmbankment.name(), alt: $root.texts.riverEmbankment.name()}">
+                                <img class="icon-sm icon-light mr-2 river-embankment-icon" src="icons/icon_raw_resource_rivers_2d_0_1.webp" data-bind="visible: $data.isRiverEmbankment, attr: {title: $root.texts.riverEmbankment.name(), alt: $root.texts.riverEmbankment.name()}">
                                 <span class="mb-0" data-bind="text: $data.name()"></span>
                                 <span class="ml-3" data-bind="text: $data.outputAmountFormatted()"></span>
                             </span>
@@ -120,7 +135,7 @@
                                     <!-- Import row: dynamic, covers unfulfilled demand -->
                                     <form class="form form-inline mb-2" style="justify-content: space-between">
                                         <div class="inline-list-centered">
-                                            <img class="icon-sm icon-light mr-1" src="../icons/icon_ship_loading.webp" />
+                                            <img class="icon-sm icon-light mr-1" src="icons/icon_ship_loading.webp" />
                                             <span class="small" data-bind="text: $root.texts.importDeficit ? $root.texts.importDeficit.name : 'Import deficit'"></span>
                                         </div>
                                         <button class="btn btn-light btn-sm"
@@ -132,7 +147,7 @@
                                     <!-- Export row: fixed amount, pre-filled from excess production -->
                                     <form class="form form-inline" style="justify-content: space-between">
                                         <div class="inline-list-centered">
-                                            <img class="icon-sm icon-light mr-1" src="../icons/icon_ship_unloading.webp" />
+                                            <img class="icon-sm icon-light mr-1" src="icons/icon_ship_unloading.webp" />
                                             <span class="small mr-2" data-bind="text: $root.texts.exportOverproduction ? $root.texts.exportOverproduction.name : 'Export overproduction'"></span>
                                         </div>
                                         <div class="d-flex align-items-center">
@@ -156,7 +171,7 @@
                                 <tr>
                                     <td data-bind="text: $root.texts.traders ? $root.texts.traders.name : 'Traders'"></td>
                                     <td>
-                                        <img class="icon-sm icon-light" src="../icons/icon_ship_loading.webp" }">
+                                        <img class="icon-sm icon-light" src="icons/icon_ship_loading.webp" }">
                                         <span data-bind="text: $root.texts.import ? $root.texts.import.name : 'Import'"></span>
                                     </td>
                                     <td>
@@ -172,18 +187,12 @@
                                 <tr class="governor-supply-row" data-bind="debug: 'Governor Supply'">
                                     <td data-bind="text: $root.texts.governorSupply ? $root.texts.governorSupply.name : 'Governor supply'"></td>
                                     <td>
-                                        <img class="icon-sm icon-light" src="../icons/icon_ship_loading.webp" />
+                                        <img class="icon-sm icon-light" src="icons/icon_ship_loading.webp" />
                                         <span data-bind="text: $root.texts.import ? $root.texts.import.name : 'Import'"></span>
                                     </td>
                                     <td></td>
                                     <td>
-                                        <div class="input-group input-group-short spinner">
-                                            <input step="0.1" min="0" class="form-control" type="number" value="0" data-bind="value: $data.instance().governorSupply, attr: { id: 'governor-supply-input-' + $data.product.guid }" />
-                                            <div class="input-group-append">
-                                                <div data-bind="component: { name: 'number-input-increment', params: { obs: $data.instance().governorSupply, id: 'governor-supply-input-' + $data.product.guid }}"></div>
-                                                <span class="input-group-text">t/min</span>
-                                            </div>
-                                        </div>
+                                        <!-- ko template: { name: 'product-rate-input', data: { rate: $data.instance().governorSupply, id: 'governor-supply-input-' + $data.product.guid, label: $root.texts.governorSupply.name } } --><!-- /ko -->
                                     </td>
                                     <td>
                                         <span class="fa fa-info-circle" data-bind="attr: { title: $root.texts.governorSupplyHint ? $root.texts.governorSupplyHint.name : '' }"></span>
@@ -225,6 +234,9 @@
                                 <!-- /ko -->
                             </tbody>
                         </table>
+                        <!-- /ko -->
+                        <!-- ko ifAggregated: true -->
+
                         <!-- /ko -->
                     </div>
 

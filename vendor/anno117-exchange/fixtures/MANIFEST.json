@@ -7,6 +7,11 @@
   },
   "fixtures": [
     {
+      "file": "valid/manual-production-and-demand.json",
+      "valid": true,
+      "description": "Signed additive productivity adjustments and route-independent extra demand in t/min."
+    },
+    {
       "file": "valid/minimal-third-party.json",
       "valid": true,
       "description": "Only the four required keys (AE6): format, formatVersion, generator.name, one island with an id."
@@ -173,6 +178,12 @@
       "tradeCase": "no-ships"
     },
     {
+      "file": "valid/trade-ghost-cargo.json",
+      "valid": true,
+      "description": "R35 case: a good flagged ghost, which the loading island never has, gets no import; the other good of the route does.",
+      "tradeCase": "ghost-cargo"
+    },
+    {
       "file": "valid/history-and-live.json",
       "valid": true,
       "description": "History series (values with start and step, timestamped points, game and wall clock), a live snapshot, recorded visits of two traders and a computed block (R28, R17)."
@@ -181,6 +192,16 @@
       "file": "valid/item-locations.json",
       "valid": true,
       "description": "Item records in every R56 place: a building holder with a mythicEffect item, a ship holder with items and carried, itemStorage with a shared-slot stack (slot 4) and a count record, several records of GUID 51316, account.items, transferItems, racers with race, unlocatedItems, per-record ext (AE26, KTD16). Holders use game GUIDs: villa 31032 (Villa 01 Roman), guesthouse 87351 (Villa 01 Roman Guesthouse), ship type 37222 (Roman ModularShip Penteconter)."
+    },
+    {
+      "file": "valid/planner-handmade.json",
+      "valid": true,
+      "description": "Planner export of a hand-made plan: default, surplus and maximum suppliers, two harbours of one governor."
+    },
+    {
+      "file": "valid/planner-after-foreign.json",
+      "valid": true,
+      "description": "Planner export of the same plan after reading a file of another tool: preserved content of that file and an island note."
     },
     {
       "file": "invalid/newer-major.json",
@@ -288,6 +309,100 @@
       "expect": {
         "code": "duplicate-island-id"
       }
+    },
+    {
+      "file": "valid/residence-coverages.json",
+      "valid": true,
+      "description": "Scalar villa coverage, nested effect/public coverage and harbour.tradingSpots; synthetic GUIDs."
+    },
+    {
+      "file": "invalid/coverage-out-of-range.json",
+      "valid": false,
+      "class": "schema",
+      "tolerantReader": "accept",
+      "reason": "Coverage must be a percentage from 0 to 100.",
+      "expect": {
+        "path": "/islands/0/villaCoverage/byLevel/1499",
+        "keyword": "maximum"
+      }
+    },
+    {
+      "file": "invalid/residence-effects-wrong-shape.json",
+      "valid": false,
+      "class": "schema",
+      "tolerantReader": "accept",
+      "reason": "Residence effects require an effect GUID to percentage map per level.",
+      "expect": {
+        "path": "/islands/0/residenceEffects/1499",
+        "keyword": "type"
+      }
+    },
+    {
+      "file": "invalid/history-without-unit.json",
+      "valid": false,
+      "class": "schema",
+      "tolerantReader": "accept",
+      "reason": "History requires a unit as well as clock and timestamps.",
+      "expect": {
+        "path": "/history/0",
+        "keyword": "required"
+      }
+    },
+    {
+      "file": "invalid/history-without-timestamps.json",
+      "valid": false,
+      "class": "schema",
+      "tolerantReader": "accept",
+      "reason": "History requires start/step/values or timestamped points.",
+      "expect": {
+        "path": "/history/0",
+        "keyword": "anyOf"
+      }
+    },
+    {
+      "file": "invalid/live-without-timestamp.json",
+      "valid": false,
+      "class": "schema",
+      "tolerantReader": "accept",
+      "reason": "Live snapshots require a timestamp.",
+      "expect": {
+        "path": "/live",
+        "keyword": "required"
+      }
+    },
+    {
+      "file": "invalid/trading-spots-wrong-type.json",
+      "valid": false,
+      "class": "schema",
+      "tolerantReader": "accept",
+      "reason": "Trading spots is a non-negative integer.",
+      "expect": {
+        "path": "/islands/0/harbour/tradingSpots",
+        "keyword": "type"
+      }
+    },
+    {
+      "file": "invalid/incomplete-module-attachment.json",
+      "valid": false,
+      "class": "schema",
+      "tolerantReader": "accept",
+      "reason": "An attachment names both owner and module GUIDs and instances (R55).",
+      "expect": {
+        "path": "/islands/0/moduleAttachments/0",
+        "keyword": "required"
+      }
+    },
+    {
+      "file": "invalid/ambiguous-supplier-kind.json",
+      "valid": false,
+      "class": "schema",
+      "tolerantReader": "accept",
+      "reason": "A supplier names either an island or a governor, not both (R46).",
+      "expect": {
+        "path": "/trade/imports/0/suppliers/0",
+        "keyword": "oneOf"
+      }
     }
-  ]
+  ],
+  "status": "1.0"
 }

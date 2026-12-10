@@ -5,6 +5,7 @@ import * as path from 'path';
 const FIXTURES = path.join(__dirname, '..', '..', 'vendor', 'anno117-exchange', 'fixtures');
 
 interface ManifestEntry {
+    tolerantReader?: string;
     file: string;
     valid: boolean;
     class?: string;
@@ -102,7 +103,8 @@ test.describe('exchange reader (U4)', () => {
             } else if (entry.class === 'schema') {
                 const ok = asOk(out);
                 expect(ok.doc, entry.file).toBeTruthy();
-                expect(ok.problems.length, entry.file).toBeGreaterThan(0);
+                // A tolerant reader may accept some schema failures (spec/format.md).
+                if (entry.tolerantReader !== 'accept') expect(ok.problems.length, entry.file).toBeGreaterThan(0);
             } else {
                 throw new Error(`unhandled manifest entry ${entry.file} (${entry.class})`);
             }

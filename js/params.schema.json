@@ -965,6 +965,12 @@
                 "need"
               ]
             }
+          },
+          "dlcUnlocks": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
           }
         },
         "required": [
@@ -1918,6 +1924,12 @@
                 "oldInput"
               ]
             }
+          },
+          "blocksBuffs": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
           }
         },
         "required": [
@@ -2300,7 +2312,7 @@
         ]
       },
       "title": "PublicServiceBuilding",
-      "description": "Buildings that supply public-service needs (providedNeeds) to residences in their radius; attributeEffects are the area effects the building adds to nearby buildings."
+      "description": "Buildings that supply public-service needs (providedNeeds) to residences in their radius; attributeEffects are the area effects the building adds to nearby buildings. Entries with inputs consume goods."
     },
     "techs": {
       "type": "array",

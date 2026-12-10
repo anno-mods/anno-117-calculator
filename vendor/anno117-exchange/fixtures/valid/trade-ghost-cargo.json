@@ -1,0 +1,122 @@
+{
+  "format": "anno117-exchange",
+  "formatVersion": "1.0",
+  "generator": {
+    "name": "conformance",
+    "version": "1.0.0"
+  },
+  "islands": [
+    {
+      "id": "a",
+      "name": "A",
+      "session": 3245,
+      "gameIsland": {
+        "sessionGuid": 3245,
+        "islandId": 1,
+        "areaIndex": 1,
+        "areaKey": 8257
+      }
+    },
+    {
+      "id": "b",
+      "name": "B",
+      "session": 3245,
+      "gameIsland": {
+        "sessionGuid": 3245,
+        "islandId": 2,
+        "areaIndex": 1,
+        "areaKey": 8321
+      }
+    }
+  ],
+  "trade": {
+    "routes": [
+      {
+        "id": "r1",
+        "stations": [
+          {
+            "slots": [
+              {
+                "product": 151680,
+                "mode": "load",
+                "slot": 0,
+                "amount": 10
+              },
+              {
+                "product": 2137,
+                "mode": "load",
+                "slot": 1,
+                "amount": 10,
+                "ghost": true
+              }
+            ],
+            "island": "a"
+          },
+          {
+            "slots": [
+              {
+                "product": 151680,
+                "mode": "unload",
+                "slot": 0,
+                "amount": 10
+              },
+              {
+                "product": 2137,
+                "mode": "unload",
+                "slot": 1,
+                "amount": 10,
+                "ghost": true
+              }
+            ],
+            "island": "b"
+          }
+        ],
+        "ships": [
+          {
+            "type": 1001,
+            "slots": 4,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "imports": [
+      {
+        "island": "b",
+        "product": 151680,
+        "basis": "planned",
+        "suppliers": [
+          {
+            "island": "a",
+            "share": 1
+          }
+        ]
+      }
+    ],
+    "visits": [
+      {
+        "route": "r1",
+        "island": "a",
+        "trader": "player",
+        "goods": {
+          "151680": -10
+        }
+      },
+      {
+        "route": "r1",
+        "island": "b",
+        "trader": "player",
+        "goods": {
+          "151680": 10
+        }
+      }
+    ]
+  },
+  "ext": {
+    "conformance": {
+      "case": "ghost-cargo",
+      "rule": "reference-derivation",
+      "note": "a builds no factory of product 2137, no route unloads it at a, and the visits move product 151680 only."
+    }
+  }
+}

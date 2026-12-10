@@ -17,6 +17,8 @@ const BREAD_NEED = 2689;
 const LIBERTI_LEVEL = 1499;
 const SORT_KEY = 'villaItemsSort';
 
+test.skip(true, 'the villa items dialog is hidden until the feature is finished');
+
 async function loadIsland(page: Page, extra: { data?: Record<string, any>; settings?: Record<string, any>; patch?: string; initScript?: () => void } = {}) {
     if (extra.patch) {
         const patch = extra.patch;

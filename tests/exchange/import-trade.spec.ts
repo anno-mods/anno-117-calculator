@@ -352,7 +352,7 @@ test.describe('import plan: trade (U6)', () => {
         expect(kept[0].reasons).toContain('cycle');
         expect(kept[0].entry).toEqual(second);
         expect(kept[0].restore.routes).toEqual([{ from: 'B', to: 'A', userSetAmount: 0, isDefaultSupplier: false }]);
-        expect(p.islands['B'].ext.preservedImports).toEqual([]);
+        expect(p.islands['B'].ext.preservedImports.map((k) => k.reasons)).toEqual([['supplier-attributes']]);
     });
 
     test('a longer default chain closing on itself is a cycle too; a chain ending in a factory is not', async ({ page }) => {
@@ -444,7 +444,7 @@ test.describe('import plan: trade (U6)', () => {
 
     test('vendored trade fixtures: no disagreement between routes and imports, one route per import supplier', async ({ page }) => {
         const names = fs.readdirSync(path.join(FIXTURES, 'valid')).filter((f) => f.startsWith('trade-'));
-        expect(names.length).toBe(12);
+        expect(names.length).toBe(13);
         for (const name of names) {
             const text = fixtureText('valid/' + name);
             const p = await plan(page, text);
@@ -547,6 +547,18 @@ test.describe('import plan: trade (U6)', () => {
         expect(kept[0].entry.suppliers.map((s: Record<string, any>) => s.island ?? s.governor)).toEqual(['ostia', 4711]);
     });
 
+    test('re-calculated routes: a governor the file flags default stays the default; the derived route is ordinary', async ({ page }) => {
+        const text = doc([isl('roma'), isl('ostia')], {
+            routes: [{ id: 'r1', stations: [station('ostia', [{ product: BREAD, mode: 'load', slot: 0, amount: 10 }]), station('roma', [{ product: BREAD, mode: 'unload', slot: 0, amount: 10 }])], ships: ship }],
+            imports: [imp('roma', BREAD, [{ governor: 4711, default: true }])],
+        });
+        const { trade } = await planFull(page, text, { recalcRoutes: true });
+        expect(trade.tradeRoutes).toEqual([{ productGUID: BREAD, from: 'OSTIA', to: 'ROMA', userSetAmount: 0, isDefaultSupplier: false }]);
+        const kept = trade.islands['ROMA'].ext.preservedImports[0];
+        expect(kept.entry.suppliers.map((s: Record<string, any>) => [s.island ?? s.governor, s.default === true])).toEqual([['ostia', false], [4711, true]]);
+        expect(codes(trade.report)).toContain('governor-default');
+    });
+
     test('Covers AE6: a planner supplier amount is written as floor 0, kept in the entry, and the default stays as in the file', async ({ page }) => {
         const entry = imp('b', BREAD, [{ island: 'a', default: true, amount: 0.38 }, { governor: 4711, amount: 1.5 }], { basis: undefined });
         delete entry.basis;
@@ -564,7 +576,7 @@ test.describe('import plan: trade (U6)', () => {
     test('an entered amount is a floor and creates no amount-kept entry', async ({ page }) => {
         const { trade } = await planFull(page, doc([isl('a'), isl('b')], { imports: [imp('b', BREAD, [{ island: 'a', default: true, amount: 0.38 }], { basis: 'entered' })] }));
         expect(trade.tradeRoutes[0].userSetAmount).toBe(0.38);
-        expect(trade.islands['B'].ext.preservedImports).toEqual([]);
+        expect(trade.islands['B'].ext.preservedImports.map((k) => k.reasons)).toEqual([['supplier-attributes']]);
     });
 
     test('a built producer named in the file stays the default supplier; the import becomes an ordinary route', async ({ page }) => {

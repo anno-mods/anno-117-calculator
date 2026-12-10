@@ -289,7 +289,11 @@
             "deep": true
           }
         ]
-      }
+      },
+      "clock": "game",
+      "unit": "t",
+      "start": 0,
+      "step": 60
     }
   ],
   "live": {
@@ -315,7 +319,10 @@
           "deep": true
         }
       ]
-    }
+    },
+    "clock": "game",
+    "unit": "t/min",
+    "timestamp": 60
   },
   "account": {
     "items": [
@@ -527,7 +534,9 @@
                 "deep": true
               }
             ]
-          }
+          },
+          "module": 999101,
+          "moduleInstance": 8
         }
       ],
       "appliedEffects": [

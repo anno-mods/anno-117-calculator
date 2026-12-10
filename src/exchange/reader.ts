@@ -88,7 +88,7 @@ const ISLAND_SHAPE = obj(
         materials: OPEN,
         romanization: KEPT,
         wonders: KEPT,
-        extraDemand: KEPT,
+        extraDemand: OPEN,
         minimumStock: map(NUM),
         layout: KEPT,
     },

@@ -5,6 +5,7 @@
 import { isDeviceSetting } from "./scopes";
 import { ImportPlan } from "./types";
 import { versionCalculator } from "../util";
+import { Storage as IslandStorage } from "../world";
 
 const ISLAND_NAME_KEY = "islandName"; // plain text, not JSON (world.ts)
 const ISLAND_NAMES_KEY = "islandNames";
@@ -59,6 +60,12 @@ function quotaError(): Error {
 
 function describe(e: unknown): string {
     return e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+}
+
+// Reloads the page after the stored data was replaced, without the live island stores writing the old data back.
+export function reloadReplacedData(): void {
+    IslandStorage.stopSaving();
+    location.reload();
 }
 
 export function snapshot(storage: StorageLike): Map<string, string> {
@@ -193,6 +200,6 @@ export function applyImport(plan: ImportPlan, opts: ApplyOptions = {}): ApplyRes
         }
     }
 
-    if (opts.reload !== false) location.reload();
+    if (opts.reload !== false) reloadReplacedData();
     return warnings.length ? { ok: true, written, warnings } : { ok: true, written };
 }

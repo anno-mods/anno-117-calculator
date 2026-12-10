@@ -11,7 +11,7 @@
                 <div class="d-flex justify-content-between align-items-center mb-3 p-3" style="background-color: rgba(0,0,0,0.05); border-radius: 8px;">
                     <h5 class="mb-0" data-bind="text: $data.instance().name()"></h5>
                     <div class="inline-list-centered">
-                        <img class="icon-sm icon-light mr-2" src="../icons/icon_resource_population.png" data-bind="attr: {title: $root.texts.residents.name()}" />
+                        <img class="icon-sm icon-light mr-2" src="icons/icon_resource_population.png" data-bind="attr: {title: $root.texts.residents.name()}" />
                         <!-- Uses the presenter's own residents (already formatNumber-ed), not instance().residents()
                              directly, so this reflects the aggregate sum across real islands when isAggregateMode() -->
                         <strong data-bind="text: $data.residents"></strong>
@@ -35,7 +35,7 @@
                             </td>
                             <td style="width: 20%;">
                                 <div class="inline-list-centered">
-                                    <img class="icon-sm icon-light mr-2" src="../icons/icon_resource_population.png" />
+                                    <img class="icon-sm icon-light mr-2" src="icons/icon_resource_population.png" />
                                     <span data-bind="text: formatNumber($data.residents())"></span>
                                 </div>
                             </td>
@@ -48,7 +48,7 @@
                             </td>
                             <td style="width: 10%; justify-content: right">
                                 <button type="button" class="btn btn-light btn-sm">
-                                    <img data-toggle="modal" data-target="#residence-effect-dialog" class="icon-sm icon-light" src="../icons/icon_marketplace_2d_light.png" data-bind="click: () => $data.prepareResidenceEffectView()" />
+                                    <img data-toggle="modal" data-target="#residence-effect-dialog" class="icon-sm icon-light" src="icons/icon_marketplace_2d_light.png" data-bind="click: () => $data.prepareResidenceEffectView()" />
                                 </button>
                             </td>
                         </tr>
@@ -141,7 +141,7 @@
                                     <td>
                                         <div class="inline-list" style="justify-content: right">
                                             <button class="btn btn-light btn-sm ml-2" data-bind="click: () => {$data.prepareResidenceEffectView()}" data-toggle="modal" data-target="#residence-effect-dialog">
-                                                <img class="icon-sm icon-light" src="../icons/icon_marketplace_2d_light.png" />
+                                                <img class="icon-sm icon-light" src="icons/icon_marketplace_2d_light.png" />
                                             </button>
                                         </div>
                                     </td>
@@ -175,7 +175,7 @@
                                     <td>
                                         <div class="inline-list" style="justify-content: right">
                                             <button class="btn btn-light btn-sm ml-2" data-bind="click: () => {$data.prepareResidenceEffectView()}" data-toggle="modal" data-target="#residence-effect-dialog">
-                                                <img class="icon-sm icon-light" src="../icons/icon_marketplace_2d_light.png" />
+                                                <img class="icon-sm icon-light" src="icons/icon_marketplace_2d_light.png" />
                                             </button>
                                         </div>
                                     </td>
@@ -236,7 +236,13 @@
                                             <span data-bind="component: {name: 'asset-icon', params: $data.appliedBuff.parent}"></span>
                                             <span data-bind="text: $data.appliedBuff.parent.name()"></span>
                                         </span>
-                                        <!-- /ko -->                                    </td>
+                                        <!-- /ko -->
+                                        <!-- ko ifEditable: true -->
+                                        <!-- ko if: $data.appliedBuff.isBlocked() || $data.appliedBuff.isPartiallyBlocked() -->
+                                        <span class="buff-blocked-status small" aria-live="polite" data-bind="text: $data.appliedBuff.blockingText()"></span>
+                                        <!-- /ko -->
+                                        <!-- /ko -->
+                                    </td>
                                     <!-- Same attribute columns as the needs table; $parent is the ResidencePresenter -->
                                     <!-- ko foreach: $parent.needColumns().attributes -->
                                     <td class="need-attribute-cell" data-bind="attr: {title: $data.name()}, style: {opacity: $parent.isActive() ? '' : '0.45'}">

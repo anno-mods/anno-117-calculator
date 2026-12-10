@@ -1,0 +1,26 @@
+{
+  "format": "anno117-exchange",
+  "formatVersion": "1.0",
+  "generator": {
+    "name": "conformance"
+  },
+  "islands": [
+    {
+      "id": "manual-inputs",
+      "name": "Manual inputs",
+      "session": 3245,
+      "factories": {
+        "3174": {
+          "manualProductivity": -12.5
+        },
+        "3070": {
+          "manualProductivity": 25
+        }
+      },
+      "extraDemand": {
+        "2137": 2.5,
+        "2115": 0
+      }
+    }
+  ]
+}

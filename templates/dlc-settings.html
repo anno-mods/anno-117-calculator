@@ -4,7 +4,7 @@
 <!-- ko if: $data.dlc.checked() -->
 <div class="dlc-extras" data-bind="debug: 'Volcano Level'">
     <div class="inline-list-centered">
-        <img class="icon-sm icon-light mr-2" src="../icons/icon_2d_volcano_overdrive_level_0.webp" data-bind="attr: { title: $root.texts.volcanoLevel.name() + ': ' + $data.effectNames(), alt: $root.texts.volcanoLevel.name() }" />
+        <img class="icon-sm icon-light mr-2" src="icons/icon_2d_volcano_overdrive_level_0.webp" data-bind="attr: { title: $root.texts.volcanoLevel.name() + ': ' + $data.effectNames(), alt: $root.texts.volcanoLevel.name() }" />
         <div class="btn-group btn-group-sm" role="group" data-bind="attr: { 'aria-label': $root.texts.volcanoLevel.name() }, foreach: $data.levels">
             <button type="button" class="btn btn-outline-secondary volcano-level-button" data-bind="text: $data, css: { active: $parent.level() === $data }, attr: { 'aria-pressed': $parent.level() === $data ? 'true' : 'false' }, click: () => $parent.setLevel($data)"></button>
         </div>

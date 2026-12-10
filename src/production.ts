@@ -32,7 +32,7 @@ export class Product extends NamedElement {
     // === DEMAND TRACKING ===
     public demands: KnockoutObservableArray<Demand>; // All consumers demanding this product
     public totalDemand: KnockoutComputed<number>; // Total demand from all consumers and trade routes
-    public totalDemandNoRoutes: KnockoutComputed<number>; // Total demand from all consumers
+    public totalDemandNoRoutes: KnockoutComputed<number>; // Total demand from all consumers and `extraDemand`
     public totalCurrentProduction: KnockoutComputed<number>; // Production from all suppliers
     private totalProductionWithoutDefaultSupplier: KnockoutComputed<number>; // Production from all suppliers except the default one
     public excessProduction: KnockoutComputed<number>; // Excess when current production exceeds demand (derived, see initSuppliers)
@@ -41,6 +41,7 @@ export class Product extends NamedElement {
     // === SUPPLIER MANAGEMENT ===
     public passiveTradeSupplier!: PassiveTradeSupplier; // Passive trade supplier
     public governorSupply!: KnockoutObservable<number>; // t/min a governor delivers to the island (exchange import), summed into production
+    public extraDemand!: KnockoutObservable<number>; // t/min demanded without a consumer (exchange import: deliveries to non-player areas)
     public tradeList!: TradeList; // TradeList - manages trade routes for this product (initialized in initSuppliers)
     public availableSuppliers: KnockoutComputed<Supplier[]>; // All available suppliers (factories + extra goods)
     public defaultSupplier: KnockoutObservable<Supplier | null>; // User-selected default supplier
@@ -168,6 +169,8 @@ export class Product extends NamedElement {
         // Governor supply (t/min) delivered to this island; not a route and never the default supplier
         this.governorSupply = createFloatInput(0, 0);
 
+        this.extraDemand = createFloatInput(0, 0);
+
         // Create extra good suppliers if there are extra good production entries
         if (this.extraGoodProductionList && this.extraGoodProductionList.entries.length > 0) {
             // Group entries by factory
@@ -234,20 +237,11 @@ export class Product extends NamedElement {
         });
 
         // Set up demand calculation
-        this.totalDemand = ko.pureComputed(() => {
-            let sum = 0;
-            for (const demand of this.demands()) {
-                sum += demand.amount();
-            }
-            // Add trade route export demands (products leaving this island)
-            if (this.tradeList) {
-                sum += this.tradeList.inputAmount();
-            }
-            return sum;
-        });
+        // Trade route export demands (products leaving this island) come on top of the local demand
+        this.totalDemand = ko.pureComputed(() => this.totalDemandNoRoutes() + this.tradeList.inputAmount());
 
         this.totalDemandNoRoutes = ko.pureComputed(() => {
-            let sum = 0;
+            let sum = this.extraDemand();
             for (const demand of this.demands()) {
                 sum += demand.amount();
             }
@@ -522,6 +516,7 @@ export class Fertility extends NamedElement {
  * Provides modifiers for productivity, workforce, and additional outputs
  */
 export class Buff extends NamedElement {
+    public blocksBuffs: number[];
     public guid: number;
     public isStackable: boolean;
     public workforceModifierInPercent: number;
@@ -577,6 +572,7 @@ export class Buff extends NamedElement {
         super(config);
         this.guid = config.guid;
         this.isStackable = config.isStackable;
+        this.blocksBuffs = config.blocksBuffs ?? [];
         this.workforceModifierInPercent = config.workforceModifierInPercent;
         this.baseProductivityUpgrade = config.baseProductivityUpgrade;
         this.productivityUpgrade = config.productivityUpgrade;

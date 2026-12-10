@@ -267,6 +267,7 @@ export class ProductionChainView {
                     return {
                         'amount': amount,
                         'product': factory.getProduct(),
+                        'isRiverEmbankment': factory.isRiverEmbankment,
                         'regionIcon': regionIcon,
                         'buildings': buildings,
                         'children': children
@@ -903,12 +904,13 @@ export class RangeEffect {
         // Active: scaled like the calculation (a patron effect scales with its devotion milestone). Inactive: the
         // potential of one unit, which the template dims.
         const scaling = this.appliedBuff.scaling();
-        return b.constructed() * value * (scaling > 0 ? scaling : 1) * this.appliedBuff.coverage();
+        const share = this.isActive() ? this.appliedBuff.effectiveCoverage() : this.appliedBuff.coverage();
+        return b.constructed() * value * (scaling > 0 ? scaling : 1) * share;
     }
 
     /** True while the effect contributes to the calculation. */
     isActive(): boolean {
-        return this.appliedBuff.scaling() > 0;
+        return this.appliedBuff.effectiveScaling() > 0;
     }
 
     /** Text of the attribute cell, same format as the needs table (blank at 0 except Population). */

@@ -1,7 +1,7 @@
 <!-- ko foreach: $data.cells -->
 <td class="need-attribute-cell" data-bind="attr: {title: $data.attribute.name()}, style: {opacity: $parent.checked() ? '' : '0.45'}">
     <!-- ko if: $data.isPopulation && $data.value > 0 -->
-    <img class="icon-sm icon-light" src="../icons/icon_resource_population.png" />
+    <img class="icon-sm icon-light" src="icons/icon_resource_population.png" />
     <span class="ml-1" data-bind="text: $data.text()"></span>
     <!-- /ko -->
     <!-- ko ifnot: $data.isPopulation -->

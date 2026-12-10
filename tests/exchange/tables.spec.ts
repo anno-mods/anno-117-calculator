@@ -15,7 +15,7 @@ async function flush(page: Page) {
 const AREA_BUFFS = [51796, 30467, 38412, 38411];
 
 test.describe('discoveries table (U3)', () => {
-    test('all 16 techs resolve to existing effects, only 37870 is repeatable', async ({ page }) => {
+    test('all 17 techs resolve to existing effects, only 37870 is repeatable', async ({ page }) => {
         await ready(page);
         const r = await page.evaluate(() => {
             const t = window.exchange.tables();
@@ -27,7 +27,7 @@ test.describe('discoveries table (U3)', () => {
                 repeatable: t.discoveries.filter((d: Record<string, any>) => d.repeatable).map((d: Record<string, any>) => d.tech),
             };
         });
-        expect(r.count).toBe(16);
+        expect(r.count).toBe(17);
         expect(r.missing).toEqual([]);
         expect(r.empty).toEqual([]);
         expect(r.repeatable).toEqual([37870]);

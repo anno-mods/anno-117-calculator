@@ -1,5 +1,33 @@
 const path = require('path');
 const CompressionPlugin = require('compression-webpack-plugin');
+const { execFileSync } = require('child_process');
+
+class CommittedDistIconsPlugin {
+  apply(compiler) {
+    compiler.hooks.thisCompilation.tap('CommittedDistIconsPlugin', compilation => {
+      compilation.hooks.processAssets.tap(
+        { name: 'CommittedDistIconsPlugin', stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_SUMMARIZE },
+        () => {
+          const icons = compilation.getAssets().map(asset => asset.name)
+            .filter(name => /\.(?:png|jpe?g|gif|webp|svg|avif|ico)$/i.test(name));
+          if (!icons.length) return;
+          let committed;
+          try {
+            committed = new Set(execFileSync('git', ['ls-tree', '-r', '-z', '--name-only', 'HEAD', '--', 'dist/'],
+              { cwd: __dirname, encoding: 'utf8' }).split('\0'));
+          } catch (error) {
+            compilation.errors.push(new Error(`Cannot verify committed dist icons: ${error.message}`));
+            return;
+          }
+          for (const icon of icons) {
+            const name = `dist/${icon}`;
+            if (!committed.has(name)) compilation.errors.push(new Error(`Required icon is not committed: ${name}`));
+          }
+        }
+      );
+    });
+  }
+}
 
 module.exports = {
   mode: 'development',
@@ -7,6 +35,7 @@ module.exports = {
     calculator: './src/main.ts',
     statistics: './src/statistics.ts'
   },
+  plugins: [new CommittedDistIconsPlugin()],
   output: {
     path: path.resolve(__dirname, 'dist'),
     filename: '[name].bundle.js',
@@ -21,7 +50,7 @@ module.exports = {
       },
       { 
         test: /\.html$/, 
-        use: 'html-loader' 
+        use: { loader: 'html-loader', options: { sources: false } }
       }
     ],
   },

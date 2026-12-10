@@ -3,8 +3,13 @@
         <div class="ui-fchain-item-name" data-bind="text: $data.name, visible: !$root.settings.hideNames.checked()"></div>
 
         <div class="ui-fchain-item-icon mb-2">
-            <img class="icon-tile" data-bind="attr: { src: $data.product.icon ? $data.product.icon : null, alt: $data.product.name }">
-            <img class="superscript-icon icon-light" data-bind="visible: $data.regionIcon, attr: {src: $data.regionIcon}">
+            <span class="tree-product-icon">
+                <img class="icon-tile" data-bind="attr: { src: $data.product.icon ? $data.product.icon : null, alt: $data.product.name }">
+                <img class="superscript-icon icon-light" data-bind="visible: $data.regionIcon, attr: {src: $data.regionIcon}">
+                <!-- ko if: $data.isRiverEmbankment -->
+                <img class="icon-light river-embankment-icon" src="icons/icon_raw_resource_rivers_2d_0_1.webp" data-bind="attr: {title: $root.texts.riverEmbankment.name(), alt: $root.texts.riverEmbankment.name()}">
+                <!-- /ko -->
+            </span>
         </div>
 
         <div class="ui-fchain-item-count mb-2">

@@ -10,6 +10,7 @@ const LATIUM = 3245;
 const BREAD = 2137;
 const ROW = '#product-config-dialog .governor-supply-row';
 const INPUT = `#governor-supply-input-${BREAD}`;
+const EXTRA_ROW = '#product-config-dialog .extra-demand-row';
 
 async function load(page: Page, islands: { name: string; session: number }[], active: string, settings: Record<string, string> = {}) {
     const cl = new ConfigLoader();
@@ -78,6 +79,45 @@ test.describe('governor supply row (U4)', () => {
         });
         await openDialog(page);
         await expect(page.locator(ROW)).toHaveCount(0);
+        expect(errors).toEqual([]);
+    });
+
+    test('extra demand below consumption is editable from zero and stays after clearing', async ({ page }) => {
+        const errors: string[] = [];
+        page.on('pageerror', (e) => errors.push(String(e)));
+        await load(page, [{ name: 'Roma', session: LATIUM }], 'Roma');
+        await openDialog(page);
+        await expect(page.locator(EXTRA_ROW)).toHaveCount(1);
+
+        await page.evaluate((guid) => {
+            (window as any).view.island().assetsMap.get(guid).extraDemand(2);
+        }, BREAD);
+        await expect(page.locator(EXTRA_ROW)).toHaveCount(1);
+        const input = page.locator(`#extra-demand-input-${BREAD}`);
+        expect(await input.inputValue()).toBe('2');
+        // reachable by keyboard
+        await page.locator('legend[data-target="#product-config-consumption"]').click();
+        await expect(input).toBeVisible();
+        await input.focus();
+        await expect(input).toBeFocused();
+        await input.fill('0');
+        await input.press('Tab');
+        await expect(page.locator(EXTRA_ROW)).toHaveCount(1);
+        expect(errors).toEqual([]);
+    });
+
+    test('extra demand row: All Islands shows the sum without an input', async ({ page }) => {
+        const errors: string[] = [];
+        page.on('pageerror', (e) => errors.push(String(e)));
+        await load(page, [{ name: 'Roma', session: LATIUM }, { name: 'Ostia', session: LATIUM }], 'All Islands', { 'settings.aggregateAllIslands': '1' });
+        await page.evaluate((guid) => {
+            const view = (window as any).view;
+            view.islands().find((i: any) => i.name() === 'Roma').assetsMap.get(guid).extraDemand(2);
+            view.islands().find((i: any) => i.name() === 'Ostia').assetsMap.get(guid).extraDemand(1.5);
+        }, BREAD);
+        await openDialog(page);
+        await expect(page.locator(`${EXTRA_ROW} .extra-demand-sum`)).toHaveText(/3\.5 t\/min/);
+        await expect(page.locator(`${EXTRA_ROW} input`)).toHaveCount(0);
         expect(errors).toEqual([]);
     });
 });

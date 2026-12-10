@@ -1,0 +1,563 @@
+{
+  "format": "anno117-exchange",
+  "formatVersion": "1.0",
+  "generator": {
+    "name": "anno117-planner",
+    "version": "1.6.0"
+  },
+  "name": "Example",
+  "settings": {
+    "difficulty": {
+      "needConsumption": "Low",
+      "researchSpeed": "Medium",
+      "maintenance": "Low",
+      "taxes": "Spare",
+      "traderRefillRate": "Plenty",
+      "traderPassiveTradeStock": "Normal",
+      "traderPassiveTradeBudget": "Normal",
+      "rawMaterials": "High",
+      "negativeCityStatusAttributes": "Easy"
+    },
+    "volcano": {
+      "enabled": true,
+      "level": 2,
+      "effects": [
+        145095
+      ],
+      "phase": null,
+      "durations": {}
+    },
+    "seasons": {
+      "enabled": true,
+      "phase": null,
+      "unlocks": []
+    },
+    "map": {
+      "template": "Corners",
+      "size": "Large",
+      "expansions": [
+        "dlc01"
+      ]
+    },
+    "dlcs": [
+      1,
+      2,
+      3
+    ]
+  },
+  "fleet": {
+    "effects": [],
+    "ships": [
+      {
+        "type": 37222,
+        "modules": [],
+        "captain": null
+      }
+    ]
+  },
+  "effects": {
+    "global": {},
+    "bySession": {
+      "3245": {
+        "145095": 2,
+        "148043": 0,
+        "145099": 0
+      },
+      "37135": {
+        "145095": 2,
+        "148043": 0,
+        "145099": 0
+      },
+      "149679": {
+        "155616": 1
+      }
+    }
+  },
+  "research": {
+    "researched": [
+      37724,
+      37725,
+      37728
+    ],
+    "counts": {},
+    "basis": "researched"
+  },
+  "trade": {
+    "imports": [
+      {
+        "basis": "planned",
+        "island": "roma",
+        "product": 2088,
+        "suppliers": [
+          {
+            "island": "ostia",
+            "mode": "surplus"
+          },
+          {
+            "governor": 31099,
+            "default": true
+          }
+        ]
+      },
+      {
+        "basis": "planned",
+        "island": "roma",
+        "product": 2068,
+        "suppliers": [
+          {
+            "island": "ostia",
+            "maximum": 2.0
+          },
+          {
+            "governor": 31099,
+            "default": true
+          }
+        ]
+      }
+    ],
+    "governorHarbours": [
+      {
+        "governor": 31099,
+        "session": 3245,
+        "region": 3225,
+        "goods": [
+          {
+            "product": 2068,
+            "rate": 4.0
+          },
+          {
+            "product": 2088,
+            "rate": 1.0
+          }
+        ],
+        "ext": {
+          "planner": {
+            "harbour": "governor:31099",
+            "slot": "3"
+          }
+        }
+      },
+      {
+        "governor": 31099,
+        "session": 3245,
+        "region": 3225,
+        "goods": [
+          {
+            "product": 2088,
+            "rate": 2.0
+          }
+        ],
+        "ext": {
+          "planner": {
+            "harbour": "governor:31099@m1",
+            "slot": "5"
+          }
+        }
+      }
+    ]
+  },
+  "ext": {
+    "planner": {
+      "planVersion": 2,
+      "shipTemplates": [
+        {
+          "id": "tpl1",
+          "name": "Cargo",
+          "boosted": false
+        }
+      ],
+      "governorNames": {
+        "31099": "Harbour"
+      },
+      "map": {
+        "detour": 105.0
+      },
+      "difficultyDefaults": {
+        "researchSpeed": "Medium",
+        "maintenance": "Low",
+        "taxes": "Spare",
+        "traderRefillRate": "Plenty",
+        "traderPassiveTradeStock": "Normal",
+        "traderPassiveTradeBudget": "Normal",
+        "rawMaterials": "High",
+        "negativeCityStatusAttributes": "Easy"
+      },
+      "supplierOrder": {
+        "roma|2088": [
+          [
+            "ostia",
+            -2.0
+          ],
+          [
+            "governor:31099",
+            -1.0
+          ]
+        ],
+        "roma|2068": [
+          [
+            "ostia",
+            2.0
+          ],
+          [
+            "governor:31099",
+            -1.0
+          ]
+        ]
+      },
+      "harbours": {
+        "governor:31099@m1": {
+          "session": 3245,
+          "name": "Second harbour",
+          "map_slot": "5",
+          "kind": "governor",
+          "owner": 31099,
+          "area": null,
+          "goods": {
+            "2088": 2.0
+          },
+          "limits": {}
+        }
+      },
+      "passiveTrade": {
+        "passive_trade": {
+          "32777": {
+            "regions": [
+              "Roman"
+            ],
+            "tons": {
+              "2088": 10.0
+            },
+            "refill": {
+              "2088": null
+            },
+            "limits": {},
+            "ships": 2,
+            "profile": "ThirdParty"
+          }
+        },
+        "trader_visits": {},
+        "trade_detour": 100.0,
+        "trade_round_islands": 0
+      },
+      "shipping": {
+        "routes": {
+          "ostia>roma": {
+            "template": "tpl1",
+            "ships": 2,
+            "detour": null,
+            "via_out": null,
+            "via_back": null,
+            "manual_minutes": null
+          }
+        }
+      }
+    },
+    "calculator": {
+      "view": "plan"
+    }
+  },
+  "islands": [
+    {
+      "id": "roma",
+      "name": "Roma",
+      "session": 3245,
+      "residencesByLevel": {
+        "1499": 300,
+        "1496": 120
+      },
+      "buildings": {
+        "2200": {
+          "built": 3,
+          "fullyUtilize": true
+        },
+        "3091": {
+          "fullyUtilize": true,
+          "built": 4
+        }
+      },
+      "materials": {
+        "on": true,
+        "counts": {
+          "2176": 4
+        }
+      },
+      "disabledNeeds": {
+        "1499": [
+          2750
+        ]
+      },
+      "patron": 43594,
+      "devotion": 1500.0,
+      "products": {
+        "2137": {
+          "producer": "none"
+        },
+        "2136": {
+          "producer": 3171
+        },
+        "2141": {
+          "producer": 3187
+        },
+        "2142": {
+          "producer": 3188
+        },
+        "2139": {
+          "producer": 3185
+        },
+        "2144": {
+          "producer": 3190
+        },
+        "2143": {
+          "producer": 3189
+        },
+        "31700": {
+          "producer": 3199
+        },
+        "2149": {
+          "producer": 4831
+        },
+        "2176": {
+          "producer": 3091
+        },
+        "31694": {
+          "producer": 31750
+        },
+        "2073": {
+          "producer": 2786
+        },
+        "2089": {
+          "producer": 2956
+        },
+        "2090": {
+          "producer": 2957
+        },
+        "2110": {
+          "producer": 2994
+        },
+        "2071": {
+          "producer": 2698
+        },
+        "2132": {
+          "producer": 31756
+        },
+        "2086": {
+          "producer": 2970
+        },
+        "31695": {
+          "producer": 31752
+        },
+        "2085": {
+          "producer": 2880
+        },
+        "2072": {
+          "producer": 2699
+        },
+        "2074": {
+          "producer": 2793
+        },
+        "2068": {
+          "producer": 2200
+        }
+      },
+      "factories": {
+        "2200": {
+          "items": [
+            {
+              "item": 44431,
+              "boosted": true
+            }
+          ],
+          "aqueduct": true
+        }
+      },
+      "villaCoverage": {
+        "default": 40.0
+      },
+      "publicCoverage": 95.0,
+      "harbour": {
+        "tradingSpots": 0
+      },
+      "islandSize": "L",
+      "position": {
+        "slot": "12"
+      },
+      "ext": {
+        "planner": {
+          "materialsExisting": {
+            "3091": 2
+          },
+          "factoryShares": {
+            "2200": {
+              "aqueduct": 62.5
+            }
+          },
+          "pinnedProducers": {
+            "2136": 3171,
+            "2141": 3187,
+            "2142": 3188,
+            "2139": 3185,
+            "2144": 3190,
+            "2143": 3189,
+            "31700": 3199,
+            "2149": 4831,
+            "2176": 3091,
+            "31694": 31750,
+            "2073": 2786,
+            "2089": 2956,
+            "2090": 2957,
+            "2110": 2994,
+            "2071": 2698,
+            "2132": 31756,
+            "2086": 2970,
+            "31695": 31752,
+            "2085": 2880,
+            "2072": 2699,
+            "2074": 2793
+          }
+        }
+      },
+      "notes": {
+        "3087": "kept by the planner"
+      }
+    },
+    {
+      "id": "ostia",
+      "name": "Ostia",
+      "session": 3245,
+      "residencesByLevel": {
+        "1499": 50
+      },
+      "buildings": {
+        "3091": {
+          "fullyUtilize": false,
+          "built": 1
+        }
+      },
+      "materials": {
+        "on": false,
+        "counts": {
+          "2176": 2
+        }
+      },
+      "disabledNeeds": {},
+      "patron": 43594,
+      "devotion": 1500.0,
+      "products": {
+        "2088": {
+          "producer": 2955
+        },
+        "2136": {
+          "producer": 3171
+        },
+        "2141": {
+          "producer": 3187
+        },
+        "2142": {
+          "producer": 3188
+        },
+        "2068": {
+          "producer": 2200
+        },
+        "31694": {
+          "producer": 31750
+        },
+        "2073": {
+          "producer": 2786
+        }
+      },
+      "villaCoverage": {
+        "default": 100.0
+      },
+      "publicCoverage": 100.0,
+      "harbour": {
+        "tradingSpots": 0
+      },
+      "islandSize": "Large",
+      "position": {
+        "slot": "7"
+      },
+      "ext": {
+        "planner": {
+          "materialsExisting": {
+            "3091": 1
+          },
+          "pinnedProducers": {
+            "2088": 2955,
+            "2136": 3171,
+            "2141": 3187,
+            "2142": 3188,
+            "2068": 2200,
+            "31694": 31750,
+            "2073": 2786
+          }
+        }
+      }
+    },
+    {
+      "id": "future",
+      "name": "Island of a later DLC",
+      "session": 999999,
+      "buildings": {
+        "999998": {
+          "built": 3
+        }
+      }
+    }
+  ],
+  "computed": {
+    "islands": {
+      "roma": {
+        "residents": {
+          "1499": 2088.8,
+          "1496": 1911.8
+        },
+        "buildingsRequired": {
+          "3171": 3.948,
+          "3187": 7.0062,
+          "3188": 6.5616,
+          "3185": 1.566,
+          "3190": 1.561,
+          "3189": 1.71,
+          "3199": 1.44,
+          "4831": 0.9454,
+          "3091": 4.0,
+          "2200": 3.0,
+          "31750": 7.4534,
+          "2786": 3.4902,
+          "2956": 1.1106,
+          "2957": 0.9122,
+          "2994": 0.7805,
+          "2698": 3.6383,
+          "31756": 1.71,
+          "2970": 2.72,
+          "31752": 1.44,
+          "2880": 1.7875,
+          "2699": 1.341,
+          "2793": 1.3247
+        },
+        "imports": {
+          "2088": 3.3025,
+          "2154": 5.6688,
+          "2137": 1.9422,
+          "2068": 0.1339
+        }
+      },
+      "ostia": {
+        "residents": {
+          "1499": 404.0
+        },
+        "buildingsRequired": {
+          "3171": 0.4957,
+          "3187": 0.8925,
+          "3188": 0.833,
+          "2200": 0.6291,
+          "31750": 0.9495,
+          "2786": 0.4431
+        },
+        "imports": {
+          "2154": 0.714
+        }
+      }
+    }
+  }
+}

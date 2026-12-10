@@ -5,7 +5,7 @@
 // Visit entries exist only for visits with a non-zero net amount and carry no ship instance and no station index,
 // so every gap and every actual unload is an estimate (R9).
 
-import { pairsOf, shipCount, stopsOf, Stop } from './exchange/derive-routes';
+import { flagGhostCargo, pairsOf, shipCount, stopsOf, Stop } from './exchange/derive-routes';
 import type { HistorySeries, RouteShip, TradeRoute as GameRoute } from './exchange/types';
 
 /** Game time is counted in milliseconds (KTD6). */
@@ -32,11 +32,16 @@ export interface ExchangeData {
     minimumStock: Map<string, Record<string, number>>;
     /** exchange island id -> calculator island name (islands that have a store) */
     islandNames: Map<string, string>;
+    /** exchange island id -> whether the island has built a factory of the product */
+    builds: Map<string, (product: number) => boolean>;
+    /** `trade.governorHarbours` as the file states them. */
+    governorHarbours: unknown[];
 }
 
 export interface StoredIsland {
     name: string;
     item: (key: string) => unknown;
+    builds?: (product: number) => boolean;
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -58,7 +63,7 @@ function parseMaybe(v: unknown): unknown {
  * Absent members come back empty; this never throws.
  */
 export function readExchangeData(extText: string | null | undefined, islands: StoredIsland[]): ExchangeData {
-    const data: ExchangeData = { routes: [], visits: [], history: [], live: undefined, minimumStock: new Map(), islandNames: new Map() };
+    const data: ExchangeData = { routes: [], visits: [], history: [], live: undefined, minimumStock: new Map(), islandNames: new Map(), builds: new Map(), governorHarbours: [] };
     try {
         const ext = parseMaybe(extText);
         if (isObj(ext)) {
@@ -66,6 +71,7 @@ export function readExchangeData(extText: string | null | undefined, islands: St
             if (isObj(trade)) {
                 if (Array.isArray(trade.routes)) data.routes = trade.routes.filter(isObj) as unknown as GameRoute[];
                 if (Array.isArray(trade.visits)) data.visits = trade.visits.filter(isObj);
+                if (Array.isArray(trade.governorHarbours)) data.governorHarbours = trade.governorHarbours;
             }
             if (Array.isArray(ext.captured)) {
                 for (const c of ext.captured) {
@@ -79,6 +85,7 @@ export function readExchangeData(extText: string | null | undefined, islands: St
             const id = isl.item('exchange.islandId');
             if (typeof id !== 'string' || !id) continue;
             data.islandNames.set(id, isl.name);
+            if (isl.builds) data.builds.set(id, isl.builds);
             const iext = parseMaybe(isl.item('exchange.ext'));
             if (isObj(iext) && isObj(iext.minimumStock)) data.minimumStock.set(id, iext.minimumStock as Record<string, number>);
         }
@@ -217,7 +224,9 @@ export class RouteAnalysis {
     }
 
     private build(): void {
-        for (const route of this.data.routes) {
+        // Ghost cargo adds no capacity (R11).
+        const routes = flagGhostCargo(this.data.routes, this.data.visits, (island, product) => this.data.builds.get(island)?.(product));
+        for (const route of routes) {
             if (!isObj(route)) continue;
             const routeId = String(route.id);
             const ships = shipCount(route);

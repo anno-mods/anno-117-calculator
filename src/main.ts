@@ -19,7 +19,7 @@ import { Effect, ProductCategory, Fertility, AreaBuff } from './production';
 import { isAggregating, compareAggregateDemands } from './aggregate';
 import { VillaItemsViewModel } from './villa-items';
 import { TradeRoutesViewModel } from './trade-routes-dialog';
-import { recomputeShares } from './trade-allocation';
+import { allocateAfterImport } from './trade-allocation';
 import { DlcSettings } from './dlc-settings';
 import './exchange';
 import { ExchangeReportDialog } from './exchange/report-dialog';
@@ -390,11 +390,10 @@ function openDownloadDialogAfterImport(): void {
     } catch (e) {
         return;
     }
-    // One-shot allocation of the imported multi-source routes (src/trade-allocation.ts). After a route recalculation the
-    // floors are calculated from scratch; otherwise groups with hand-set floors stay.
+    // One-shot allocation of the imported governor supply and multi-source routes (src/trade-allocation.ts). After a
+    // route recalculation the floors are calculated from scratch; otherwise groups with hand-set floors stay.
     try {
-        ko.tasks.runEarly();
-        recomputeShares(window.view.tradeManager.routes(), { untouchedOnly: !recalculated });
+        allocateAfterImport(window.view.islands(), () => window.view.tradeManager.routes(), { untouchedOnly: !recalculated }, () => ko.tasks.runEarly());
     } catch (e) {
         console.warn('trade allocation after import failed', e);
     }

@@ -105,4 +105,47 @@ test.describe('river embankment tab icon', () => {
         await expect(page.locator(`${ICON}:visible`)).toHaveCount(0);
         await expect(page.locator('#product-config-supplier-tabs img[src$="icon_raw_resource_rivers_2d_0_1.webp"]:visible')).toHaveCount(0);
     });
+
+    test('the tab icon follows the light and dark color schemes', async ({ page }) => {
+        await patchParams(page);
+        await loadIslands(page, 'All Islands', false);
+        await openProduct(page, WINE);
+        const icon = page.locator(`#product-config-supplier-tabs ${ICON}:visible`);
+
+        await page.evaluate(() => document.body.classList.remove('bg-dark'));
+        const lightFilter = await icon.evaluate(element => getComputedStyle(element).filter);
+        await page.evaluate(() => document.body.classList.add('bg-dark'));
+        const darkFilter = await icon.evaluate(element => getComputedStyle(element).filter);
+        expect(lightFilter).not.toBe('none');
+        expect(darkFilter).toBe('none');
+    });
+
+    for (const width of [1280, 390]) {
+        test(`the chain icon overlays the product corner at ${width}px`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 });
+            await patchParams(page);
+            await loadIslands(page, 'All Islands', false);
+            await page.evaluate(({ productGuid, factoryGuid }) => {
+                const assets = (window as any).view.island().assetsMap;
+                const product = assets.get(productGuid);
+                product.updateDefaultSupplier(assets.get(factoryGuid));
+                product.extraDemand(1);
+            }, { productGuid: WINE, factoryGuid: ROMAN_VINTNER });
+            await openProduct(page, WINE);
+            await page.locator(`#product-config-supplier-tabs [data-target="#factories-tab-${ROMAN_VINTNER}"]`).click();
+
+            const node = page.locator(`#factories-tab-${ROMAN_VINTNER} .tree .tree-node`).first();
+            const product = node.locator('.ui-fchain-item-icon .icon-tile');
+            const river = node.locator('.ui-fchain-item-icon .river-embankment-icon');
+            const region = node.locator('.ui-fchain-item-icon .superscript-icon');
+            await expect(river).toBeVisible();
+            await expect(region).toBeVisible();
+            const productBox = (await product.boundingBox())!;
+            const riverBox = (await river.boundingBox())!;
+            const regionBox = (await region.boundingBox())!;
+            expect(Math.abs(riverBox.x + riverBox.width - productBox.x - productBox.width)).toBeLessThan(2);
+            expect(Math.abs(riverBox.y + riverBox.height - productBox.y - productBox.height)).toBeLessThan(2);
+            expect(regionBox.x + regionBox.width).toBeLessThanOrEqual(riverBox.x);
+        });
+    }
 });

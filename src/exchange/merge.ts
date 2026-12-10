@@ -9,6 +9,7 @@
 // factory the file does not mention stays.
 
 import { ALL_ISLANDS } from "../util";
+import { restoreSnapshot } from "./preserved";
 import { allScopesTicked, classify, classifyExtMember, isFullReplacement, ScopeLookups, tradeKeyProduct } from "./scopes";
 import { ImportPlan, ImportScope, IslandMatch, MergeResult, ScopeSelection, SkippedIsland, StoredTradeRoute } from "./types";
 
@@ -185,19 +186,9 @@ function refreshPreserved(store: Json, key: string, routes: StoredTradeRoute[]):
     for (const kept of ext.preservedImports) {
         if (!isObj(kept) || !isObj(kept.restore) || typeof kept.restore.product !== "number") continue;
         const restore = kept.restore;
-        const product = restore.product as number;
-        const current = routes
-            .filter((r) => r.to === key && r.productGUID === product)
-            .map((r) => ({ from: r.from, to: r.to, userSetAmount: r.userSetAmount, isDefaultSupplier: r.isDefaultSupplier }));
-        const type = store[`${product}.defaultSupplier.type`];
-        const id = store[`${product}.defaultSupplier.id`];
-        const def = type !== undefined && id !== undefined ? { type: String(type), id: String(id) } : null;
-        const passive = Number(store["passiveTrade.userSetAmount"]);
-        const next = Number.isFinite(passive) ? passive : 0;
-        if (JSON.stringify(restore.routes) !== JSON.stringify(current) || JSON.stringify(restore.defaultSupplier) !== JSON.stringify(def) || restore.passiveUserSetAmount !== next) {
-            restore.routes = current;
-            restore.defaultSupplier = def;
-            restore.passiveUserSetAmount = next;
+        const next = restoreSnapshot(routes, (k) => store[k], key, restore.product as number);
+        if ((Object.keys(next) as (keyof typeof next)[]).some((m) => JSON.stringify(restore[m]) !== JSON.stringify(next[m]))) {
+            Object.assign(restore, next);
             changed = true;
         }
     }
@@ -291,7 +282,17 @@ export function mergeScoped(stored: Map<string, string>, plan: ImportPlan, sel: 
             if (!sel.keepRoutes) return false;
             return !producedPairs.has(pairId(r)) && !planRouteIds.has(routeId(r));
         });
-        routes = [...keptStored, ...planRoutes.filter((r) => all5 || !isAggregate(r))];
+        // A producer the file names and the resulting island has built is the default supplier. A kept default route
+        // would replace it when the routes load, so it stays as an ordinary route.
+        const producerWins = (r: StoredTradeRoute): boolean => {
+            const named = parseObj(plan.keyMap[r.to]);
+            const type = `${r.productGUID}.defaultSupplier.type`;
+            if (named?.[type] !== "factory") return false;
+            const built = parseObj(newStores.get(r.to))?.[`${named[`${r.productGUID}.defaultSupplier.id`]}.buildings.constructed`];
+            return Number(built) > 0;
+        };
+        const kept = keptStored.map((r) => (r.isDefaultSupplier && !isAggregate(r) && producerWins(r) ? { ...r, isDefaultSupplier: false } : r));
+        routes = [...kept, ...planRoutes.filter((r) => all5 || !isAggregate(r))];
     }
     if (routes.length || stored.has("tradeRoutes") || sel.trade) out.set("tradeRoutes", JSON.stringify(routes));
 

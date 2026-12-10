@@ -3,7 +3,7 @@
 // It is never written to localStorage, so it is neither exported nor counted twice against the quota.
 // All functions are synchronous and never throw.
 
-import { mergeDevicePreferences, restore, snapshot, StorageLike } from "./writer";
+import { mergeDevicePreferences, reloadReplacedData, restore, snapshot, StorageLike } from "./writer";
 
 export const UNDO_SNAPSHOT_KEY = "exchange.undoSnapshot";
 
@@ -109,6 +109,6 @@ export function restoreSnapshot(opts: UndoOptions = {}): UndoResult {
         return { ok: false, error: message };
     }
     clearSnapshot(opts);
-    if (opts.reload !== false) location.reload();
+    if (opts.reload !== false) reloadReplacedData();
     return { ok: true };
 }

@@ -1,0 +1,9 @@
+<!-- Input of a t/min figure of one product on the island. $data: rate (observable), id (element id), label (observable
+     naming the figure for assistive technology). -->
+<div class="input-group input-group-short spinner">
+    <input step="0.1" min="0" class="form-control" type="number" value="0" data-bind="value: $data.rate, attr: { id: $data.id, 'aria-label': $data.label }" />
+    <div class="input-group-append">
+        <div data-bind="component: { name: 'number-input-increment', params: { obs: $data.rate, id: $data.id }}"></div>
+        <span class="input-group-text">t/min</span>
+    </div>
+</div>

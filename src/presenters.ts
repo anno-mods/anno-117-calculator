@@ -326,6 +326,8 @@ export class ProductPresenter {
     public totalProduction: KnockoutComputed<number>;
     public totalDemand: KnockoutComputed<number>;
     public totalDemandNoRoutes: KnockoutComputed<number>;
+    /** Extra demand of the island; summed over the real islands while aggregating. */
+    public extraDemand: KnockoutComputed<number>;
     public netBalance: KnockoutComputed<number>;
 
     // === TRADE ROUTE MANAGEMENT ===
@@ -649,6 +651,12 @@ export class ProductPresenter {
             }
             return this.instance().totalDemand();
         });
+        this.extraDemand = ko.pureComputed(() => {
+            if (!isAggregateModeFor(this.island()))
+                return this.instance().extraDemand();
+
+            return sumAcrossRealIslands(island => (island.assetsMap.get(this.product.guid) as Product | undefined)?.extraDemand() || 0);
+        });
         this.totalDemandNoRoutes = ko.pureComputed(() => {
             if (!isAggregateModeFor(this.island()))
                 return this.instance().totalDemandNoRoutes();
@@ -772,7 +780,7 @@ export class ProductPresenter {
             if (isAggregateModeFor(this.island())) {
                 return this.totalDemandNoRoutes() > ACCURACY;
             }
-            return this.instance().totalDemand() > ACCURACY;
+            return true;
         });
 
         this.regionIconVisible = ko.pureComputed(() => this.region() != null && this.island().region != this.region());

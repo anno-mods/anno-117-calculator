@@ -11,10 +11,17 @@
 // Ties in the surplus keep the current default, then go to the alphabetically first island name; a source that would
 // close a cycle of default suppliers is skipped as default. The surplus does not depend on the export routes, so the allocation does not feed
 // back into itself.
+//
+// `allocateAfterImport` is the one-shot step after an exchange import: governors without an amount supply from their
+// harbour rates, the shares above are computed, and the preserved import entries learn the resulting state.
 
+import { amountOf, governorRates, isGovernorSupplier, matchesSnapshot, maximumOf, rateKey, restoreSnapshot, suppliesFromHarbour } from './exchange/preserved';
+import type { PreservedImport, StoredTradeRoute } from './exchange/types';
+import { readExchangeData } from './route-analysis';
 import type { Factory } from './factories';
 import type { Product } from './production';
 import type { TradeRoute } from './trade';
+import type { Island } from './world';
 
 export interface ShareSource {
     key: string;
@@ -69,11 +76,24 @@ export function builtCapacity(product: Product): number {
     return sum;
 }
 
+/** What a source can give to a destination: its built capacity beyond its own demand without routes. */
+export function surplusOf(source: Product): number {
+    return Math.max(0, builtCapacity(source) - source.totalDemandNoRoutes());
+}
+
+/** Demand of a destination that neither its built capacity, the fixed route floors nor its governor supply cover. */
+export function openDemand(dest: Product, routes: TradeRoute[]): number {
+    const floors = routes.filter((r) => r.toIslandProduct === dest).reduce((sum, r) => sum + r.userSetAmount(), 0);
+    return Math.max(0, dest.totalDemand() - builtCapacity(dest) - floors - dest.governorSupply());
+}
+
 export interface SharesOptions {
     /** Leave groups alone that carry a floor set by hand (a group is untouched while every route floor is 0). */
     untouchedOnly: boolean;
     /** Keep the current default supplier of every group and update only the floors of the other routes. */
     keepDefault?: boolean;
+    /** Destinations whose floors are set already. */
+    exclude?: Set<Product>;
 }
 
 /** Groups of two or more island routes into one destination and product, keyed by the destination's product. */
@@ -99,7 +119,7 @@ function setFactoryFloors(dest: Product, group: TradeRoute[], factory: Factory, 
     const capacity = (factory.buildings.constructed() * factory.boost() * 60 * factory.extraGoodFactor()) / factory.cycleTime;
     const others = dest.totalCurrentProduction() - factory.currentProduction() - group.reduce((sum, r) => sum + r.currentProduction(), 0);
     const need = Math.max(0, dest.totalDemand() - others - capacity);
-    const surplus = group.map((r) => Math.max(0, builtCapacity(r.fromIslandProduct) - r.fromIslandProduct.totalDemandNoRoutes()));
+    const surplus = group.map((r) => surplusOf(r.fromIslandProduct));
     const total = surplus.reduce((a, b) => a + b, 0);
     group.forEach((r, i) => {
         const floor = total <= EPS ? 0 : total <= need ? surplus[i] : (need * surplus[i]) / total;
@@ -117,6 +137,7 @@ function setFactoryFloors(dest: Product, group: TradeRoute[], factory: Factory, 
 export function recomputeShares(routes: TradeRoute[], options: SharesOptions): number {
     let changed = 0;
     for (const [dest, group] of groupsOf(routes, 1)) {
+        if (options.exclude?.has(dest)) continue;
         const supplier = dest.defaultSupplier();
         if (supplier && supplier.type === 'factory') {
             if (setFactoryFloors(dest, group, supplier as Factory, options)) changed++;
@@ -131,7 +152,7 @@ export function recomputeShares(routes: TradeRoute[], options: SharesOptions): n
         const byName = new Map(group.map((r) => [r.from.name(), r]));
         const sources = group.map((r) => ({
             key: r.from.name(),
-            surplus: Math.max(0, builtCapacity(r.fromIslandProduct) - r.fromIslandProduct.totalDemandNoRoutes()),
+            surplus: surplusOf(r.fromIslandProduct),
         }));
         const result = allocateShares(demand, sources, (key) => !(byName.get(key) as TradeRoute).fromIslandProduct.isSuppliedFrom(dest), current.from.name(), options.keepDefault === true);
         const next = byName.get(result.find((x) => x.isDefault)?.key as string) as TradeRoute;
@@ -150,4 +171,126 @@ export function recomputeShares(routes: TradeRoute[], options: SharesOptions): n
         changed++;
     }
     return changed;
+}
+
+// ---- the step after an import ----
+
+interface IslandEntries {
+    island: Island;
+    ext: Record<string, unknown>;
+    preserved: PreservedImport[];
+}
+
+function preservedOf(island: Island): IslandEntries | undefined {
+    const raw: unknown = island.storage.getItem('exchange.ext');
+    const ext = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (!ext || !Array.isArray(ext.preservedImports) || !ext.preservedImports.length) return undefined;
+    return { island, ext, preserved: ext.preservedImports as PreservedImport[] };
+}
+
+const storedRoute = (r: TradeRoute): StoredTradeRoute => ({
+    productGUID: r.product.guid,
+    from: r.from.name(),
+    to: r.to.name(),
+    userSetAmount: r.userSetAmount(),
+    isDefaultSupplier: r.isDefaultSupplier(),
+});
+
+/**
+ * Governor supply from harbour rates (R6): the marked entries are served in island order, then in the island's entry
+ * order; each receiver gets what is left of the governor's rate, as far as its demand is open and the supplier's
+ * `maximum` allows. A governor that is the default supplier covers what the island suppliers of the entry cannot; their
+ * surplus is written as the floors of those routes. Returns the destinations whose floors are set that way.
+ */
+function allocateGovernors(owners: IslandEntries[], routes: TradeRoute[], settle: () => void): Set<Product> {
+    const rates = governorRates(readExchangeData(localStorage.getItem('exchange.ext'), []).governorHarbours);
+    // Amounts the file states count against the rate of their governor.
+    const counted = new Set<string>();
+    for (const o of owners) {
+        for (const kept of o.preserved) {
+            const pair = `${o.island.name()}|${kept.restore.product}`;
+            if (!(kept.restore.governorSupply ?? 0) || counted.has(pair)) continue;
+            for (const s of kept.entry.suppliers ?? []) {
+                if (!isGovernorSupplier(s) || !amountOf(s)) continue;
+                counted.add(pair);
+                const key = rateKey(s.governor as number, kept.restore.product);
+                const left = rates.get(key);
+                if (left !== undefined) rates.set(key, Math.max(0, left - amountOf(s)));
+            }
+        }
+    }
+
+    const done = new Set<Product>();
+    for (const o of owners) {
+        const supplied = new Set<number>();
+        for (const kept of o.preserved) {
+            if (!kept.pendingGovernor) continue;
+            delete kept.pendingGovernor;
+            const dest = o.island.assetsMap.get(kept.restore.product) as Product | undefined;
+            if (!dest) continue;
+            const suppliers = kept.entry.suppliers ?? [];
+            for (const s of suppliers) {
+                if (!suppliesFromHarbour(kept.entry, s)) continue;
+                const key = rateKey(s.governor as number, kept.restore.product);
+                const left = rates.get(key) ?? 0;
+                settle();
+                let open = openDemand(dest, routes);
+                if (s.default === true) {
+                    // The island suppliers of the entry deliver first; no default route would make them.
+                    const ids = new Set(suppliers.map((x) => x.island));
+                    const group = routes.filter((r) => r.toIslandProduct === dest && !r.userSetAmount() && ids.has(r.from.storage.getItem('exchange.islandId')));
+                    const limits = group.map((r) => {
+                        const file = suppliers.find((x) => x.island === r.from.storage.getItem('exchange.islandId'));
+                        return Math.min(surplusOf(r.fromIslandProduct), file ? maximumOf(file) : Infinity);
+                    });
+                    const total = limits.reduce((a, b) => a + b, 0);
+                    group.forEach((r, i) => {
+                        const floor = total <= open ? limits[i] : (open * limits[i]) / total;
+                        if (floor <= EPS) return;
+                        r.userSetAmount(floor);
+                        r.setDemand(floor);
+                    });
+                    open = Math.max(0, open - total);
+                    if (group.length) done.add(dest);
+                }
+                const amount = Math.min(left, open, maximumOf(s));
+                if (amount <= EPS) continue;
+                rates.set(key, left - amount);
+                dest.governorSupply(dest.governorSupply() + amount);
+                supplied.add(kept.restore.product);
+            }
+        }
+        for (const kept of o.preserved) if (supplied.has(kept.restore.product)) kept.restore.governorSupply = (o.island.assetsMap.get(kept.restore.product) as Product).governorSupply();
+    }
+    return done;
+}
+
+/**
+ * The one-shot step after an import: governor supply, then the floors of the multi-source routes, then the `restore`
+ * snapshot of the preserved import entries, so that what the import computed does not read as a user's change (R3).
+ * The snapshot is rewritten for the entries the import wrote and for older entries that matched theirs before this step;
+ * an entry the user changed since an earlier import stays as it is.
+ * `settle` runs the pending Knockout updates, so that each step reads the demand the previous one left.
+ */
+export function allocateAfterImport(islands: Island[], routes: () => TradeRoute[], options: SharesOptions, settle: () => void): void {
+    const owners = islands.filter((i) => !i.isAllIslands()).map(preservedOf).filter((o): o is IslandEntries => !!o);
+    const snapshotOf = (stored: StoredTradeRoute[], o: IslandEntries, product: number) => restoreSnapshot(stored, (k) => o.island.storage.getItem(k), o.island.name(), product);
+    settle();
+    const before = routes().map(storedRoute);
+    const refresh = new Set(owners.flatMap((o) => o.preserved.filter((kept) => kept.pendingRestore || matchesSnapshot(kept.restore, snapshotOf(before, o, kept.restore.product)))));
+    const exclude = allocateGovernors(owners, routes(), settle);
+    settle();
+    recomputeShares(routes(), { ...options, exclude });
+    settle();
+    const stored = routes().map(storedRoute);
+    for (const o of owners) {
+        for (const kept of o.preserved) {
+            delete kept.pendingRestore;
+            if (!refresh.has(kept)) continue;
+            const governorSupply = kept.restore.governorSupply;
+            Object.assign(kept.restore, snapshotOf(stored, o, kept.restore.product), { governorSupply });
+        }
+        // Through the island's Storage: a direct write would be overwritten by its in-memory JSON.
+        o.island.storage.setItem('exchange.ext', o.ext);
+    }
 }

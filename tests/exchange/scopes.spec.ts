@@ -44,6 +44,7 @@ const ROWS: Row[] = [
     ['island', 'passiveTrade.userSetAmount', 'trade'],
     ['island', '2137.passiveTrade.userSetAmount', 'trade'],
     // modifiers
+    ['island', '2786.manualProductivity', 'modifiers'],
     ['island', '3089[50890].scaling', 'modifiers'],
     ['island', '3089[145095].scaling', 'modifiers'],
     ['island', '3089.aqueductBuff.checked', 'modifiers'],
@@ -86,7 +87,7 @@ const ROWS: Row[] = [
     ['ext-island', '/factories/3089/items/0', 'modifiers'],
     ['ext-island', '/factories/3089/effects/1', 'modifiers'],
     ['ext-island', '/factories/2786/modules/77954', 'production'],
-    ['ext-island', '/factories/2786/manualProductivity', 'production'],
+    ['ext-island', '/factories/2786/manualProductivity', 'modifiers'],
     ['ext-island', '/products/2137/producer', 'trade'],
     ['ext-island', '/products/2137/notes', 'production'],
     ['ext-island', '/effects/145095', 'modifiers'],

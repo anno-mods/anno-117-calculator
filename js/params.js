@@ -96,6 +96,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -152,6 +153,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -194,6 +196,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -236,6 +239,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -278,6 +282,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -320,6 +325,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -362,6 +368,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -404,6 +411,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -446,6 +454,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -488,6 +497,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -534,6 +544,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -580,6 +591,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -626,6 +638,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -672,6 +685,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -718,6 +732,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -764,6 +779,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -810,6 +826,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -856,6 +873,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -898,6 +916,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -946,6 +965,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -993,6 +1013,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1039,6 +1060,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1085,6 +1107,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1132,6 +1155,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1179,6 +1203,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1226,6 +1251,7 @@ if(window.params == null)window.params={
         "Prestige": 3.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1273,6 +1299,7 @@ if(window.params == null)window.params={
         "Prestige": 7.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1315,6 +1342,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1360,6 +1388,7 @@ if(window.params == null)window.params={
         "Prestige": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1402,6 +1431,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1449,6 +1479,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1496,6 +1527,7 @@ if(window.params == null)window.params={
         "Prestige": 7.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1543,6 +1575,7 @@ if(window.params == null)window.params={
         "Prestige": 8.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1590,6 +1623,7 @@ if(window.params == null)window.params={
         "Prestige": 8.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1638,6 +1672,7 @@ if(window.params == null)window.params={
         "Prestige": 8.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1686,6 +1721,7 @@ if(window.params == null)window.params={
         "Prestige": 9.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1734,6 +1770,7 @@ if(window.params == null)window.params={
         "Prestige": 9.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1783,6 +1820,7 @@ if(window.params == null)window.params={
         "Prestige": 9.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1832,6 +1870,7 @@ if(window.params == null)window.params={
         "Prestige": 10.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1881,6 +1920,7 @@ if(window.params == null)window.params={
         "Prestige": 10.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1930,6 +1970,7 @@ if(window.params == null)window.params={
         "Prestige": 10.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -1972,6 +2013,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2029,6 +2071,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2071,6 +2114,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2115,6 +2159,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2159,6 +2204,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2203,6 +2249,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2247,6 +2294,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2291,6 +2339,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2335,6 +2384,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2379,6 +2429,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2423,6 +2474,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2467,6 +2519,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2511,6 +2564,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2555,6 +2609,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2599,6 +2654,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2643,6 +2699,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2687,6 +2744,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2731,6 +2789,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2775,6 +2834,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2819,6 +2879,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2863,6 +2924,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2907,6 +2969,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2951,6 +3014,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -2995,6 +3059,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3039,6 +3104,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3083,6 +3149,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3127,6 +3194,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3171,6 +3239,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3222,6 +3291,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3264,6 +3334,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3306,6 +3377,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3348,6 +3420,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3395,6 +3468,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": -10.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3437,6 +3511,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3479,6 +3554,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3521,6 +3597,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3566,6 +3643,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3608,6 +3686,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 50,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3650,6 +3729,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3692,6 +3772,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3737,6 +3818,7 @@ if(window.params == null)window.params={
         "Belief": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3779,6 +3861,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3825,6 +3908,7 @@ if(window.params == null)window.params={
         "Prestige": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3867,6 +3951,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3928,6 +4013,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -3970,6 +4056,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4012,6 +4099,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4057,6 +4145,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4104,6 +4193,7 @@ if(window.params == null)window.params={
         "Health": 25.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4161,6 +4251,7 @@ if(window.params == null)window.params={
         "Health": 35.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4218,6 +4309,7 @@ if(window.params == null)window.params={
         "Happiness": 35.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4275,6 +4367,7 @@ if(window.params == null)window.params={
         "Happiness": 40.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4332,6 +4425,7 @@ if(window.params == null)window.params={
         "Prestige": 25.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4389,6 +4483,7 @@ if(window.params == null)window.params={
         "Prestige": 35.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4446,6 +4541,7 @@ if(window.params == null)window.params={
         "FireSafety": 25.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4503,6 +4599,7 @@ if(window.params == null)window.params={
         "FireSafety": 35.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4560,6 +4657,7 @@ if(window.params == null)window.params={
         "Knowledge": 15.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4617,6 +4715,7 @@ if(window.params == null)window.params={
         "Knowledge": 20.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4674,6 +4773,7 @@ if(window.params == null)window.params={
         "Belief": 15.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4731,6 +4831,7 @@ if(window.params == null)window.params={
         "Belief": 20.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4788,6 +4889,7 @@ if(window.params == null)window.params={
         "Money": 25.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4845,6 +4947,7 @@ if(window.params == null)window.params={
         "Money": 35.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -4897,6 +5000,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -4941,6 +5045,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -4985,6 +5090,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -5032,6 +5138,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5074,6 +5181,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5116,6 +5224,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5158,6 +5267,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5200,6 +5310,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5242,6 +5353,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5284,6 +5396,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5333,6 +5446,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5375,6 +5489,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5417,6 +5532,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5459,6 +5575,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5501,6 +5618,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5543,6 +5661,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5585,6 +5704,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5627,6 +5747,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5669,6 +5790,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5711,6 +5833,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5753,6 +5876,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5795,6 +5919,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5837,6 +5962,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5879,6 +6005,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5921,6 +6048,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -5963,6 +6091,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6005,6 +6134,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6050,6 +6180,7 @@ if(window.params == null)window.params={
         "Prestige": 1.5
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6092,6 +6223,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6137,6 +6269,7 @@ if(window.params == null)window.params={
         "Happiness": 0.5
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6179,6 +6312,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6224,6 +6358,7 @@ if(window.params == null)window.params={
         "FireSafety": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6266,6 +6401,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6311,6 +6447,7 @@ if(window.params == null)window.params={
         "FireSafety": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6353,6 +6490,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6398,6 +6536,7 @@ if(window.params == null)window.params={
         "FireSafety": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6440,6 +6579,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6485,6 +6625,7 @@ if(window.params == null)window.params={
         "FireSafety": 1.5
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6527,6 +6668,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6569,6 +6711,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6611,6 +6754,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6660,6 +6804,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6702,6 +6847,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6753,6 +6899,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6804,6 +6951,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6846,6 +6994,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6888,6 +7037,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6930,6 +7080,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -6972,6 +7123,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7014,6 +7166,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7056,6 +7209,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7098,6 +7252,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7140,6 +7295,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7182,6 +7338,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7224,6 +7381,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7266,6 +7424,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7308,6 +7467,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7350,6 +7510,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7392,6 +7553,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7434,6 +7596,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7476,6 +7639,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7518,6 +7682,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7560,6 +7725,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7602,6 +7768,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7644,6 +7811,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7686,6 +7854,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7728,6 +7897,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7770,6 +7940,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7812,6 +7983,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7854,6 +8026,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7896,6 +8069,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7938,6 +8112,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -7980,6 +8155,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8022,6 +8198,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8064,6 +8241,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8106,6 +8284,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8148,6 +8327,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8190,6 +8370,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8232,6 +8413,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8274,6 +8456,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8316,6 +8499,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8358,6 +8542,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8400,6 +8585,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8442,6 +8628,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8489,6 +8676,7 @@ if(window.params == null)window.params={
         "Health": 0.5
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8536,6 +8724,7 @@ if(window.params == null)window.params={
         "Health": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8585,6 +8774,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8634,6 +8824,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8686,6 +8877,7 @@ if(window.params == null)window.params={
         "Money": 100.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8738,6 +8930,7 @@ if(window.params == null)window.params={
         "Money": 150.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8787,6 +8980,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8836,6 +9030,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8885,6 +9080,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8934,6 +9130,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -8983,6 +9180,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9032,6 +9230,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9081,6 +9280,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9130,6 +9330,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9179,6 +9380,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9228,6 +9430,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9272,6 +9475,7 @@ if(window.params == null)window.params={
         2196
       ],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9316,6 +9520,7 @@ if(window.params == null)window.params={
         2196
       ],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9360,6 +9565,7 @@ if(window.params == null)window.params={
         2198
       ],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9404,6 +9610,7 @@ if(window.params == null)window.params={
         2198
       ],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9448,6 +9655,7 @@ if(window.params == null)window.params={
         2184
       ],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9492,6 +9700,7 @@ if(window.params == null)window.params={
         2184
       ],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9534,6 +9743,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9576,6 +9786,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9618,6 +9829,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9660,6 +9872,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9702,6 +9915,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9744,6 +9958,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9786,6 +10001,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9828,6 +10044,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9870,6 +10087,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9912,6 +10130,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9954,6 +10173,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -9996,6 +10216,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10038,6 +10259,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10087,6 +10309,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10136,6 +10359,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10185,6 +10409,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10227,6 +10452,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10273,6 +10499,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10315,6 +10542,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10357,6 +10585,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10399,6 +10628,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10441,6 +10671,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10483,6 +10714,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10532,6 +10764,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10577,6 +10810,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10619,6 +10853,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10666,6 +10901,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10713,6 +10949,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10768,6 +11005,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10823,6 +11061,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10872,6 +11111,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10917,6 +11157,7 @@ if(window.params == null)window.params={
         "Happiness": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -10959,6 +11200,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11010,6 +11252,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11052,6 +11295,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11103,6 +11347,7 @@ if(window.params == null)window.params={
         "Prestige": 3.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11145,6 +11390,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11204,6 +11450,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11253,6 +11500,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11295,6 +11543,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11347,6 +11596,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11389,6 +11639,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11431,6 +11682,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11473,6 +11725,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11520,6 +11773,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11567,6 +11821,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11619,6 +11874,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11665,6 +11921,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11707,6 +11964,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11753,6 +12011,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11814,6 +12073,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11856,6 +12116,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11903,6 +12164,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11950,6 +12212,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -11994,6 +12257,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12038,6 +12302,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12084,6 +12349,7 @@ if(window.params == null)window.params={
         "Knowledge": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12126,6 +12392,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12172,6 +12439,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12214,6 +12482,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12260,6 +12529,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12302,6 +12572,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12347,6 +12618,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12396,6 +12668,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12441,6 +12714,7 @@ if(window.params == null)window.params={
         "Prestige": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12490,6 +12764,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12535,6 +12810,7 @@ if(window.params == null)window.params={
         "Prestige": 4.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12577,6 +12853,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12629,6 +12906,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12671,6 +12949,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12717,6 +12996,7 @@ if(window.params == null)window.params={
         "Happiness": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12762,6 +13042,7 @@ if(window.params == null)window.params={
         "Prestige": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12809,6 +13090,7 @@ if(window.params == null)window.params={
         "Prestige": 2.5
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12855,6 +13137,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12897,6 +13180,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12944,6 +13228,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -12994,6 +13279,7 @@ if(window.params == null)window.params={
         "Prestige": 600.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13036,6 +13322,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13082,6 +13369,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13126,6 +13414,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13172,6 +13461,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13218,6 +13508,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13260,6 +13551,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13305,6 +13597,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13349,6 +13642,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13394,6 +13688,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13438,6 +13733,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13483,6 +13779,7 @@ if(window.params == null)window.params={
         "Knowledge": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13532,6 +13829,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13586,6 +13884,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13633,6 +13932,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13678,6 +13978,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13720,6 +14021,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13766,6 +14068,7 @@ if(window.params == null)window.params={
         "Prestige": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13810,6 +14113,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13856,6 +14160,7 @@ if(window.params == null)window.params={
         "Prestige": 4.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13902,6 +14207,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13944,6 +14250,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -13990,6 +14297,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14035,6 +14343,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14081,6 +14390,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14128,6 +14438,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14170,6 +14481,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14216,6 +14528,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14258,6 +14571,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14304,6 +14618,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14346,6 +14661,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14401,6 +14717,7 @@ if(window.params == null)window.params={
         "Money": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14448,6 +14765,7 @@ if(window.params == null)window.params={
         "Money": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14492,6 +14810,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14538,6 +14857,7 @@ if(window.params == null)window.params={
         "Prestige": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14593,6 +14913,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14648,6 +14969,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14697,6 +15019,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14746,6 +15069,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14790,6 +15114,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14832,6 +15157,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14878,6 +15204,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14920,6 +15247,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -14966,6 +15294,7 @@ if(window.params == null)window.params={
         "Prestige": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -15010,6 +15339,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -15059,6 +15389,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -15087,6 +15418,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -15120,6 +15452,7 @@ if(window.params == null)window.params={
         "Population": 20.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -15148,6 +15481,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -15190,6 +15524,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -15232,6 +15567,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15282,6 +15618,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15333,6 +15670,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15384,6 +15722,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15428,6 +15767,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15475,6 +15815,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15519,6 +15860,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15563,6 +15905,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15607,6 +15950,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15651,6 +15995,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15695,6 +16040,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15739,6 +16085,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15783,6 +16130,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15827,6 +16175,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15871,6 +16220,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15915,6 +16265,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -15959,6 +16310,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16003,6 +16355,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16047,6 +16400,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16091,6 +16445,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16135,6 +16490,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16179,6 +16535,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16223,6 +16580,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16267,6 +16625,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16311,6 +16670,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16355,6 +16715,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16399,6 +16760,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16443,6 +16805,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16487,6 +16850,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16531,6 +16895,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16575,6 +16940,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16619,6 +16985,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16663,6 +17030,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16707,6 +17075,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16751,6 +17120,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16795,6 +17165,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16839,6 +17210,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16883,6 +17255,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16927,6 +17300,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -16971,6 +17345,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17015,6 +17390,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17059,6 +17435,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17103,6 +17480,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17147,6 +17525,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17191,6 +17570,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17235,6 +17615,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17279,6 +17660,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17323,6 +17705,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17367,6 +17750,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17411,6 +17795,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17455,6 +17840,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17499,6 +17885,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17543,6 +17930,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17587,6 +17975,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17631,6 +18020,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17675,6 +18065,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17719,6 +18110,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17763,6 +18155,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17807,6 +18200,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17851,6 +18245,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17895,6 +18290,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17939,6 +18335,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -17987,6 +18384,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": -5.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -18033,6 +18431,7 @@ if(window.params == null)window.params={
         "Population": 3.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": -10.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -18075,6 +18474,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -18105,6 +18505,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -18135,6 +18536,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -18165,6 +18567,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -18195,6 +18598,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -18225,6 +18629,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67902
@@ -18255,6 +18660,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18308,6 +18714,7 @@ if(window.params == null)window.params={
         "Prestige": 8.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18359,6 +18766,7 @@ if(window.params == null)window.params={
         "Prestige": 9.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18410,6 +18818,7 @@ if(window.params == null)window.params={
         "Prestige": 10.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18454,6 +18863,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18513,6 +18923,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18564,6 +18975,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18608,6 +19020,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18659,6 +19072,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18703,6 +19117,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18747,6 +19162,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18798,6 +19214,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18849,6 +19266,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18896,6 +19314,7 @@ if(window.params == null)window.params={
         "Happiness": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18943,6 +19362,7 @@ if(window.params == null)window.params={
         "Happiness": 8.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -18994,6 +19414,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19045,6 +19466,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19092,6 +19514,7 @@ if(window.params == null)window.params={
         "Money": 10.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19136,6 +19559,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19202,6 +19626,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19258,6 +19683,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19320,6 +19746,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19377,6 +19804,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19427,6 +19855,7 @@ if(window.params == null)window.params={
         "Prestige": 1.5
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19477,6 +19906,7 @@ if(window.params == null)window.params={
         "Happiness": -2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19526,6 +19956,7 @@ if(window.params == null)window.params={
         "Population": 0.5
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19570,6 +20001,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19625,6 +20057,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67903
@@ -19683,6 +20116,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -19730,6 +20164,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -19778,6 +20213,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -19825,6 +20261,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -19872,6 +20309,7 @@ if(window.params == null)window.params={
         "Prestige": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -19920,6 +20358,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -19966,6 +20405,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20015,6 +20455,7 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20057,6 +20498,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20104,6 +20546,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20148,6 +20591,9 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [
+        158335
+      ],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20195,6 +20641,9 @@ if(window.params == null)window.params={
         "Population": 2.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [
+        184288
+      ],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20239,6 +20688,10 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [
+        158335,
+        158338
+      ],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20286,6 +20739,10 @@ if(window.params == null)window.params={
         "Population": 3.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [
+        184288,
+        184289
+      ],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20330,6 +20787,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20374,6 +20832,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20420,6 +20879,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20466,6 +20926,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20512,6 +20973,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20556,6 +21018,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20600,6 +21063,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20644,6 +21108,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20688,6 +21153,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20732,6 +21198,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -20778,6 +21245,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20822,6 +21290,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20866,6 +21335,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20917,6 +21387,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 100,
@@ -20966,6 +21437,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21010,6 +21482,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21063,6 +21536,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21107,6 +21581,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21155,6 +21630,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21199,6 +21675,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21243,6 +21720,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21287,6 +21765,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21331,6 +21810,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21375,6 +21855,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21419,6 +21900,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [],
       "fertilityPercent": 50,
@@ -21468,6 +21950,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21512,6 +21995,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21575,6 +22059,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21619,6 +22104,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21670,6 +22156,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21714,6 +22201,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21758,6 +22246,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21802,6 +22291,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21846,6 +22336,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21890,6 +22381,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21934,6 +22426,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -21978,6 +22471,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22022,6 +22516,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22066,6 +22561,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22110,6 +22606,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22154,6 +22651,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22198,6 +22696,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22242,6 +22741,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22286,6 +22786,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22330,6 +22831,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22374,6 +22876,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22418,6 +22921,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22462,6 +22966,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22506,6 +23011,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22555,6 +23061,7 @@ if(window.params == null)window.params={
         "Prestige": 20.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22604,6 +23111,7 @@ if(window.params == null)window.params={
         "Prestige": 20.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22652,6 +23160,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22702,6 +23211,7 @@ if(window.params == null)window.params={
         "Prestige": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22748,6 +23258,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22803,6 +23314,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22859,6 +23371,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22910,6 +23423,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -22967,6 +23481,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23011,6 +23526,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23062,6 +23578,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23106,6 +23623,101 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
+      "consumptionModifierInPercent": 0.0,
+      "dlcUnlocks": [
+        67904
+      ],
+      "fertilityPercent": 100,
+      "fuelDurationPercent": 0.0,
+      "functionalEffect": 185167,
+      "goodConsumptionUpgrade": [],
+      "guid": 185166,
+      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_58.png",
+      "isStackable": false,
+      "locaText": {
+        "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+        "english": "Consentia Stolata, Coveter of Fine Apparel",
+        "french": "Consentia Stolata, amatrice de beaux atours",
+        "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+        "italian": "Consentia Stolata, avida di abiti eleganti",
+        "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+        "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+        "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+        "russian": "Консенция Столата, жаждущая изысканных одеяний",
+        "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+        "spanish": "Consentia Stolata, amante del buen vestir",
+        "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
+      },
+      "name": "DLC03 Specialist Mythic 02 Islandwide Buff",
+      "needAttributes": [],
+      "population": 0.0,
+      "productivityUpgrade": 0,
+      "providedNeedUpgrade": [],
+      "replaceInputs": [],
+      "replaceWorkforce": {
+        "newWorkforce": 0,
+        "oldWorkforce": 0
+      },
+      "workforceMaintenanceFactorUpgrade": 0,
+      "workforceModifierInPercent": 0.0
+    },
+    {
+      "addedFertility": 0,
+      "additionalNeedsDemand": [],
+      "additionalOutputs": [],
+      "additionalWorkforces": [],
+      "attributes": {
+        "Money": 2.0,
+        "Prestige": 1.0
+      },
+      "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
+      "consumptionModifierInPercent": 0.0,
+      "dlcUnlocks": [
+        67904
+      ],
+      "fertilityPercent": 100,
+      "fuelDurationPercent": 0.0,
+      "functionalEffect": 0,
+      "goodConsumptionUpgrade": [],
+      "guid": 185168,
+      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_58.png",
+      "isStackable": false,
+      "locaText": {
+        "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+        "english": "Consentia Stolata, Coveter of Fine Apparel",
+        "french": "Consentia Stolata, amatrice de beaux atours",
+        "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+        "italian": "Consentia Stolata, avida di abiti eleganti",
+        "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+        "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+        "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+        "russian": "Консенция Столата, жаждущая изысканных одеяний",
+        "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+        "spanish": "Consentia Stolata, amante del buen vestir",
+        "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
+      },
+      "name": "DLC03 Specialist Mythic 02 Islandwide Functional Effect Buff",
+      "needAttributes": [],
+      "population": 0.0,
+      "productivityUpgrade": 0,
+      "providedNeedUpgrade": [],
+      "replaceInputs": [],
+      "replaceWorkforce": {
+        "newWorkforce": 0,
+        "oldWorkforce": 0
+      },
+      "workforceMaintenanceFactorUpgrade": 0,
+      "workforceModifierInPercent": 0.0
+    },
+    {
+      "addedFertility": 0,
+      "additionalNeedsDemand": [],
+      "additionalOutputs": [],
+      "additionalWorkforces": [],
+      "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23154,6 +23766,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23198,6 +23811,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23249,6 +23863,7 @@ if(window.params == null)window.params={
       ],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23293,97 +23908,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
-      "consumptionModifierInPercent": 0.0,
-      "dlcUnlocks": [
-        67904
-      ],
-      "fertilityPercent": 100,
-      "fuelDurationPercent": 0.0,
-      "functionalEffect": 185789,
-      "goodConsumptionUpgrade": [],
-      "guid": 185137,
-      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_60.png",
-      "isStackable": false,
-      "locaText": {
-        "brazilian": "Sobekhotep, Que Enterra os Corpos",
-        "english": "Sobekhotep, He Who Buries the Bodies",
-        "french": "Sobekhotep, l'inhumateur",
-        "german": "Sobekhotep, der die Toten wegbringt",
-        "italian": "Sobekhotep, Colui che seppellisce i morti",
-        "japanese": "​死体​を​埋葬​する​者​セベクホテプ",
-        "korean": "​시신을 ​묻는 ​자, ​소베크호테프",
-        "polish": "Sobekhotep, Ten, Który Chowa Ciała",
-        "russian": "Себекхотеп, погребающий",
-        "simplified_chinese": "​索​贝克​霍​特​普，​安葬​遗体​之​人",
-        "spanish": "Sobekhotep, quien entierra los cuerpos",
-        "traditional_chinese": "​「埋葬​遺體​之​人」​索​貝克​霍​特​普"
-      },
-      "name": "DLC03 Specialist Mythic 04 Buff",
-      "needAttributes": [],
-      "population": 0.0,
-      "productivityUpgrade": 0,
-      "providedNeedUpgrade": [],
-      "replaceInputs": [],
-      "replaceWorkforce": {
-        "newWorkforce": 0,
-        "oldWorkforce": 0
-      },
-      "workforceMaintenanceFactorUpgrade": 0,
-      "workforceModifierInPercent": 0.0
-    },
-    {
-      "addedFertility": 0,
-      "additionalNeedsDemand": [],
-      "additionalOutputs": [],
-      "additionalWorkforces": [],
-      "attributes": {
-        "Knowledge": 3.0
-      },
-      "baseProductivityUpgrade": 0,
-      "consumptionModifierInPercent": 0.0,
-      "dlcUnlocks": [
-        67904
-      ],
-      "fertilityPercent": 100,
-      "fuelDurationPercent": 0.0,
-      "functionalEffect": 0,
-      "goodConsumptionUpgrade": [],
-      "guid": 185790,
-      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_60.png",
-      "isStackable": false,
-      "locaText": {
-        "brazilian": "Sobekhotep, Que Enterra os Corpos",
-        "english": "Sobekhotep, He Who Buries the Bodies",
-        "french": "Sobekhotep, l'inhumateur",
-        "german": "Sobekhotep, der die Toten wegbringt",
-        "italian": "Sobekhotep, Colui che seppellisce i morti",
-        "japanese": "​死体​を​埋葬​する​者​セベクホテプ",
-        "korean": "​시신을 ​묻는 ​자, ​소베크호테프",
-        "polish": "Sobekhotep, Ten, Który Chowa Ciała",
-        "russian": "Себекхотеп, погребающий",
-        "simplified_chinese": "​索​贝克​霍​特​普，​安葬​遗体​之​人",
-        "spanish": "Sobekhotep, quien entierra los cuerpos",
-        "traditional_chinese": "​「埋葬​遺體​之​人」​索​貝克​霍​特​普"
-      },
-      "name": "DLC03 Specialist Mythic 04 Functional Effect Buff",
-      "needAttributes": [],
-      "population": 0.0,
-      "productivityUpgrade": 0,
-      "providedNeedUpgrade": [],
-      "replaceInputs": [],
-      "replaceWorkforce": {
-        "newWorkforce": 0,
-        "oldWorkforce": 0
-      },
-      "workforceMaintenanceFactorUpgrade": 0,
-      "workforceModifierInPercent": 0.0
-    },
-    {
-      "addedFertility": 0,
-      "additionalNeedsDemand": [],
-      "additionalOutputs": [],
-      "additionalWorkforces": [],
-      "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23428,6 +23953,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23453,7 +23979,7 @@ if(window.params == null)window.params={
         "spanish": "Tausret, el de la Mirada Ígnea",
         "traditional_chinese": "​「燃燒​之​眼」​塔​沃​絲​蕾​特"
       },
-      "name": "DLC03 Specialist Mythic 05 Boosted",
+      "name": "DLC03 Specialist Mythic 05 Buff Boosted",
       "needAttributes": [],
       "population": 0.0,
       "productivityUpgrade": 50.0,
@@ -23472,6 +23998,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23519,6 +24046,7 @@ if(window.params == null)window.params={
         "Happiness": -1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23563,6 +24091,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23607,6 +24136,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": -1.0,
       "dlcUnlocks": [
         67904
@@ -23651,6 +24181,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23698,6 +24229,7 @@ if(window.params == null)window.params={
         "Population": 1.0
       },
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23742,6 +24274,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23786,6 +24319,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -23830,6 +24364,7 @@ if(window.params == null)window.params={
       "additionalOutputs": [],
       "additionalWorkforces": [],
       "baseProductivityUpgrade": 0,
+      "blocksBuffs": [],
       "consumptionModifierInPercent": 0.0,
       "dlcUnlocks": [
         67904
@@ -36582,6 +37117,7 @@ if(window.params == null)window.params={
         2786,
         2793,
         2794,
+        2878,
         2918,
         2957,
         2994,
@@ -37456,7 +37992,7 @@ if(window.params == null)window.params={
     },
     {
       "buffs": [
-        185133
+        185166
       ],
       "dlcUnlocks": [
         67904
@@ -37464,36 +38000,47 @@ if(window.params == null)window.params={
       "effectDuration": 0,
       "effectScope": "ObjectsInArea",
       "excludeEffectSourceGUID": false,
-      "guid": 185132,
-      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_59.png",
+      "guid": 185165,
+      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_58.png",
       "locaText": {
-        "brazilian": "Huy, A Voz da Colheita",
-        "english": "Huy, Who Speaks to the Harvest",
-        "french": "Huy, qui parle aux moissons",
-        "german": "Huy, Die zur Ernte spricht",
-        "italian": "Huy, colui che parla al raccolto",
-        "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-        "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-        "polish": "Huy, Który Przemawia do Plonów",
-        "russian": "Та, Что Взывает К Урожаю",
-        "simplified_chinese": "​惠，​与​作物​对话​之​人",
-        "spanish": "Huy, quien habla a la cosecha",
-        "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
+        "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+        "english": "Consentia Stolata, Coveter of Fine Apparel",
+        "french": "Consentia Stolata, amatrice de beaux atours",
+        "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+        "italian": "Consentia Stolata, avida di abiti eleganti",
+        "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+        "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+        "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+        "russian": "Консенция Столата, жаждущая изысканных одеяний",
+        "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+        "spanish": "Consentia Stolata, amante del buen vestir",
+        "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
       },
-      "name": "DLC03 Specialist Mythic 03 Islandwide",
+      "name": "DLC03 Specialist Mythic 02 Islandwide",
       "source": "mythical-item",
       "sourceGuids": [],
       "sourceTypes": [
         "heroic-item"
       ],
       "targets": [
-        152272
+        3187,
+        3190,
+        3191,
+        5608,
+        5609,
+        5614,
+        5958,
+        152647,
+        152648,
+        152650,
+        152671,
+        152685
       ],
       "targetsIsAllProduction": false
     },
     {
       "buffs": [
-        185790
+        185168
       ],
       "dlcUnlocks": [
         67904
@@ -37501,23 +38048,23 @@ if(window.params == null)window.params={
       "effectDuration": 0,
       "effectScope": "Radius",
       "excludeEffectSourceGUID": true,
-      "guid": 185789,
-      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_60.png",
+      "guid": 185167,
+      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_58.png",
       "locaText": {
-        "brazilian": "Sobekhotep, Que Enterra os Corpos",
-        "english": "Sobekhotep, He Who Buries the Bodies",
-        "french": "Sobekhotep, l'inhumateur",
-        "german": "Sobekhotep, der die Toten wegbringt",
-        "italian": "Sobekhotep, Colui che seppellisce i morti",
-        "japanese": "​死体​を​埋葬​する​者​セベクホテプ",
-        "korean": "​시신을 ​묻는 ​자, ​소베크호테프",
-        "polish": "Sobekhotep, Ten, Który Chowa Ciała",
-        "russian": "Себекхотеп, погребающий",
-        "simplified_chinese": "​索​贝克​霍​特​普，​安葬​遗体​之​人",
-        "spanish": "Sobekhotep, quien entierra los cuerpos",
-        "traditional_chinese": "​「埋葬​遺體​之​人」​索​貝克​霍​特​普"
+        "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+        "english": "Consentia Stolata, Coveter of Fine Apparel",
+        "french": "Consentia Stolata, amatrice de beaux atours",
+        "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+        "italian": "Consentia Stolata, avida di abiti eleganti",
+        "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+        "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+        "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+        "russian": "Консенция Столата, жаждущая изысканных одеяний",
+        "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+        "spanish": "Consentia Stolata, amante del buen vestir",
+        "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
       },
-      "name": "DLC03 Specialist Mythic 04 Functional Effect",
+      "name": "DLC03 Specialist Mythic 02 Islandwide Functional Effect",
       "source": "building",
       "sourceGuids": [],
       "sourceTypes": [],
@@ -37864,6 +38411,43 @@ if(window.params == null)window.params={
         182647,
         182648,
         185598
+      ],
+      "targetsIsAllProduction": false
+    },
+    {
+      "buffs": [
+        185133
+      ],
+      "dlcUnlocks": [
+        67904
+      ],
+      "effectDuration": 0,
+      "effectScope": "ObjectsInArea",
+      "excludeEffectSourceGUID": false,
+      "guid": 185132,
+      "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_59.png",
+      "locaText": {
+        "brazilian": "Huy, A Voz da Colheita",
+        "english": "Huy, Who Speaks to the Harvest",
+        "french": "Huy, qui parle aux moissons",
+        "german": "Huy, Die zur Ernte spricht",
+        "italian": "Huy, colui che parla al raccolto",
+        "japanese": "​収穫​の​声​を​聴く​者​フーイ",
+        "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
+        "polish": "Huy, Który Przemawia do Plonów",
+        "russian": "Та, Что Взывает К Урожаю",
+        "simplified_chinese": "​惠，​与​作物​对话​之​人",
+        "spanish": "Huy, quien habla a la cosecha",
+        "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
+      },
+      "name": "DLC03 Specialist Mythic 03 Islandwide",
+      "source": "mythical-item",
+      "sourceGuids": [],
+      "sourceTypes": [
+        "heroic-item"
+      ],
+      "targets": [
+        152272
       ],
       "targetsIsAllProduction": false
     },
@@ -54208,6 +54792,7 @@ if(window.params == null)window.params={
       "rarity": "Rare",
       "targets": [
         2793,
+        2878,
         2918,
         2957,
         2994,
@@ -54301,7 +54886,10 @@ if(window.params == null)window.params={
         8579,
         31753,
         31755,
-        50280
+        50280,
+        152204,
+        152249,
+        152358
       ]
     },
     {
@@ -55455,7 +56043,10 @@ if(window.params == null)window.params={
       "name": "Specialist Farming R GoldOre",
       "rarity": "Rare",
       "targets": [
-        50280
+        31753,
+        50280,
+        152204,
+        152249
       ]
     },
     {
@@ -57632,6 +58223,7 @@ if(window.params == null)window.params={
         2786,
         2793,
         2794,
+        2878,
         2918,
         2957,
         2994,
@@ -60470,7 +61062,10 @@ if(window.params == null)window.params={
       "name": "Specialist Farming L GoldOre",
       "rarity": "Legendary",
       "targets": [
-        50280
+        31753,
+        50280,
+        152204,
+        152249
       ]
     },
     {
@@ -61020,10 +61615,12 @@ if(window.params == null)window.params={
       "name": "DLC03 Specialist AreaPools L HighPriestess",
       "rarity": "Legendary",
       "targets": [
+        31753,
         31755,
         50280,
         152000,
         152204,
+        152249,
         152358,
         152734
       ]
@@ -61267,21 +61864,21 @@ if(window.params == null)window.params={
     {
       "allocation": "Villa",
       "boostBuffs": [
-        185131
+        185164
       ],
       "boostHint": {
-        "brazilian": "Extremamente devota às suas colheitas",
-        "english": "Extremely devout when it comes to her crops",
-        "french": "Fait preuve d'une dévotion sans bornes envers ses cultures.",
-        "german": "Besonders fromm, wenn es um ihre Ernte geht.",
-        "italian": "Estremamente devota alle sue colture",
-        "japanese": "​作物​の​ことに​なる​と​非常​に​熱心​に​取り組む",
-        "korean": "​자신의 ​농작물에 ​관해서는 ​극도로 ​독실한 ​인물입니다.",
-        "polish": "Niezwykle pobożna, gdy chodzi o jej uprawy",
-        "russian": "С благоговением относится к своему урожаю",
-        "simplified_chinese": "​对待​自家​的​庄稼​极其​虔诚",
-        "spanish": "Extremadamente devota en todo lo que concierne a sus cosechas",
-        "traditional_chinese": "​對​她的​作物​極為​虔誠"
+        "brazilian": "Prefere domínios civilizados",
+        "english": "Prefers civilised domains",
+        "french": "Préfère les domaines civilisés.",
+        "german": "Bevorzugt zivilisierten Umgang",
+        "italian": "Preferisce i domini civilizzati",
+        "japanese": "​文明​化​さ​れ​た​領域​を​好む",
+        "korean": "​문명화된 ​영역을 ​선호합니다.",
+        "polish": "Woli cywilizowane krainy",
+        "russian": "Предпочитает цивилизованность",
+        "simplified_chinese": "​偏好​文明​开化​的​领​地",
+        "spanish": "Prefiere los territorios civilizados",
+        "traditional_chinese": "​偏好​文明​領地"
       },
       "buffs": [
         185163
@@ -61292,7 +61889,7 @@ if(window.params == null)window.params={
       "effectScope": "Radius",
       "excludeEffectSourceGUID": false,
       "guid": 185162,
-      "heroicEffect": 185132,
+      "heroicEffect": 185165,
       "iconPath": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_58.png",
       "locaText": {
         "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
@@ -61385,9 +61982,6 @@ if(window.params == null)window.params={
     },
     {
       "allocation": "Villa",
-      "boostBuffs": [
-        160086
-      ],
       "boostHint": {
         "brazilian": "Primeiro servo do deus",
         "english": "First Servant of The God",
@@ -61402,9 +61996,7 @@ if(window.params == null)window.params={
         "spanish": "El primer siervo de la divinidad",
         "traditional_chinese": "​神明​的​首席​僕​從"
       },
-      "buffs": [
-        185137
-      ],
+      "buffs": [],
       "dlcUnlocks": [
         67904
       ],
@@ -66335,15 +66927,15 @@ if(window.params == null)window.params={
       "locaText": {
         "brazilian": "Demanda por casa de apostas no Aegyptus",
         "english": "Gambling House Demand in Aegyptus",
-        "french": "Demande de maison de jeu en Égypte",
+        "french": "Demande de maison de jeu en Aegyptus",
         "german": "Bedürfnis nach Aleatoria in Aegyptus",
         "italian": "Richieste di case da gioco nell'Aegyptus",
         "japanese": "​アイギュプト​で​の​賭博​場​需要",
         "korean": "​아이깁투스의 ​도박장 ​수요",
-        "polish": "Zapotrzebowanie na szulernie w Egipcie",
+        "polish": "Zapotrzebowanie na szulernie w Aegyptusie",
         "russian": "Потребность в игорных домах (Эгипт)",
         "simplified_chinese": "​埃​古​普​托​斯​的​赌场​需求",
-        "spanish": "Demanda de casa de apuestas en Egipto",
+        "spanish": "Demanda de casa de apuestas en Aegyptus",
         "traditional_chinese": "​埃及​的​賭場​需求"
       },
       "name": "Tech Need Greco Roman Public Gambling House",
@@ -67598,15 +68190,15 @@ if(window.params == null)window.params={
       "locaText": {
         "brazilian": "Aegypcios",
         "english": "Aegyptians",
-        "french": "Égyptiens",
+        "french": "Aegyptiens",
         "german": "Aegypter",
         "italian": "Popolo dell'Aegyptus",
         "japanese": "​アイギュプト​人",
         "korean": "​아이깁투스인",
-        "polish": "Egipcjanie",
+        "polish": "Aegypcjanie",
         "russian": "Эгиптяне",
         "simplified_chinese": "​埃及​人",
-        "spanish": "Egipcianos",
+        "spanish": "Aegypcianos",
         "traditional_chinese": "​埃及​人"
       },
       "name": "Population Group Egyptian",
@@ -68921,17 +69513,17 @@ if(window.params == null)window.params={
       "isAbstract": false,
       "isConstructionMaterial": false,
       "locaText": {
-        "brazilian": "Favos de mel",
-        "english": "Honeycombs",
+        "brazilian": "Favo de mel",
+        "english": "Honeycomb",
         "french": "Rayons de miel",
-        "german": "Honigwaben",
-        "italian": "Favi",
+        "german": "Honigwabe",
+        "italian": "Favo",
         "japanese": "​蜂の巣",
         "korean": "​벌집",
         "polish": "Plastry miodu",
         "russian": "Соты",
         "simplified_chinese": "​蜂​窝",
-        "spanish": "Panales",
+        "spanish": "Panal",
         "traditional_chinese": "​蜂窩"
       },
       "name": "Good Honeycombs",
@@ -72694,15 +73286,15 @@ if(window.params == null)window.params={
       "locaText": {
         "brazilian": "Azul aegypcio",
         "english": "Aegyptian Blue",
-        "french": "Bleu égyptien",
+        "french": "Bleu aegyptien",
         "german": "Aegyptisch Blau",
         "italian": "Blu d'Aegyptus",
         "japanese": "​アイギュプト​の​青",
         "korean": "​아이깁투스 ​블루",
-        "polish": "Błękit egipski",
+        "polish": "Błękit Aegypski",
         "russian": "Эгиптская синь",
         "simplified_chinese": "​埃及​蓝",
-        "spanish": "Azul egipciano",
+        "spanish": "Azul aegypciano",
         "traditional_chinese": "​埃及​藍"
       },
       "name": "Good Egyptian Blue",
@@ -74870,15 +75462,15 @@ if(window.params == null)window.params={
       "locaText": {
         "brazilian": "Cisterna Aegypcia",
         "english": "Aegyptian Cistern",
-        "french": "Citerne égyptienne",
+        "french": "Citerne aegyptienne",
         "german": "Aegyptische Zisterne",
         "italian": "Cisterna dell'Aegyptus",
         "japanese": "​アイギュプト​の​貯水池",
         "korean": "​아이깁투스 ​수조",
-        "polish": "Egipski zbiornik",
+        "polish": "Aegypski zbiornik",
         "russian": "Эгиптская цистерна",
         "simplified_chinese": "​埃及​蓄水池",
-        "spanish": "Cisterna egipciana",
+        "spanish": "Cisterna aegypciana",
         "traditional_chinese": "​埃及​蓄水池"
       },
       "name": "Aqueduct Egyptian Distribution",
@@ -74955,15 +75547,15 @@ if(window.params == null)window.params={
       "locaText": {
         "brazilian": "Aegyptus",
         "english": "Aegyptus",
-        "french": "Égypte",
+        "french": "Aegyptus",
         "german": "Aegyptus",
         "italian": "Aegyptus",
         "japanese": "​アイギュプト",
         "korean": "​아이깁투스",
-        "polish": "Egipt",
+        "polish": "Aegyptus",
         "russian": "Эгипт",
         "simplified_chinese": "​埃​古​普​托​斯",
-        "spanish": "Egipto",
+        "spanish": "Aegyptus",
         "traditional_chinese": "​埃及"
       },
       "name": "Region Egyptian"
@@ -76080,7 +76672,9 @@ if(window.params == null)window.params={
       "associatedRegions": [
         "Egyptian"
       ],
-      "dlcUnlocks": [],
+      "dlcUnlocks": [
+        67904
+      ],
       "guid": 149684,
       "iconPath": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
       "locaText": {
@@ -76134,7 +76728,9 @@ if(window.params == null)window.params={
       "associatedRegions": [
         "Egyptian"
       ],
-      "dlcUnlocks": [],
+      "dlcUnlocks": [
+        67904
+      ],
       "guid": 150584,
       "iconPath": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
       "locaText": {
@@ -76227,7 +76823,9 @@ if(window.params == null)window.params={
       "associatedRegions": [
         "Egyptian"
       ],
-      "dlcUnlocks": [],
+      "dlcUnlocks": [
+        67904
+      ],
       "guid": 150585,
       "iconPath": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
       "locaText": {
@@ -76374,7 +76972,9 @@ if(window.params == null)window.params={
       "associatedRegions": [
         "Egyptian"
       ],
-      "dlcUnlocks": [],
+      "dlcUnlocks": [
+        67904
+      ],
       "guid": 150586,
       "iconPath": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
       "locaText": {
@@ -76463,7 +77063,9 @@ if(window.params == null)window.params={
       "associatedRegions": [
         "Egyptian"
       ],
-      "dlcUnlocks": [],
+      "dlcUnlocks": [
+        67904
+      ],
       "guid": 150587,
       "iconPath": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
       "locaText": {
@@ -76587,6 +77189,10 @@ if(window.params == null)window.params={
           "needConsumptionRate": 0.005121
         },
         {
+          "need": 151737,
+          "needConsumptionRate": 0.005333
+        },
+        {
           "need": 151756,
           "needConsumptionRate": null
         },
@@ -76676,15 +77282,15 @@ if(window.params == null)window.params={
       "locaText": {
         "brazilian": "Aegyptus",
         "english": "Aegyptus",
-        "french": "Égypte",
+        "french": "Aegyptus",
         "german": "Aegyptus",
         "italian": "Aegyptus",
         "japanese": "​アイギュプト",
         "korean": "​아이깁투스",
-        "polish": "Egipt",
+        "polish": "Aegyptus",
         "russian": "Эгипт",
         "simplified_chinese": "​埃​古​普​托​斯",
-        "spanish": "Egipto",
+        "spanish": "Aegyptus",
         "traditional_chinese": "​埃及"
       },
       "name": "Province Egyptian Aegyptus",

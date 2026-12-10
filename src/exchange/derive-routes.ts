@@ -9,6 +9,9 @@
 // island id (R54): the amounts and the final default come from the allocation after the import (src/trade-allocation.ts).
 // The result carries no amounts.
 //
+// Ghost cargo (a good on a route only to send the ship to a pier) gets no supply: `flagGhostCargo` marks its slots with
+// `ghost: true` and `pairsOf` skips marked slots. The routes that are stored and exported stay as read.
+//
 // `hasShipRoutes` is the single place that decides whether the re-calculation toggle has an effect (OQ3): the file's
 // `trade.routes` hold at least one route with at least one ship. No source signal is read.
 
@@ -57,13 +60,70 @@ export function visitNet(visits: Record<string, unknown>[], route: string, islan
     let found = false;
     let net = 0;
     for (const v of visits) {
-        if (!isObj(v) || v.route !== route || v.island !== island) continue;
+        if (!isObj(v) || v.route === undefined || String(v.route) !== route || v.island !== island) continue;
         found = true;
         const goods = isObj(v.goods) ? v.goods : {};
         const n = goods[String(product)];
         if (typeof n === "number" && Number.isFinite(n)) net += n;
     }
     return found ? net : undefined;
+}
+
+// Route and visit ids are strings or integers; they compare as strings.
+function routeKey(route: TradeRoute): string {
+    return route.id === undefined ? "" : String(route.id);
+}
+
+/** Whether the island builds a factory of the product; undefined when the island is none of the file. */
+export type ProducerAt = (island: string, product: number) => boolean | undefined;
+
+function slotsOf(station: RouteStation): RouteSlot[] {
+    return isObj(station) && Array.isArray(station.slots) ? station.slots.filter((s): s is RouteSlot => isObj(s) && typeof s.product === "number") : [];
+}
+
+// Products the recorded visits of a route move (a net amount other than 0).
+function movedProducts(visits: Record<string, unknown>[], route: string): Set<string> {
+    const moved = new Set<string>();
+    for (const v of visits) {
+        if (!isObj(v) || v.route === undefined || String(v.route) !== route || !isObj(v.goods)) continue;
+        for (const [product, net] of Object.entries(v.goods)) if (typeof net === "number" && Number.isFinite(net) && net !== 0) moved.add(product);
+    }
+    return moved;
+}
+
+// The routes with `ghost: true` on every slot of a good that is ghost cargo on the route (spec/format.md, "Trade
+// derivation"): one of its slots is marked, or it is loaded, every loading station is an island of the file that builds
+// no factory of it and at which no route unloads it, and the recorded visits of the route move another good but never
+// this one. Routes without ghost cargo are returned as they are.
+export function flagGhostCargo(routes: TradeRoute[], visits: Record<string, unknown>[], producerAt: ProducerAt): TradeRoute[] {
+    const unloaded = new Set<string>(); // "<island>|<product>" over all routes
+    for (const route of routes) {
+        if (!isObj(route) || !Array.isArray(route.stations)) continue;
+        for (const st of route.stations) for (const sl of slotsOf(st)) if (sl.mode === "unload" && typeof st.island === "string") unloaded.add(`${st.island}|${sl.product}`);
+    }
+    return routes.map((route) => {
+        if (!isObj(route) || !Array.isArray(route.stations)) return route;
+        const moved = movedProducts(visits, routeKey(route));
+        const marked = new Set<number>();
+        const loaders = new Map<number, RouteStation[]>();
+        for (const st of route.stations) {
+            for (const sl of slotsOf(st)) {
+                if (sl.ghost === true) marked.add(sl.product);
+                if (sl.mode === "load") loaders.set(sl.product, [...(loaders.get(sl.product) ?? []), st]);
+            }
+        }
+        for (const [product, stations] of loaders) {
+            if (moved.size === 0 || moved.has(String(product))) continue;
+            if (stations.every((st) => typeof st.island === "string" && producerAt(st.island, product) === false && !unloaded.has(`${st.island}|${product}`))) marked.add(product);
+        }
+        if (marked.size === 0) return route;
+        return {
+            ...route,
+            stations: route.stations.map((st) =>
+                isObj(st) && Array.isArray(st.slots) ? { ...st, slots: st.slots.map((sl) => (isObj(sl) && marked.has(sl.product as number) ? { ...sl, ghost: true } : sl)) } : st,
+            ),
+        };
+    });
 }
 
 interface Pair {
@@ -88,8 +148,8 @@ export function pairsOf(route: TradeRoute, visits: Record<string, unknown>[] = [
     const out: StopPair[] = [];
     const parsed = stopsOf(route);
     if (!parsed || parsed.stops.length === 0) return out;
-    const { stops } = parsed;
-    const routeId = typeof route.id === "string" ? route.id : "";
+    const stops = parsed.stops.map((s) => ({ ...s, slots: s.slots.filter((sl) => sl.ghost !== true) }));
+    const routeId = routeKey(route);
 
     const products = new Set<number>();
     for (const s of stops) for (const sl of s.slots) products.add(sl.product);

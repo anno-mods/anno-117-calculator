@@ -208,6 +208,55 @@ test.describe('scoped plan and merge (U3, U4)', () => {
         expect(storeOf(off, 'Roma')[`${WINE}.defaultSupplier.type`]).toBeUndefined();
     });
 
+    // A kept default route (Ostia supplies Roma) next to a file that names Roma's bakery as producer of Bread.
+    const producerCase = (built: number, extra: Json = {}) =>
+        fileOf(
+            [
+                { id: 'r', name: 'Roma', session: LATIUM, buildings: { [RESIDENCE]: { built: 5 }, [BAKERY]: { built } }, products: { [BREAD]: { producer: BAKERY } } },
+                { id: 'o', name: 'Ostia', session: LATIUM, buildings: { [BAKERY]: { built: 3 } } },
+            ],
+            extra,
+        );
+    const keptDefault = JSON.stringify([{ productGUID: BREAD, from: 'Ostia', to: 'Roma', userSetAmount: 0, isDefaultSupplier: true }]);
+    const keepAll = { ...ALL, keepIslands: true, keepRoutes: true };
+    const flags = (r: Scoped) => (JSON.parse(r.keyMap['tradeRoutes']) as Json[]).map((x) => `${x.from}>${x.to}:${x.isDefaultSupplier}`).sort();
+
+    test('a kept default route loses the default to a built producer the file names', async ({ page }) => {
+        expect((await importText(page, producerCase(2))).ok).toBe(true);
+        const r = await scoped(page, producerCase(2), keepAll, { tradeRoutes: keptDefault });
+        expect(flags(r)).toEqual(['Ostia>Roma:false']);
+        expect(storeOf(r, 'Roma')[`${BREAD}.defaultSupplier.type`]).toBe('factory');
+    });
+
+    test('a kept default route stays the default while the named producer is not built', async ({ page }) => {
+        expect((await importText(page, producerCase(0))).ok).toBe(true);
+        const r = await scoped(page, producerCase(0), keepAll, { tradeRoutes: keptDefault });
+        expect(flags(r)).toEqual(['Ostia>Roma:true']);
+    });
+
+    test('after the import the named producer is the default supplier of the app', async ({ page }) => {
+        expect((await importText(page, producerCase(2))).ok).toBe(true);
+        await page.evaluate((routes) => localStorage.setItem('tradeRoutes', routes), keptDefault);
+        await page.reload();
+        await appReady(page);
+        expect((await importText(page, producerCase(2), keepAll)).ok).toBe(true);
+        const def = await page.evaluate((bread: number) => {
+            const p = window.view.islands().find((i: any) => i.name() === 'Roma').assetsMap.get(bread);
+            return p.defaultSupplier()?.guid ?? p.defaultSupplier()?.type;
+        }, BREAD);
+        expect(def).toBe(BAKERY);
+    });
+
+    test('a kept route that loses its default takes no part in the cycle check', async ({ page }) => {
+        expect((await importText(page, producerCase(2))).ok).toBe(true);
+        // The file makes Roma the default supplier of Ostia; the kept route would close a cycle if it stayed default.
+        const incoming = producerCase(2, { trade: { imports: [{ island: 'o', product: BREAD, suppliers: [{ island: 'r', default: true }] }] } });
+        const parsed = JSON.parse(incoming);
+        delete parsed.islands[1].buildings;
+        const r = await scoped(page, JSON.stringify(parsed), keepAll, { tradeRoutes: keptDefault });
+        expect(flags(r)).toEqual(['Ostia>Roma:false', 'Roma>Ostia:true']);
+    });
+
     test('Covers R14: a kept default route takes part in the cycle check; the plan route becomes an ordinary route', async ({ page }) => {
         const islands = [
             { id: 'r', name: 'Roma', session: LATIUM },

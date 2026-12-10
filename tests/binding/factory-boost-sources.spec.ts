@@ -77,7 +77,7 @@ test.describe('Factory boost sources container', () => {
         await expect(s.locator('#factory-config-boost-sources')).not.toHaveClass(/show/);
         for (const head of await s.locator('.boost-group-head').all())
             await expect(head).toBeHidden();
-        await expect(s.locator('.prod-tip')).toHaveCSS('visibility', 'hidden');
+        await expect(s.locator('.prod-trigger:not(.hint-trigger) .prod-tip')).toHaveCSS('visibility', 'hidden');
 
         const pairs = s.locator('.boost-head .boost-head-pair');
         await expect(pairs).toHaveCount(2);
@@ -124,13 +124,15 @@ test.describe('Factory boost sources container', () => {
         await expect(section(page, FURNACE).locator('.boost-group-head')).toHaveCount(1);
     });
 
-    test('AE4: no container for a factory without items and active effects', async ({ page }) => {
+    test('a factory without items or effects still offers a manual modifier', async ({ page }) => {
         // no item targets any building, so the Bakery has no item and no active effect
         await loadLatium(page, `;window.params.items.forEach(i => { i.targets = []; });`);
         expect(await page.evaluate((f) => (window as any).view.island().assetsMap.get(f).boostSources.hasAny(), BAKERY)).toBe(false);
         await openDialog(page, BREAD);
         await expect(section(page, BAKERY)).toHaveCount(1);
-        await expect(section(page, BAKERY).locator('.boost-sources-row')).toHaveCount(0);
+        await expect(section(page, BAKERY).locator('.boost-sources-row')).toHaveCount(1);
+        await expand(page, BAKERY);
+        await expect(section(page, BAKERY).locator('#manual-productivity-3174')).toBeVisible();
     });
     test('AE5: permanent row is read-only with name and source, follows the effect; a time-limited effect has no row', async ({ page }) => {
         await loadLatium(page);
@@ -228,8 +230,8 @@ test.describe('Factory boost sources container', () => {
         await page.evaluate((e) => { (window as any).view.island().assetsMap.get(e).scaling(1); }, PATRON_EFFECT);
         await openDialog(page, IRON);
 
-        const trigger = section(page, FURNACE).locator('.prod-trigger');
-        const tip = section(page, FURNACE).locator('.prod-tip');
+        const trigger = section(page, FURNACE).locator('.prod-trigger:not(.hint-trigger)');
+        const tip = trigger.locator('.prod-tip');
         await expect(tip).toHaveCSS('visibility', 'hidden');
         await trigger.focus();
         await expect(tip).toHaveCSS('visibility', 'visible');
@@ -265,7 +267,7 @@ test.describe('Factory boost sources container', () => {
         test.skip(!target, 'no fertility factory with items on the Latium island');
         await openDialog(page, target!.product);
         const s = section(page, target!.factory);
-        await expect(s.locator('.prod-trigger')).toHaveCount(0);
+        await expect(s.locator('.prod-trigger:not(.hint-trigger)')).toHaveCount(0);
         await expect(s.locator('.boost-head .boost-head-pair')).toHaveCount(1);
     });
 

@@ -44,6 +44,8 @@ export const publicCoverageDefault = "publicCoverage";
 export const productNotes = (product: Guid): string => `${product}.notes`;
 // src/world.ts persistFloat(p, "governorSupply", ...): t/min a governor delivers to the island, per product (src/production.ts).
 export const governorSupply = (product: Guid): string => `${product}.governorSupply`;
+// src/world.ts persistFloat(p, "extraDemand", ...): t/min demanded without a consumer, per product (src/production.ts).
+export const extraDemand = (product: Guid): string => `${product}.extraDemand`;
 // src/world.ts:1089-1090 and :1126-1139; values "factory" | "extra_good" | "passive_trade" | "null"
 export const defaultSupplierType = (product: Guid): string => `${product}.defaultSupplier.type`;
 export const defaultSupplierId = (product: Guid): string => `${product}.defaultSupplier.id`;
@@ -83,3 +85,6 @@ export function parseFactoryScalingKey(key: string, classify: GuidClassifier): F
     if (kind === "unknown") return null;
     return { target: parseInt(m[1], 10), guid, kind };
 }
+
+/** Additive productivity percentage points for one factory type on the island. */
+export const manualProductivity = (factory: Guid): string => `${factory}.manualProductivity`;

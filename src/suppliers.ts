@@ -148,7 +148,7 @@ export class ExtraGoodSupplier implements Supplier {
         let totalRatio = 0;
         for (const entry of this.productionList) {
             if (entry && entry.item && entry.factory) {
-                const scaling = typeof entry.item.scaling === 'function' ? entry.item.scaling() : entry.item.scaling;
+                const scaling = entry.item.effectiveScaling();
                 totalRatio += (scaling * entry.defaultAmount) / entry.additionalOutputCycle;
             }
         }

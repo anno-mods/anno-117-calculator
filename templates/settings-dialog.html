@@ -59,7 +59,7 @@
                     <hr />
                     <ul class="dlc-list" data-bind="foreach: $root.dlcs">
                         <li class="inline-list" data-bind="css:{inactive: $data.used()}">
-                            <img class="icon-sm" src="../icons/icon_marketplace_2d_light.png" data-bind="attr: { src: $data.icon ? $data.icon : null, alt: $data.name }" style="margin-right: 8px;">
+                            <img class="icon-sm" src="icons/icon_marketplace_2d_light.png" data-bind="attr: { src: $data.icon ? $data.icon : null, alt: $data.name }" style="margin-right: 8px;">
                             <div class="custom-control custom-checkbox">
                                 <input type="checkbox" class="custom-control-input" data-bind="disable: $data.used(), checked: $data.checked, attr: { id: $data.id }">
                                 <label class="custom-control-label" data-bind="text: $data.name, attr: { for: $data.id }"></label>
